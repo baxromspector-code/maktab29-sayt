@@ -371,3 +371,8 @@ Render'ga chiqarish yo'riqnomasi: `DEPLOY.md`.
 - `baxromspector-code` akkauntida `maktab29-sayt` reposi yaratildi va kod push qilindi. Keyin u **public** qilindi: Render boshqa GitHub akkauntga bog'langani uchun private repo'ni ko'ra olmadi. Kodda parol yo'q, maxfiy qiymatlar faqat Render sozlamalarida turadi. Public qilishdan oldin commit tarixi bitta commit'ga yig'ildi, shunda shaxsiy email tarixda ko'rinmaydi.
 - Saboq: kompyuterda ikkita GitHub akkaunti saqlangan. Git avtomatik ravishda boshqasini tanladi va "Repository not found" xatosi chiqdi. Yechim: remote manziliga akkaunt nomini yozish (`https://baxromspector-code@github.com/...`).
 - Public repo'da Render avtomatik yangilay olmaydi. Yangi kod push qilingach, Render panelida **Manual Deploy** bosiladi.
+
+## 20-qadam: Render'da birinchi ishga tushirish
+- Render'dagi Blueprint'ga public repo manzili berildi. `render.yaml` o'qildi, `maktab29` web service yaratildi.
+- `DATABASE_URL` hali berilmagan, shuning uchun sayt vaqtincha Render serveridagi SQLite bilan ishlaydi. Kamchiligi: server qayta ishga tushsa, kelgan arizalar o'chib ketadi. `DATABASE_URL` qo'shilishi bilan sayt Supabase'ga o'tadi.
+- Tuzatish: SSL talabi endi faqat tashqi baza manzili berilganda qo'yiladi. Oldin `RENDER` bo'lsa SQLite'ga ham `sslmode` berilardi va sayt ishga tushmasdi.
