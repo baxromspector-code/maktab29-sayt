@@ -1,0 +1,22 @@
+# Render "Blueprint": saytni bitta tugma bilan yaratish uchun sozlama
+services:
+  - type: web
+    name: maktab29
+    runtime: python
+    plan: free            # uxlamasligi uchun: starter (~$7/oy)
+    region: frankfurt     # O'zbekistonga eng yaqin
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application --workers 2 --timeout 60
+    healthCheckPath: /salomatlik/
+    autoDeploy: false     # public repo: yangilash Render panelida "Manual Deploy" bilan
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: SECRET_KEY
+        generateValue: true          # Render o'zi tasodifiy kalit yaratadi
+      - key: DATABASE_URL
+        sync: false                  # Supabase → Connect → "Session pooler" manzili
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false

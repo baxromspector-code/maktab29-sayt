@@ -1,0 +1,15 @@
+{% comment %}
+  Bitta forma maydoni: yorliq, maydon, yordamchi matn va xatolar.
+  Ishlatish: {% include "maktab/_maydon.html" with field=form.telefon %}
+{% endcomment %}
+<div class="maydon{% if field.errors %} xatoli{% endif %}{% if field.field.widget.input_type == 'checkbox' %} rozilik{% endif %}">
+  {% if field.field.widget.input_type == 'checkbox' %}
+    {{ field }}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="ixtiyoriy">(ixtiyoriy)</span>{% endif %}</label>
+    {{ field }}
+    {% if field.help_text %}<p class="yordam">{{ field.help_text }}</p>{% endif %}
+  {% endif %}
+  {% for xato in field.errors %}<p class="xato">{{ xato }}</p>{% endfor %}
+</div>

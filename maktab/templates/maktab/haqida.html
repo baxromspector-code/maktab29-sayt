@@ -1,0 +1,45 @@
+{% extends "maktab/base.html" %}
+
+{% block title %}Maktab haqida — {{ maktab.qisqa }}{% endblock %}
+
+{% block content %}
+<div class="varaq">
+  <h1>Maktab haqida</h1>
+  <p class="muqova-matn">{{ maktab.nomi|capfirst }} {{ maktab.tashkil_yili }}-yilda ochilgan. Bugun maktabda {{ maktab.oquvchilar_soni }} nafar o'quvchi o'qiydi.</p>
+  <p>Maqsadimiz har bir bolaga puxta bilim berish, uni mustaqil fikrlashga va kitob o'qishga o'rgatish. Darsdan tashqari to'garaklar, sport seksiyalari va fan olimpiadalariga tayyorgarlik mashg'ulotlari ishlaydi.</p>
+
+  <section class="bolim">
+    <h2>Maktab tarixidan</h2>
+    {# TODO: quyidagi sanalar va voqealarni maktabning haqiqiy tarixi bilan almashtiring #}
+    {# Har bir yil hujjatlardagi pechatdek ko'k siyohli muhr ichida #}
+    <ol class="tarix">
+      <li>
+        <span class="muhr">{{ maktab.tashkil_yili }}</span>
+        <div>
+          <h3>Maktab ochildi</h3>
+          <p>Birinchi o'quv yilida maktab eshiklarini o'quvchilar uchun ochdi.</p>
+        </div>
+      </li>
+      <li>
+        <span class="muhr">2005</span>
+        <div>
+          <h3>Yangi o'quv binosi</h3>
+          <p>Fizika, kimyo va informatika xonalari jihozlangan qo'shimcha bino foydalanishga topshirildi.</p>
+        </div>
+      </li>
+      <li>
+        <span class="muhr">2024</span>
+        <div>
+          <h3>Zamonaviy sport zali</h3>
+          <p>Maktab hovlisida yangi sport zali va mini-futbol maydoni qurildi.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="bolim">
+    <h2>To'garaklar</h2>
+    <p>Robototexnika, shaxmat, ingliz tili, kitobxonlar klubi, voleybol va futbol. To'garaklarga yozilish uchun sinf rahbaringizga murojaat qiling.</p>
+  </section>
+</div>
+{% endblock %}

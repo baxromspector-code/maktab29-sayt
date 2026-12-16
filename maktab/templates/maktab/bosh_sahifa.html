@@ -1,0 +1,39 @@
+{% extends "maktab/base.html" %}
+
+{% block content %}
+<section class="muqova">
+  <div class="varaq">
+    {# Sinf doskasi: o'qituvchilar har kuni doskaga sanani yozadi, bu yerda ham sana o'zi yangilanadi #}
+    <div class="doska">
+      {% now "j-F, l" as bugun %}
+      <p class="doska-sana">{{ bugun|lower }}</p>
+      <p class="doska-raqam" aria-hidden="true">29</p>
+      <p class="doska-shior">Bilim — kelajak kaliti</p>
+      <span class="bor-bolak" aria-hidden="true"></span>
+    </div>
+    <div>
+      <h1>{{ maktab.nomi|capfirst }}</h1>
+      <p class="muqova-matn">{{ maktab.tashkil_yili }}-yildan beri bolalarga bilim beramiz. Bu yerda maktab yangiliklari, dars jadvali va o'qituvchilarimiz haqida ma'lumot bor.</p>
+      <div class="muqova-tugmalar">
+        <a class="tugma" href="{% url 'maktab:ariza' %}">Ariza topshirish</a>
+        <a class="tugma ikkinchi" href="{% url 'maktab:jadval' %}">Dars jadvalini ko'rish</a>
+      </div>
+      <ul class="raqamlar">
+        <li><b>{{ maktab.oquvchilar_soni }}</b> o'quvchi</li>
+        <li><b>{{ oqituvchilar_soni }}</b> o'qituvchi</li>
+        <li><b>{{ sinflar_soni }}</b> sinf</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bolim">
+  <div class="varaq">
+    <div class="bolim-bosh">
+      <h2>So'nggi yangiliklar</h2>
+      <a href="{% url 'maktab:yangiliklar' %}">Barcha yangiliklar</a>
+    </div>
+    {% include "maktab/_yozuvlar.html" with royxat=yangiliklar %}
+  </div>
+</section>
+{% endblock %}

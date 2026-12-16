@@ -1,0 +1,71 @@
+{% extends "maktab/base.html" %}
+
+{% block title %}Dars jadvali{% if tanlangan %}: {{ tanlangan }}{% endif %} — {{ maktab.qisqa }}{% endblock %}
+
+{% block content %}
+<div class="varaq">
+  <h1>Dars jadvali</h1>
+
+  {% if sinflar %}
+  {# Telefon uchun: ochiladigan ro'yxat. Tanlash bilan sahifa o'zi yangilanadi #}
+  <form class="sinf-tanlash" method="get">
+    <label for="sinf-select">Sinfni tanlang</label>
+    <select id="sinf-select" name="sinf" onchange="this.form.submit()">
+      {% for raqam, guruh in parallellar %}
+      <optgroup label="{{ raqam }}-sinflar">
+        {% for s in guruh %}
+        <option value="{{ s.nomi }}" {% if s == tanlangan %}selected{% endif %}>{{ s.nomi }}</option>
+        {% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+    <noscript><button class="tugma" type="submit">Ko'rsatish</button></noscript>
+  </form>
+
+  {# Kompyuter uchun: parallel bo'yicha tugmalar #}
+  <p class="parallellar-sarlavha">Sinfni tanlang ({{ sinflar|length }} ta sinf):</p>
+  <div class="parallellar">
+    {% for raqam, guruh in parallellar %}
+    <div class="parallel">
+      <span class="parallel-raqam">{{ raqam }}-sinf</span>
+      <ul class="sinflar">
+        {% for s in guruh %}
+        <li><a href="?sinf={{ s.nomi|urlencode }}" aria-label="{{ s.nomi }} sinf" {% if s == tanlangan %}aria-current="true"{% endif %}>{{ s.nomi|slice:"-1:" }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="bolim-bosh">
+    <h2>{{ tanlangan }} sinf</h2>
+    {% if tanlangan.rahbar %}<span>Sinf rahbari: {{ tanlangan.rahbar.ism }}</span>{% endif %}
+  </div>
+
+  <div class="kundalik-muqova">
+    <div class="kundalik">
+      {% for kun in kunlar %}
+      <section class="kun">
+        <h3>{{ kun.nom }}</h3>
+        {% if kun.darslar %}
+        <ol>
+          {% for d in kun.darslar %}
+          <li>
+            <span class="soat">{{ d.soat }}</span>
+            <span class="fan">{{ d.fan }}</span>
+            <span class="kim">{% if d.oqituvchi %}{{ d.oqituvchi.ism }}{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <p class="bosh-joy">Dars yo'q</p>
+        {% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <p>Dars jadvali hali kiritilmagan.</p>
+  {% endif %}
+</div>
+{% endblock %}

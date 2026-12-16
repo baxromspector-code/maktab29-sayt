@@ -1,0 +1,17 @@
+{% extends "maktab/base.html" %}
+
+{% block title %}Ariza yuborildi — {{ maktab.qisqa }}{% endblock %}
+
+{% block content %}
+<div class="varaq">
+  <div class="blanka blanka-tasdiq" role="status">
+    {# Ko'k siyohli muhr: hujjat ro'yxatga olinganini bildiradi #}
+    <p class="muhr muhr-katta">Ro'yxatga<br>olindi<br><small>№ {{ raqam }}</small></p>
+    <h1>Arizangiz yuborildi</h1>
+    <p>Ariza raqami: <strong>{{ raqam }}</strong>. Uni yozib qo'ying, maktabga qo'ng'iroq qilganda kerak bo'ladi.</p>
+    <p>Ma'muriyat {{ maktab.ariza_muddati }} ichida siz yozgan telefon raqamiga qo'ng'iroq qiladi va farzandingiz qaysi sinfga joylashtirilganini aytadi.</p>
+    <p>Savollar bo'lsa: <a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
+    <a class="tugma ikkinchi" href="{% url 'maktab:bosh' %}">Bosh sahifaga qaytish</a>
+  </div>
+</div>
+{% endblock %}

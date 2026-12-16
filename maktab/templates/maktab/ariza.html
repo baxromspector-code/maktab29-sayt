@@ -1,0 +1,63 @@
+{% extends "maktab/base.html" %}
+
+{% block title %}Ariza topshirish — {{ maktab.qisqa }}{% endblock %}
+{% block description %}Farzandingizni {{ maktab.qisqa }}ga yozdirish uchun onlayn ariza.{% endblock %}
+
+{% block content %}
+<div class="varaq">
+  <h1>Farzandingizni maktabga yozdiring</h1>
+  <p class="muqova-matn">Arizani to'ldiring. Ma'muriyat uni ko'rib chiqib, {{ maktab.ariza_muddati }} ichida siz yozgan telefon raqamiga qo'ng'iroq qiladi.</p>
+
+  <div class="ariza-tarmoq">
+    {# Haqiqiy ariza blankasidek: yuqori o'ngda "kimga", o'rtada "Ariza" #}
+    <form class="blanka" method="post" novalidate>
+      {% csrf_token %}
+      <p class="blanka-kimga">{{ maktab.qisqa|capfirst }} direktoriga<br>ota-ona (vasiy)dan</p>
+      <h2 class="blanka-nom">Ariza</h2>
+
+      {% if form.errors %}
+      <div class="xatolar-xulosa" role="alert">
+        {% for xato in form.non_field_errors %}<p>{{ xato }}</p>{% empty %}<p>Arizada xato bor. Qizil bilan belgilangan joylarni tuzating.</p>{% endfor %}
+      </div>
+      {% endif %}
+
+      <fieldset>
+        <legend>Farzand haqida</legend>
+        {% include "maktab/_maydon.html" with field=form.bola_ism %}
+        <div class="maydonlar-2">
+          {% include "maktab/_maydon.html" with field=form.tugilgan_sana %}
+          {% include "maktab/_maydon.html" with field=form.sinf_raqami %}
+        </div>
+        {% include "maktab/_maydon.html" with field=form.oldingi_maktab %}
+      </fieldset>
+
+      <fieldset>
+        <legend>Ota-ona (vasiy) haqida</legend>
+        <div class="maydonlar-2">
+          {% include "maktab/_maydon.html" with field=form.ota_ona_ism %}
+          {% include "maktab/_maydon.html" with field=form.telefon %}
+        </div>
+        {% include "maktab/_maydon.html" with field=form.manzil %}
+        {% include "maktab/_maydon.html" with field=form.izoh %}
+      </fieldset>
+
+      {% include "maktab/_maydon.html" with field=form.rozilik %}
+      <button class="tugma" type="submit">Arizani yuborish</button>
+    </form>
+
+    {# Yopishqoq lenta bilan qadalgan eslatma #}
+    <aside class="eslatma" aria-labelledby="hujjatlar">
+      <h2 id="hujjatlar">Qabulga olib keling</h2>
+      {# TODO: ro'yxatni maktab ma'muriyati bilan tekshiring #}
+      <ul>
+        <li>Tug'ilganlik haqidagi guvohnoma nusxasi</li>
+        <li>Ota-onadan birining pasporti nusxasi</li>
+        <li>Tibbiy ma'lumotnoma (086 shakl)</li>
+        <li>3×4 rasm, 2 dona</li>
+        <li>Boshqa maktabdan o'tayotgan bo'lsa: shaxsiy hujjatlar jildi</li>
+      </ul>
+      <p>Savollar bo'lsa: <a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

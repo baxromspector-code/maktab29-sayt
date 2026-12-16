@@ -1,0 +1,78 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ maktab.nomi }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ maktab.nomi }}: yangiliklar, o'qituvchilar, dars jadvali va aloqa.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Onest:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'maktab/style.css' %}">
+</head>
+<body>
+  <a class="otish" href="#asosiy">Asosiy qismga o'tish</a>
+
+  {% with joriy=request.resolver_match.url_name %}
+  <header class="sarlavha charm">
+    <div class="varaq">
+      <a class="logo" href="{% url 'maktab:bosh' %}">
+        <span class="nishon" aria-hidden="true">29</span>
+        <span>{{ maktab.qisqa }}<small>Umumiy o'rta ta'lim maktabi</small></span>
+      </a>
+
+      <nav class="menyu" id="menyu" aria-label="Asosiy menyu">
+        <button class="menyu-tugma" type="button" aria-expanded="false" aria-controls="menyu-royxat">Menyu</button>
+        <ul id="menyu-royxat">
+          <li><a href="{% url 'maktab:bosh' %}" {% if joriy == 'bosh' %}aria-current="page"{% endif %}>Bosh sahifa</a></li>
+          <li><a href="{% url 'maktab:haqida' %}" {% if joriy == 'haqida' %}aria-current="page"{% endif %}>Maktab haqida</a></li>
+          <li><a href="{% url 'maktab:yangiliklar' %}" {% if joriy == 'yangiliklar' or joriy == 'yangilik' %}aria-current="page"{% endif %}>Yangiliklar</a></li>
+          <li><a href="{% url 'maktab:oqituvchilar' %}" {% if joriy == 'oqituvchilar' %}aria-current="page"{% endif %}>O'qituvchilar</a></li>
+          <li><a href="{% url 'maktab:jadval' %}" {% if joriy == 'jadval' %}aria-current="page"{% endif %}>Dars jadvali</a></li>
+          <li><a href="{% url 'maktab:ariza' %}" {% if joriy == 'ariza' or joriy == 'ariza_yuborildi' %}aria-current="page"{% endif %}>Ariza topshirish</a></li>
+          <li><a href="{% url 'maktab:aloqa' %}" {% if joriy == 'aloqa' %}aria-current="page"{% endif %}>Aloqa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  {% endwith %}
+
+  <main id="asosiy">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="pastki charm">
+    <div class="varaq pastki-tarmoq">
+      <div>
+        <p class="pastki-nom">{{ maktab.nomi|capfirst }}</p>
+        <p>{{ maktab.manzil }}</p>
+      </div>
+      <div>
+        <b>Bog'lanish</b>
+        <p><a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
+        <p><a href="mailto:{{ maktab.email }}">{{ maktab.email }}</a></p>
+        <p>{{ maktab.ish_vaqti }}</p>
+      </div>
+      <div>
+        <b>Bo'limlar</b>
+        <ul>
+          <li><a href="{% url 'maktab:yangiliklar' %}">Yangiliklar</a></li>
+          <li><a href="{% url 'maktab:jadval' %}">Dars jadvali</a></li>
+          <li><a href="{% url 'maktab:ariza' %}">Ariza topshirish</a></li>
+          <li><a href="{% url 'maktab:aloqa' %}">Murojaat yuborish</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Telefonda menyuni ochish/yopish
+    const menyu = document.getElementById("menyu");
+    const tugma = menyu.querySelector(".menyu-tugma");
+    tugma.addEventListener("click", () => {
+      const ochiq = menyu.classList.toggle("ochiq");
+      tugma.setAttribute("aria-expanded", ochiq);
+    });
+  </script>
+</body>
+</html>

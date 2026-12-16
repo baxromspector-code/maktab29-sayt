@@ -1,0 +1,19 @@
+{% comment %}
+  Yangiliklar: probkali e'lonlar taxtasiga qadalgan qog'ozlar.
+  Bosh sahifada ham, yangiliklar sahifasida ham ishlatiladi.
+  Fayl nomi "_" bilan boshlangani — bu to'liq sahifa emas, bo'lak (include) degani.
+{% endcomment %}
+{% if royxat %}
+<ul class="taxta">
+  {% for y in royxat %}
+  <li class="elon">
+    <time datetime="{{ y.sana|date:'Y-m-d' }}">{{ y.sana|date:"j F"|lower }}</time>
+    {% if y.rasm %}<img src="{{ y.rasm.url }}" alt="" loading="lazy">{% endif %}
+    <h3><a href="{{ y.get_absolute_url }}">{{ y.sarlavha }}</a></h3>
+    <p>{{ y.qisqacha }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Hozircha yangilik yo'q. Ma'muriyat admin panel orqali birinchi yangilikni qo'shishi mumkin.</p>
+{% endif %}

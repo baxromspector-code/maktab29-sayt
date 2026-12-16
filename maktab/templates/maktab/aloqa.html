@@ -1,0 +1,42 @@
+{% extends "maktab/base.html" %}
+
+{% block title %}Aloqa — {{ maktab.qisqa }}{% endblock %}
+
+{% block content %}
+<div class="varaq">
+  <h1>Aloqa</h1>
+
+  {% for m in messages %}
+  <p class="xabar-tasdiq" role="status">{{ m }}</p>
+  {% endfor %}
+
+  <div class="aloqa-tarmoq">
+    <div class="malumot">
+      <p>Savol, taklif yoki murojaatingiz bo'lsa, qo'ng'iroq qiling yoki formani to'ldiring.</p>
+      <dl>
+        <dt>Manzil</dt>
+        <dd>{{ maktab.manzil }}</dd>
+        <dt>Telefon</dt>
+        <dd><a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></dd>
+        <dt>Elektron pochta</dt>
+        <dd><a href="mailto:{{ maktab.email }}">{{ maktab.email }}</a></dd>
+        <dt>Qabul vaqti</dt>
+        <dd>{{ maktab.ish_vaqti }}</dd>
+      </dl>
+    </div>
+
+    <form class="forma" method="post" novalidate>
+      {% csrf_token %}
+      <h2>Murojaat yuborish</h2>
+      {% for field in form %}
+      <div class="maydon{% if field.errors %} xatoli{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for xato in field.errors %}<p class="xato">{{ xato }}</p>{% endfor %}
+      </div>
+      {% endfor %}
+      <button class="tugma" type="submit">Murojaatni yuborish</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "maktab/base.html" %}
+
+{% block title %}{{ yangilik.sarlavha }} — {{ maktab.qisqa }}{% endblock %}
+{% block description %}{{ yangilik.qisqacha }}{% endblock %}
+
+{% block content %}
+<div class="varaq">
+  <a class="orqaga" href="{% url 'maktab:yangiliklar' %}">Barcha yangiliklar</a>
+  <article class="maqola">
+    <h1>{{ yangilik.sarlavha }}</h1>
+    <time class="maqola-sana" datetime="{{ yangilik.sana|date:'Y-m-d' }}">{{ yangilik.sana|date:"j F Y"|lower }}</time>
+    {% if yangilik.rasm %}<img src="{{ yangilik.rasm.url }}" alt="">{% endif %}
+    <div class="maqola-matn">{{ yangilik.matn|linebreaks }}</div>
+  </article>
+
+  {% if boshqalar %}
+  <section class="bolim">
+    <h2>Boshqa yangiliklar</h2>
+    {% include "maktab/_yozuvlar.html" with royxat=boshqalar %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
