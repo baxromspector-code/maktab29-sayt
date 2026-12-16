@@ -376,3 +376,12 @@ Render'ga chiqarish yo'riqnomasi: `DEPLOY.md`.
 - Render'dagi Blueprint'ga public repo manzili berildi. `render.yaml` o'qildi, `maktab29` web service yaratildi.
 - `DATABASE_URL` hali berilmagan, shuning uchun sayt vaqtincha Render serveridagi SQLite bilan ishlaydi. Kamchiligi: server qayta ishga tushsa, kelgan arizalar o'chib ketadi. `DATABASE_URL` qo'shilishi bilan sayt Supabase'ga o'tadi.
 - Tuzatish: SSL talabi endi faqat tashqi baza manzili berilganda qo'yiladi. Oldin `RENDER` bo'lsa SQLite'ga ham `sslmode` berilardi va sayt ishga tushmasdi.
+- **Natija:** sayt https://maktab29.onrender.com da ishlayapti. Tekshiruvda 9 ta sahifaning hammasi 200 qaytardi, yo'q sahifa 404 berdi, http so'rovlari https'ga yo'naltirildi. CSS hash nom bilan beriladi, HSTS va X-Frame-Options sarlavhalari bor, jadvalda 33 sinfning hammasi chiqdi.
+
+### Qolgan ishlar (parol kerak, shuning uchun foydalanuvchi o'zi qiladi)
+1. Render → `maktab29` → **Environment** bo'limida `DATABASE_URL` ga Supabase'ning Session pooler manzilini parol bilan yozish:
+   `postgresql://postgres.<loyiha-id>:PAROL@aws-0-eu-central-1.pooler.supabase.com:5432/postgres`
+   Parolni direktor botining Render'dagi Environment bo'limidan olish mumkin.
+2. Shu yerda `DJANGO_SUPERUSER_PASSWORD` ga admin parolini yozish.
+3. **Save, rebuild and deploy** tugmasini bosish. `build.sh` Supabase'da jadvallarni yaratadi, sinflarni to'ldiradi va `direktor` adminini ochadi.
+4. UptimeRobot'da `https://maktab29.onrender.com/salomatlik/` manziliga har 5 daqiqada ping qo'yish.
