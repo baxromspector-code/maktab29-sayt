@@ -526,3 +526,5 @@ Manzilda hudud bor edi, lekin u faqat pastki qismda va "Aloqa" sahifasida ko'rin
 > **Saboq:** o'quvchisi bor sinflarni `oquvchilar__isnull=False` bilan tanlaganda har bir o'quvchi uchun alohida qator qaytdi: "1-A" 34 marta chiqdi. `distinct()` sinflarning songa aylantirib saralanishi bilan birga ishonchsiz. Yechim: `pk__in=Oquvchi.objects.values("sinf_id")`, ya'ni ichki so'rov.
 
 - Tekshiruv: kompyuter (1366px) va telefon (375px) kengligida ko'rildi, gorizontal siljish yo'q. Sinov arizalari keyin o'chirildi. Testlar: 50 ta, hammasi o'tdi.
+
+> **Xavfsizlik tuzatishi (hisobot):** bosh sahifadagi kartochkalar har bir xodimga ko'rinardi, hatto o'sha bo'limga ruxsati bo'lmasa ham. Masalan, faqat yangiliklar bilan ishlaydigan xodim o'quvchilar va arizalar sonini ko'rardi. Endi har bir kartochka faqat `view_<model>` huquqi bor xodimga chiqadi. Testlar: 51 ta, hammasi o'tdi.

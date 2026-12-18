@@ -495,3 +495,17 @@ class AdminQulaylikTest(TestCase):
         Ariza.objects.create(bola_ism="Bola", tugilgan_sana=date(2019, 1, 1), sinf_raqami=1, holat="rad",
                              ota_ona_ism="Ota", telefon="+998901112233", manzil="m", rozilik=True)
         self.assertContains(self.client.get(reverse("admin:maktab_ariza_changelist")), 'class="holat holat-rad"')
+
+
+class HisobotHuquqTest(TestCase):
+    def test_huquqsiz_xodim_kartochkani_kormaydi(self):
+        from django.contrib.auth.models import Permission
+        xodim = User.objects.create_user("muharrir", password="sinov-parol-888", is_staff=True)
+        xodim.user_permissions.add(Permission.objects.get(codename="view_yangilik"))
+        self.client.force_login(xodim)
+        self.assertEqual(self.client.get(reverse("admin:index")).context["statistika"], [])
+        xodim.user_permissions.add(Permission.objects.get(codename="view_ariza"))
+        xodim = User.objects.get(pk=xodim.pk)                       # huquqlar keshini yangilash
+        self.client.force_login(xodim)
+        nomlar = [k["nom"] for k in self.client.get(reverse("admin:index")).context["statistika"]]
+        self.assertEqual(nomlar, ["yangi ariza"])

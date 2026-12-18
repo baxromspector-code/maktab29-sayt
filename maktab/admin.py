@@ -36,30 +36,36 @@ def _tartibli_royxat(self, request, app_label=None):
 admin.AdminSite.get_app_list = _tartibli_royxat
 
 
-def _statistika():
-    """Admin bosh sahifasidagi qisqa hisobot: bir qarashda nima qilish kerakligi."""
+def _statistika(request):
+    """Admin bosh sahifasidagi qisqa hisobot: bir qarashda nima qilish kerakligi.
+
+    Har bir kartochka faqat shu bo'limni ko'rish huquqi bor xodimga chiqadi:
+    masalan, faqat yangiliklar bilan ishlaydigan xodim o'quvchilar sonini ko'rmaydi.
+    """
+    mumkin = lambda model: request.user.has_perm(f"maktab.view_{model}")
     roy = lambda nom, q="": reverse(f"admin:maktab_{nom}_changelist") + q
     faol = Oquvchi.objects.filter(faol=True)
     ogil, qiz = faol.filter(jinsi="o").count(), faol.filter(jinsi="q").count()
     jins_izoh = f"{ogil} ōğil, {qiz} qiz" if ogil + qiz else "maktabda ōqiyotganlar"
     bosh_sinflar = Sinf.objects.annotate(n=Count("oquvchilar")).filter(n=0).count()
-    return [
-        {"son": faol.count(), "nom": "ōquvçi", "izoh": jins_izoh,
+    kartalar = [
+        {"model": "oquvchi", "son": faol.count(), "nom": "ōquvçi", "izoh": jins_izoh,
          "havola": roy("oquvchi", "?faol__exact=1")},
-        {"son": Ariza.objects.filter(holat="yangi").count(), "nom": "yangi ariza", "izoh": "kōrib çiqiş kerak",
+        {"model": "ariza", "son": Ariza.objects.filter(holat="yangi").count(), "nom": "yangi ariza", "izoh": "kōrib çiqiş kerak",
          "havola": roy("ariza", "?holat__exact=yangi"), "muhim": True},
-        {"son": Xabar.objects.filter(oqilgan=False).count(), "nom": "ōqilmagan xabar", "izoh": "«Aloqa» formasidan",
+        {"model": "xabar", "son": Xabar.objects.filter(oqilgan=False).count(), "nom": "ōqilmagan xabar", "izoh": "«Aloqa» formasidan",
          "havola": roy("xabar", "?oqilgan__exact=0"), "muhim": True},
-        {"son": Sinf.objects.count(), "nom": "sinf", "izoh": f"{bosh_sinflar} tasida ōquvçi yōq" if bosh_sinflar else "hammasida ōquvçi bor",
+        {"model": "sinf", "son": Sinf.objects.count(), "nom": "sinf", "izoh": f"{bosh_sinflar} tasida ōquvçi yōq" if bosh_sinflar else "hammasida ōquvçi bor",
          "havola": roy("sinf")},
     ]
+    return [k for k in kartalar if mumkin(k["model"])]
 
 
 _asl_index = admin.AdminSite.index
 
 
 def _index(self, request, extra_context=None):
-    return _asl_index(self, request, {**(extra_context or {}), "statistika": _statistika()})
+    return _asl_index(self, request, {**(extra_context or {}), "statistika": _statistika(request)})
 
 
 admin.AdminSite.index = _index
