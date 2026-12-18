@@ -559,3 +559,13 @@ O'quvchilar ro'yxatidagi qidiruv maydoniga harf yozilishi bilan pastda mos o'quv
   - oxirgi qator "hammasini qidiriş", u oddiy qidiruvni bajaradi;
   - ismlar `textContent` bilan chiziladi, shuning uchun ism ichidagi belgi HTML bo'lib ishlamaydi.
 - Tekshiruv: brauzerda "shod" yozilganda 8 ta taklif chiqdi, strelka va Enter o'quvchi kartasini ochdi. Testlar: 57 ta, hammasi o'tdi.
+
+## 31-qadam: Render'da doimiy baza va admin (hech qanday parolni qo'lda kiritmasdan)
+- `render.yaml` ga Render'ning o'z PostgreSQL bazasi (`maktab29-db`, Frankfurt) qo'shildi:
+  - `DATABASE_URL` bazadan avtomatik olinadi (`fromDatabase`);
+  - admin paroli `DJANGO_SUPERUSER_PASSWORD: generateValue: true`, ya'ni Render o'zi tasodifiy yaratadi. Parol hech qayerga yozilmaydi, uni faqat egasi Render panelidan ko'radi;
+  - `ipAllowList: []`: bazaga internetdan ulanib bo'lmaydi, faqat Render ichidagi sayt ulanadi.
+- `settings.py`: Render ichki tarmog'idagi baza (xost nomida nuqta yo'q) uchun SSL majburiy emas.
+- Blueprint "Manual sync" bilan qo'llandi. Build logida barcha migratsiyalar bajarildi, namuna ma'lumotlar (33 sinf, 37 o'qituvchi, 1008 dars) yozildi va "Superuser created successfully" chiqdi.
+- **DIQQAT:** Render'ning bepul bazasi **30 kundan keyin tugaydi** (Render sahifasida aniq sana ko'rsatiladi). Undan oldin pullik rejaga (~$6–7/oy) o'tkazish yoki ma'lumotni boshqa bazaga ko'chirish kerak, aks holda ma'lumotlar o'chadi.
+- O'quvchilar ro'yxati repoga qo'yilmaydi (shaxsiy ma'lumot). U admin'da "Excel'dan yuklaş" orqali yuklanadi.
