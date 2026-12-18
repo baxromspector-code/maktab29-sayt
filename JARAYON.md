@@ -434,3 +434,14 @@ Sinflar "1-A, 1-B, 10-A, 11-A, 2-A..." tartibida chiqardi, chunki ular matn sifa
 - Sinfni avtomatik yaratish uchun "sinf qo'shish" huquqi kerak. Yangi sinf nomi `full_clean()` bilan tekshiriladi, lotinga mos harfi yo'q kirill harflari (masalan "Ё") rad etiladi.
 - Fayl cheklovlari: ko'pi bilan 10 000 qator va 30 ustun. .xlsx ichidagi ma'lumot jami 50 MB dan oshmasligi kerak (zip-bomba himoyasi). Buzuq fayl tushunarli xabar bilan rad etiladi.
 - Testlar: 37 ta, hammasi o'tdi.
+
+## 22-qadam: Haqiqiy o'quvchilar ro'yxati (Telegram'dagi suratlardan)
+- Manba: Telegram Saved Messages'dagi 34 ta `.HEIC` surat. Ular eMaktab jurnalining ekrandan olingan rasmlari.
+- HEIC'ni JPG'ga aylantirish uchun alohida vositalar muhitida `pillow-heif` ishlatildi. Ism ustuni kesib olinib, kattalashtirib o'qildi.
+- Natija: **32 ta sinf, 1001 nafar o'quvchi**. Ro'yxat `oquvchilar_29maktab.xlsx` faylida saqlandi. U `.gitignore` da, shuning uchun repoga tushmaydi.
+- Sinf harflari faqat A/B/V emas ekan: **2-D** va **5-G** sinflari ham bor. Import ularni avtomatik yaratdi.
+- Ro'yxat bazaga import moduli orqali yuklandi: `tahlil_qil` tekshirdi, `saqlash` yozdi. Bir sinfda jurnalning o'zida ikki marta bir xil yozilgan o'quvchi bor edi. Tekshiruv uni takror deb tashlab yuborardi, shuning uchun u qo'lda qo'shildi.
+- Taxminan 200 ta ism jurnalda kirillcha yozilgan. Ular lotinga o'girildi va Excel'dagi "Izoh" ustunida belgilandi.
+- Xira o'qilgan 35 ta qator Excel'da sariq rang bilan belgilandi. Ularni jurnal bilan solishtirib tekshirish kerak.
+
+> **Saboq:** ekrandagi jadvalni telefonda suratga olganda "moire" (to'lqinsimon chiziqlar) paydo bo'ladi. Kontrastni oshirish ularni kuchaytirib yubordi. Eng yaxshi natijani rasmni o'z holicha, yetarli o'lchamda kesib olish berdi.
