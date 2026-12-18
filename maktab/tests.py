@@ -538,3 +538,35 @@ class SoddaPanelTest(TestCase):
         self.assertEqual([s["nom"] for s in panel["sinflar"]], ["10-A", "10-B"])
         self.assertEqual([p["nom"] for p in panel["parallellar"]], [2, 10])
         self.assertTrue(next(p for p in panel["parallellar"] if p["nom"] == 10)["tanlangan"])
+
+
+class QidiruvTaklifTest(TestCase):
+    def setUp(self):
+        s = Sinf.objects.create(nomi="5-A")
+        Oquvchi.objects.create(familiya="Karimov", ism="Aziz", sinf=s)
+        Oquvchi.objects.create(familiya="Karimova", ism="Shahnoza", sinf=s)
+        Oquvchi.objects.create(familiya="Aliyev", ism="Bekzod", otasining_ismi="Karim o'g'li", sinf=s)
+        self.url = reverse("admin:maktab_oquvchi_taklif")
+
+    def natija(self, q):
+        return [n["fish"] for n in self.client.get(self.url, {"q": q}).json()["natijalar"]]
+
+    def test_bosh_harflar_boyicha(self):
+        self.client.force_login(User.objects.create_superuser("t", "", "sinov-parol-111"))
+        self.assertEqual(self.natija("kar")[:2], ["Karimov Aziz", "Karimova Shahnoza"])
+        self.assertIn("Aliyev Bekzod Karim o'g'li", self.natija("kar"))     # otasining ismi ham
+        self.assertEqual(self.natija("kar az"), ["Karimov Aziz"])             # ikki so'z
+        self.assertEqual(self.natija("Şahnoza"), ["Karimova Shahnoza"])       # yangi alifboda yozilsa ham
+        self.assertEqual(self.natija(""), [])
+
+    def test_begona_va_huquqsiz_kira_olmaydi(self):
+        self.assertEqual(self.client.get(self.url, {"q": "kar"}).status_code, 302)   # login sahifasiga
+        xodim = User.objects.create_user("x", password="sinov-parol-222", is_staff=True)
+        self.client.force_login(xodim)
+        self.assertEqual(self.client.get(self.url, {"q": "kar"}).status_code, 403)
+
+    def test_royxat_sahifasida_skript_ulangan(self):
+        self.client.force_login(User.objects.create_superuser("t", "", "sinov-parol-111"))
+        javob = self.client.get(reverse("admin:maktab_oquvchi_changelist"))
+        self.assertContains(javob, "admin_taklif.js")
+        self.assertContains(javob, 'id="taklif-sozlama"')

@@ -544,3 +544,18 @@ Foydalanuvchi: "filtr va saralash juda qiyin". O'ng tomondagi to'rt guruhli filt
 > **Saboq 2:** PostgreSQL sinovida `namuna` yiqildi. Sababi Windows konsoli (cp1252) yangi alifbodagi "ō" harfini chiqara olmagani edi. `manage.py` endi chiqishni UTF-8 ga o'tkazadi. Render (Linux) da bu muammo yo'q edi.
 
 - Tekshiruv: brauzerda 10 → 10-V → "Familiya (A–Z)" yo'li sinab ko'rildi; telefonda (375px) tugmalar katta, gorizontal siljish yo'q. Testlar: 54 ta, SQLite'da ham, PostgreSQL'da ham o'tdi.
+
+## 30-qadam: Qidiruvda jonli takliflar (Google'dagidek)
+O'quvchilar ro'yxatidagi qidiruv maydoniga harf yozilishi bilan pastda mos o'quvchilar chiqadi.
+- **Server:** `/admin/maktab/oquvchi/taklif/?q=...` JSON qaytaradi (`OquvchiAdmin.taklif_view`):
+  - har bir so'z familiya, ism yoki otasining ismi boshiga mos kelishi kerak, shuning uchun "kar az" Karimov Aziz'ni topadi; bosh qismdan topilmasa, so'z ichidan qidiriladi;
+  - eng mosi tepada: avval familiyasi mos kelganlar, keyin ismi, so'ng otasining ismi;
+  - yangi alifboda yozilsa ham topadi: "Şahnoza" → Shahnoza;
+  - ko'pi bilan 8 ta natija; faqat ko'rish huquqi bor xodim uchun.
+- **Brauzer** (`admin_taklif.js`):
+  - so'rov yozish to'xtagach 180 ms kutib yuboriladi, har bir tugmaga emas;
+  - mos qism qalin bilan ajratiladi, yonida sinf belgisi;
+  - ↑ ↓ bilan tanlanadi, Enter o'quvchi kartasini ochadi, Esc yopadi;
+  - oxirgi qator "hammasini qidiriş", u oddiy qidiruvni bajaradi;
+  - ismlar `textContent` bilan chiziladi, shuning uchun ism ichidagi belgi HTML bo'lib ishlamaydi.
+- Tekshiruv: brauzerda "shod" yozilganda 8 ta taklif chiqdi, strelka va Enter o'quvchi kartasini ochdi. Testlar: 57 ta, hammasi o'tdi.

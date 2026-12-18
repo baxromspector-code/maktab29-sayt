@@ -4,14 +4,15 @@ from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count, Exists, OuterRef, Q, Value
+from django.db.models import Case, Count, Exists, IntegerField, OuterRef, Q, Value, When
 from django.db.models.functions import Concat, Left, LPad, StrIndex
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import path, reverse
 from django.utils.html import format_html
 
 from . import oquvchi_import
+from .alifbo import eski_alifbo
 from .models import Ariza, Dars, Oqituvchi, Oquvchi, Sinf, Xabar, Yangilik
 
 admin.site.site_header = "29-maktab boşqaruv paneli"
@@ -407,9 +408,47 @@ class OquvchiAdmin(admin.ModelAdmin):
                 "hech_biri": not tanlangan_p and not tanlangan_s, "tanlangan_p": tanlangan_p,
                 "tozalash": "?" if request.GET else None}
 
+    def taklif_view(self, request):
+        """Qidiruv maydoniga yozilganda pastda chiqadigan takliflar (JSON).
+
+        Har bir so'z familiya, ism yoki otasining ismi boshiga mos kelishi kerak:
+        "kar az" -> Karimov Aziz. Bosh qism bo'yicha topilmasa, so'z ichidan ham
+        qidiriladi. Yangi alifboda yozilsa ham ("Şa") eski yozuvdagi "Sha" topiladi.
+        """
+        if not self.has_view_permission(request):
+            raise PermissionDenied
+        sorov = eski_alifbo(request.GET.get("q", "")).strip()[:60]
+        sozlar = [s for s in sorov.split() if s][:4]
+        if not sozlar:
+            return JsonResponse({"natijalar": []})
+
+        def topish(qidiruv):
+            q = Q()
+            for soz in sozlar:
+                q &= (Q(**{f"familiya__{qidiruv}": soz}) | Q(**{f"ism__{qidiruv}": soz})
+                      | Q(**{f"otasining_ismi__{qidiruv}": soz}))
+            # eng mosi tepada: familiya boshidan mos -> ism -> otasining ismi
+            birinchi = sozlar[0]
+            mosligi = Case(When(familiya__istartswith=birinchi, then=Value(0)),
+                           When(ism__istartswith=birinchi, then=Value(1)),
+                           default=Value(2), output_field=IntegerField())
+            return (Oquvchi.objects.filter(q).select_related("sinf")
+                    .annotate(_moslik=mosligi).order_by("_moslik", "familiya", "ism"))
+
+        topilgan = list(topish("istartswith")[:8])
+        if len(topilgan) < 8:
+            bor = {o.pk for o in topilgan}
+            topilgan += [o for o in topish("icontains")[:16] if o.pk not in bor][:8 - len(topilgan)]
+        return JsonResponse({"natijalar": [
+            {"fish": o.fish, "sinf": o.sinf.nomi, "faol": o.faol,
+             "url": reverse("admin:maktab_oquvchi_change", args=[o.pk])}
+            for o in topilgan
+        ]})
+
     def get_urls(self):
         return [
             path("yuklash/", self.admin_site.admin_view(self.yuklash_view), name="maktab_oquvchi_yuklash"),
+            path("taklif/", self.admin_site.admin_view(self.taklif_view), name="maktab_oquvchi_taklif"),
         ] + super().get_urls()
 
     def yuklash_view(self, request):

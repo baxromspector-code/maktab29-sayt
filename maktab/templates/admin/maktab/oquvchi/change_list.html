@@ -5,6 +5,11 @@
   O'ng tomondagi murakkab filtr paneli CSS'da yashirilgan.
 {% endcomment %}
 
+{% load static %}
+{% block extrahead %}{{ block.super }}
+<script src="{% static 'maktab/admin_taklif.js' %}" defer></script>
+{% endblock %}
+
 {% block object-tools-items %}
   {% if has_add_permission %}
     <li><a href="{% url 'admin:maktab_oquvchi_yuklash' %}" class="addlink">Excel'dan yuklaş</a></li>
@@ -51,5 +56,7 @@
   </div>
 </div>
 {% endif %}
+{# qidiruv takliflari qaysi manzildan olinadi (admin_taklif.js o'qiydi) #}
+<div id="taklif-sozlama" data-url="{% url 'admin:maktab_oquvchi_taklif' %}" hidden></div>
 {{ block.super }}
 {% endblock %}
