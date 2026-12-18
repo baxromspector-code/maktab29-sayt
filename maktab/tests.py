@@ -425,3 +425,15 @@ class RasmKichraytirishTest(TestCase):
         Image.new("RGB", (400, 300), "white").save(kichik, "JPEG")
         kichik.size = len(kichik.getvalue())
         self.assertIsNone(kichraytir(kichik))
+
+
+class RasmBombaTest(TestCase):
+    def test_juda_katta_olchamli_rasm_rad_etiladi(self):
+        from django.core.exceptions import ValidationError as VE
+        from PIL import Image
+        from .rasm import piksel_tekshir
+        fayl = BytesIO()
+        Image.new("1", (9000, 9000)).save(fayl, "PNG")     # fayli kichik, ochilganda 81 MP
+        self.assertLess(len(fayl.getvalue()), 100_000)
+        with self.assertRaises(VE):
+            piksel_tekshir(fayl)

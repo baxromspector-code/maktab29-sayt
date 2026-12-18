@@ -489,3 +489,5 @@ O'lchov: sahifaning eng og'ir qismi shriftlar edi. Ular Google'dan 8 ta fayl, ja
 ### Tekshiruv
 - Testlar: 43 ta (alifbo va rasm kichraytirish uchun yangilari bilan), hammasi o'tdi.
 - 7 ta ochiq sahifada eski yozuvdagi so'z qolmagan. Telefon kengligida (375px) gorizontal siljish yo'q.
+
+> **Xavfsizlik tuzatishi (rasm):** kichik fayl ichiga ochilganda gigabaytlab xotira oladigan rasm ("dekompressiya bombasi") yashirilishi mumkin. Endi rasm o'lchami to'liq ochishdan oldin, faqat sarlavhadan tekshiriladi: eng ko'pi 40 megapiksel. Oshsa, admin formada tushunarli xato chiqadi. JPEG'lar kichraytirilgan holda o'qiladi (`draft`), shuning uchun xotira kam sarflanadi. Testlar: 44 ta, hammasi o'tdi.
