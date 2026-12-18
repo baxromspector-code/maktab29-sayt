@@ -427,3 +427,10 @@ Sinflar "1-A, 1-B, 10-A, 11-A, 2-A..." tartibida chiqardi, chunki ular matn sifa
 ### Tekshiruv
 - 34 ta test (13 tasi yangi) SQLite'da ham, PostgreSQL'da ham o'tdi.
 - Brauzerda 1033 nafar soxta o'quvchi yuklandi: filtr va qidiruv ishladi, sinflar bo'yicha sonlar to'g'ri chiqdi. Keyin soxta ma'lumotlar o'chirildi.
+
+### Xavfsizlik tuzatishlari (avtomatik tekshiruvdan keyin)
+- "Sinfga o'tkazish" va "Ketgan deb belgilash" amallari endi faqat tahrirlash huquqi bor xodimga ishlaydi (`permissions=["change"]`). Faqat ko'rish huquqi bor kotiba ularni bajara olmaydi.
+- Excel'ga yuklab olishda `=`, `+`, `-`, `@` bilan boshlanadigan qiymat oldiga `'` qo'yiladi. Aks holda Excel uni formula sifatida bajarib yuborardi ("formula injection").
+- Sinfni avtomatik yaratish uchun "sinf qo'shish" huquqi kerak. Yangi sinf nomi `full_clean()` bilan tekshiriladi, lotinga mos harfi yo'q kirill harflari (masalan "Ё") rad etiladi.
+- Fayl cheklovlari: ko'pi bilan 10 000 qator va 30 ustun. .xlsx ichidagi ma'lumot jami 50 MB dan oshmasligi kerak (zip-bomba himoyasi). Buzuq fayl tushunarli xabar bilan rad etiladi.
+- Testlar: 37 ta, hammasi o'tdi.

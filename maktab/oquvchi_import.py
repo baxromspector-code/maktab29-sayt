@@ -13,6 +13,7 @@ ko'rib chiqadi, keyin tasdiqlaydi.
 import csv
 import io
 import re
+import zipfile
 from dataclasses import dataclass, field
 from datetime import date, datetime
 
@@ -21,6 +22,13 @@ from django.db import transaction
 # Kirill harfi -> sinf nomida ishlatiladigan lotin harfi.
 # Diqqat: kirill "В" bu V, lotin "B" esa B. Ko'rinishi bir xil, kodi har xil.
 KIRILL_LOTIN = {"А": "A", "Б": "B", "В": "V", "Г": "G", "Д": "D", "Е": "E", "Ж": "J"}
+
+# Cheklovlar: 1033 o'quvchi uchun bemalol yetadi, lekin buzuq yoki ataylab
+# shishirilgan fayl (masalan, siqilganda 1 MB, ochilganda 5 GB bo'ladigan
+# "zip-bomba") serverni qotirib qo'ymasin.
+ENG_KOP_QATOR = 10_000
+ENG_KOP_USTUN = 30
+ENG_KATTA_OCHILGAN = 50 * 1024 * 1024   # .xlsx ichidagi fayllar jami 50 MB
 
 # Sarlavha qaysi maydonga tegishli: normallashtirilgan sarlavhada shu so'zlardan
 # biri bo'lsa, ustun o'sha maydonga biriktiriladi. Tartib muhim: "fish" avval
@@ -61,10 +69,10 @@ def sinf_nomi(qiymat):
     m = re.search(r"(\d{1,2})\s*[-–—]?\s*[\"«'“]?\s*([A-ZА-ЯЁ])", matn)
     if not m:
         return None
-    raqam, harf = int(m.group(1)), m.group(2)
-    if not 1 <= raqam <= 11:
-        return None
-    return f"{raqam}-{KIRILL_LOTIN.get(harf, harf)}"
+    raqam, harf = int(m.group(1)), KIRILL_LOTIN.get(m.group(2), m.group(2))
+    if not 1 <= raqam <= 11 or not ("A" <= harf <= "Z"):
+        return None  # masalan kirill "Ё": lotinga mos harfi yo'q
+    return f"{raqam}-{harf}"
 
 
 def _sana(qiymat):
@@ -107,9 +115,25 @@ def _varaqlar(fayl, nomi):
     nomi = nomi.lower()
     if nomi.endswith(".xlsx"):
         from openpyxl import load_workbook
+        try:
+            with zipfile.ZipFile(fayl) as zf:
+                ochilgan = sum(i.file_size for i in zf.infolist())
+        except zipfile.BadZipFile:
+            raise ValueError("Bu haqiqiy .xlsx fayl emas")
+        if ochilgan > ENG_KATTA_OCHILGAN:
+            raise ValueError("Fayl ichidagi ma'lumot juda katta")
+        fayl.seek(0)
         kitob = load_workbook(fayl, read_only=True, data_only=True)
+        jami = 0
         for varaq in kitob.worksheets:
-            yield varaq.title, list(varaq.iter_rows(values_only=True))
+            qatorlar = []
+            for qator in varaq.iter_rows(values_only=True, max_col=ENG_KOP_USTUN):
+                jami += 1
+                if jami > ENG_KOP_QATOR:
+                    kitob.close()
+                    raise ValueError(f"Faylda {ENG_KOP_QATOR} dan ortiq qator bor")
+                qatorlar.append(qator)
+            yield varaq.title, qatorlar
         kitob.close()
     elif nomi.endswith(".csv"):
         xom = fayl.read()
@@ -122,7 +146,12 @@ def _varaqlar(fayl, nomi):
         else:
             raise ValueError("Fayl kodlashini aniqlab bo'lmadi (UTF-8 yoki Windows-1251 bo'lishi kerak)")
         ajratgich = ";" if matn.count(";") > matn.count(",") else ","
-        yield "CSV", list(csv.reader(io.StringIO(matn), delimiter=ajratgich))
+        qatorlar = []
+        for qator in csv.reader(io.StringIO(matn), delimiter=ajratgich):
+            if len(qatorlar) >= ENG_KOP_QATOR:
+                raise ValueError(f"Faylda {ENG_KOP_QATOR} dan ortiq qator bor")
+            qatorlar.append(qator[:ENG_KOP_USTUN])
+        yield "CSV", qatorlar
     else:
         raise ValueError("Faqat .xlsx yoki .csv fayl yuklang. Eski .xls bo'lsa, Excel'da "
                          "«Saqlash sifatida → Excel kitobi (.xlsx)» qiling.")
@@ -234,7 +263,10 @@ def saqlash(qatorlar, sinf_yaratish=False):
         if not sinf_yaratish:
             raise ValueError("Bazada yo'q sinflar: " + ", ".join(sorted(yetishmaydi)))
         for nomi in yetishmaydi:
-            sinflar[nomi] = Sinf.objects.create(nomi=nomi)
+            sinf = Sinf(nomi=nomi)
+            sinf.full_clean()  # "5-A" formatini modeldagi validator tekshiradi
+            sinf.save()
+            sinflar[nomi] = sinf
 
     Oquvchi.objects.bulk_create([
         Oquvchi(**{**q, "sinf": sinflar[q["sinf"]],

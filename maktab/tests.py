@@ -207,6 +207,7 @@ class SinfNomiTest(TestCase):
         self.assertEqual(sinf_nomi("11 \"Б\" класс"), "11-B")
         self.assertIsNone(sinf_nomi("Jami"))
         self.assertIsNone(sinf_nomi("15-A"))
+        self.assertIsNone(sinf_nomi("5-Ё"))
 
 
 class OquvchiAdminTest(TestCase):
@@ -289,6 +290,33 @@ class OquvchiAdminTest(TestCase):
         self.tasdiqla()
         self.assertTrue(Sinf.objects.filter(nomi="5-G").exists())
         self.assertEqual(Oquvchi.objects.count(), 1)
+
+    def test_excelga_formula_tushmaydi(self):
+        Oquvchi.objects.create(familiya="=HYPERLINK(\"http://x\")", ism="Aziz",
+                               sinf=Sinf.objects.get(nomi="5-A"), ota_ona_telefon="+998901234567")
+        javob = self.client.post(reverse("admin:maktab_oquvchi_changelist"), {
+            "action": "excelga_yuklab_olish", "_selected_action": list(Oquvchi.objects.values_list("pk", flat=True))})
+        from openpyxl import load_workbook
+        varaq = load_workbook(BytesIO(javob.content)).active
+        self.assertTrue(str(varaq["B2"].value).startswith("'="))
+        self.assertEqual(varaq["H2"].value, "'+998901234567")
+
+    def test_faqat_korish_huquqli_xodim_sinfni_ozgartira_olmaydi(self):
+        from django.contrib.auth.models import Permission
+        xodim = User.objects.create_user("kotiba", password="sinov-parol-456", is_staff=True)
+        xodim.user_permissions.add(Permission.objects.get(codename="view_oquvchi"))
+        a5 = Sinf.objects.get(nomi="5-A")
+        o = Oquvchi.objects.create(familiya="Karimov", ism="Aziz", sinf=a5)
+        self.client.force_login(xodim)
+        self.client.post(reverse("admin:maktab_oquvchi_changelist"), {
+            "action": "sinfga_otkazish", "_selected_action": [o.pk], "yangi_sinf": Sinf.objects.get(nomi="6-A").pk})
+        o.refresh_from_db()
+        self.assertEqual(o.sinf, a5)
+        self.assertEqual(self.client.get(self.url).status_code, 403)   # yuklash ham yopiq
+
+    def test_buzuq_xlsx(self):
+        javob = self.yukla("royxat.xlsx", b"bu zip emas")
+        self.assertContains(javob, "haqiqiy .xlsx fayl emas")
 
     def test_notogri_fayl_turi(self):
         javob = self.yukla("royxat.docx", b"salom")

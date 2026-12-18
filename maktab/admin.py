@@ -132,6 +132,17 @@ class ArizaAdmin(admin.ModelAdmin):
 
 # ---------------------------------------------------------------- O'quvchilar
 
+def _formulasiz(qiymat):
+    """Excel'ga yozishdan oldin: "=..." kabi matn formula bo'lib ishlab ketmasin.
+
+    Masalan telefon maydoniga "=HYPERLINK(...)" yozilgan bo'lsa, fayl ochilganda
+    Excel uni bajarib yuborardi. Oldiga ' qo'yilsa, oddiy matn bo'lib qoladi.
+    """
+    if isinstance(qiymat, str) and qiymat[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + qiymat
+    return qiymat
+
+
 class SinfRaqamiFilter(admin.SimpleListFilter):
     """O'ng paneldagi filtr: 1-sinflar, 2-sinflar ... 11-sinflar (parallel bo'yicha)."""
     title = "sinf raqami (parallel)"
@@ -193,7 +204,8 @@ class OquvchiAdmin(admin.ModelAdmin):
 
     # --- amallar (ro'yxatda belgilab, pastdagi "Amal" menyusidan tanlanadi)
 
-    @admin.action(description="Tanlanganlarni boshqa sinfga o'tkazish")
+    # permissions=["change"]: faqat o'zgartirish huquqi bor xodimga ko'rinadi va ishlaydi
+    @admin.action(description="Tanlanganlarni boshqa sinfga o'tkazish", permissions=["change"])
     def sinfga_otkazish(self, request, queryset):
         sinf_id = request.POST.get("yangi_sinf")
         if not sinf_id:
@@ -204,12 +216,12 @@ class OquvchiAdmin(admin.ModelAdmin):
         soni = queryset.update(sinf=sinf)
         self.message_user(request, f"{soni} nafar o'quvchi {sinf} sinfiga o'tkazildi.")
 
-    @admin.action(description="Tanlanganlarni «maktabdan ketgan» deb belgilash")
+    @admin.action(description="Tanlanganlarni «maktabdan ketgan» deb belgilash", permissions=["change"])
     def ketgan_deb_belgilash(self, request, queryset):
         soni = queryset.update(faol=False)
         self.message_user(request, f"{soni} nafar o'quvchi faol emas deb belgilandi.")
 
-    @admin.action(description="Tanlanganlarni Excel faylga yuklab olish")
+    @admin.action(description="Tanlanganlarni Excel faylga yuklab olish", permissions=["view"])
     def excelga_yuklab_olish(self, request, queryset):
         from openpyxl import Workbook
         kitob = Workbook()
@@ -218,8 +230,9 @@ class OquvchiAdmin(admin.ModelAdmin):
         varaq.append(["№", "Familiya", "Ism", "Otasining ismi", "Sinf", "Jinsi",
                       "Tug'ilgan sana", "Ota-ona telefoni", "Maktabda o'qiydi"])
         for n, o in enumerate(queryset.select_related("sinf").order_by("sinf__nomi", "familiya", "ism"), 1):
-            varaq.append([n, o.familiya, o.ism, o.otasining_ismi, o.sinf.nomi, o.get_jinsi_display(),
-                          o.tugilgan_sana, o.ota_ona_telefon, "ha" if o.faol else "yo'q"])
+            varaq.append([n] + [_formulasiz(x) for x in [
+                o.familiya, o.ism, o.otasining_ismi, o.sinf.nomi, o.get_jinsi_display(),
+                o.tugilgan_sana, o.ota_ona_telefon, "ha" if o.faol else "yo'q"]])
         for ustun, kenglik in zip("ABCDEFGHI", [5, 18, 14, 18, 7, 11, 14, 17, 10]):
             varaq.column_dimensions[ustun].width = kenglik
         javob = HttpResponse(content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
@@ -256,6 +269,9 @@ class OquvchiAdmin(admin.ModelAdmin):
             return redirect("admin:maktab_oquvchi_changelist")
 
         form = YuklashForm(request.POST or None, request.FILES or None)
+        if (request.method == "POST" and form.is_valid() and form.cleaned_data["sinf_yaratish"]
+                and not request.user.has_perm("maktab.add_sinf")):
+            form.add_error("sinf_yaratish", "Sinf yaratishga huquqingiz yo'q.")
         if request.method == "POST" and form.is_valid():
             fayl = form.cleaned_data["fayl"]
             mavjud = set(Sinf.objects.values_list("nomi", flat=True))
