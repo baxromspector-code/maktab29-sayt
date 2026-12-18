@@ -511,3 +511,18 @@ Manzilda hudud bor edi, lekin u faqat pastki qismda va "Aloqa" sahifasida ko'rin
 - **Brauzer tab nomi, qidiruv tavsifi (meta), pastki qism, "Maktab haqida":** to'liq rasmiy nom.
 - **Admin kirish sahifasi:** jurnal muqovasida hudud yozilgan.
 - Tekshiruv: telefonda (375px) gorizontal siljish yo'q, kompyuterda (1280px) menyu bir qatorda. Testlar: 47 ta, hammasi o'tdi.
+
+## 28-qadam: Admin panelda qulay filtrlash va ish
+- **Bosh sahifada qisqa hisobot:** to'rtta manila kartochka. Ularda faol o'quvchilar, yangi arizalar, o'qilmagan xabarlar va sinflar (o'quvchisizlari bilan) soni ko'rinadi. Kartochkani bosish tegishli ro'yxatni darhol filtrlangan holda ochadi. Ko'rilishi kerak bo'lgan narsa bor kartochka qizil chiziq bilan ajraladi. Kod: `admin.py` da `_statistika()`, `templates/admin/index.html`.
+- **Filtrlar tugmacha ko'rinishida** (`filtr_chiplar.html`): uzun ro'yxat o'rniga "5-sinf (120)", "5-A (28)" kabi ixcham tugmachalar. Telefonda bosish oson. `show_facets = ALWAYS` har bir variant yonida sonini ko'rsatadi.
+- **Aqlli sinf filtri:** parallel tanlansa (masalan 5-sinf), "Sinf" filtrida faqat 5-A, 5-B, 5-V, 5-G chiqadi. O'quvchisiz sinflar ko'rsatilmaydi.
+- **O'quvchilar ro'yxati:**
+  - sinf manila belgi bo'lib chiqadi, bosilsa o'sha sinf ro'yxati ochiladi;
+  - "Yoşi" ustuni tug'ilgan sanadan hisoblanadi;
+  - qidiruv ostida ko'rsatma bor ("Karimov Aziz" deb yozsa ham topadi).
+- **Arizalar:** holat rangli belgi bilan ko'rsatiladi: yangi qizil, ko'rib chiqilmoqda sariq, joylashtirildi yashil, rad kulrang.
+- Tarjima: "Show all" endi "Hammasini kōrsatiş".
+
+> **Saboq:** o'quvchisi bor sinflarni `oquvchilar__isnull=False` bilan tanlaganda har bir o'quvchi uchun alohida qator qaytdi: "1-A" 34 marta chiqdi. `distinct()` sinflarning songa aylantirib saralanishi bilan birga ishonchsiz. Yechim: `pk__in=Oquvchi.objects.values("sinf_id")`, ya'ni ichki so'rov.
+
+- Tekshiruv: kompyuter (1366px) va telefon (375px) kengligida ko'rildi, gorizontal siljish yo'q. Sinov arizalari keyin o'chirildi. Testlar: 50 ta, hammasi o'tdi.

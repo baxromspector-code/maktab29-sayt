@@ -462,3 +462,36 @@ class HududTest(TestCase):
         self.assertContains(javob, "<title>Buxoro viloyati Romitan tumani 29-sonli")
         self.assertContains(javob, '<p class="muqova-hudud">Buxoro viloyati, Romitan tumani</p>')
         self.assertContains(self.client.get(reverse("admin:login")), "Buxoro viloyati, Romitan tumani")
+
+
+class AdminQulaylikTest(TestCase):
+    def setUp(self):
+        for nomi in ["5-A", "5-B", "6-A", "7-A"]:
+            Sinf.objects.create(nomi=nomi)
+        for f, s in [("Karimov", "5-A"), ("Aliyev", "5-B"), ("Valiyev", "6-A")]:
+            Oquvchi.objects.create(familiya=f, ism="Aziz", sinf=Sinf.objects.get(nomi=s))
+        self.client.force_login(User.objects.create_superuser("t", "", "sinov-parol-777"))
+
+    def test_bosh_sahifa_hisoboti(self):
+        Ariza.objects.create(bola_ism="Bola", tugilgan_sana=date(2019, 1, 1), sinf_raqami=1,
+                             ota_ona_ism="Ota", telefon="+998901112233", manzil="m", rozilik=True)
+        stat = {k["nom"]: k for k in self.client.get(reverse("admin:index")).context["statistika"]}
+        self.assertEqual(stat["ōquvçi"]["son"], 3)
+        self.assertEqual(stat["yangi ariza"]["son"], 1)
+        self.assertIn("holat__exact=yangi", stat["yangi ariza"]["havola"])
+        self.assertIn("1 tasida", stat["sinf"]["izoh"])            # 7-A da o'quvchi yo'q
+
+    def test_filtr_tugmachalari_va_parallel(self):
+        url = reverse("admin:maktab_oquvchi_changelist")
+        javob = self.client.get(url, {"parallel": "5"})
+        self.assertContains(javob, 'class="filtr-chiplar"')
+        self.assertContains(javob, "5-sinf (2)")                    # facet soni
+        self.assertContains(javob, "5-A (1)")
+        self.assertNotContains(javob, "6-A (")                      # boshqa parallel sinfi chiqmaydi
+        self.assertNotContains(javob, "7-A (")                      # o'quvchisiz sinf chiqmaydi
+        self.assertContains(javob, 'class="sinf-belgi"')
+
+    def test_ariza_holat_belgisi(self):
+        Ariza.objects.create(bola_ism="Bola", tugilgan_sana=date(2019, 1, 1), sinf_raqami=1, holat="rad",
+                             ota_ona_ism="Ota", telefon="+998901112233", manzil="m", rozilik=True)
+        self.assertContains(self.client.get(reverse("admin:maktab_ariza_changelist")), 'class="holat holat-rad"')

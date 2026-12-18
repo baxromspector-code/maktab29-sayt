@@ -1,0 +1,21 @@
+{% extends "admin/index.html" %}
+{% comment %}
+  Bosh sahifa tepasida qisqa hisobot: kartochkani bosish shu ro'yxatni ochadi.
+  "muhim" kartochka son 0 dan katta bo'lsa qizil chiziq bilan ajraladi.
+{% endcomment %}
+{% block content %}
+{% if statistika %}
+<ul class="hisobot">
+  {% for k in statistika %}
+  <li class="hisobot-karta{% if k.muhim and k.son %} diqqat{% endif %}">
+    <a href="{{ k.havola }}">
+      <span class="hisobot-son">{{ k.son }}</span>
+      <span class="hisobot-nom">{{ k.nom }}</span>
+      <span class="hisobot-izoh">{{ k.izoh }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{{ block.super }}
+{% endblock %}

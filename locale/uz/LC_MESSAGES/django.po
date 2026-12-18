@@ -1357,9 +1357,6 @@ msgstr "Izlaş"
 msgid "Reset my password"
 msgstr "Parolimni tiklaş"
 
-msgid "All dates"
-msgstr "Barça sanalar"
-
 msgid "Select %s"
 msgstr "%sni tanlaş"
 
@@ -1760,3 +1757,9 @@ msgstr "{name} “{obj}” saqlandi."
 
 msgid "The %(name)s “%(obj)s” was deleted successfully."
 msgstr "%(name)s “%(obj)s” ōçirildi."
+
+msgid "Show all"
+msgstr "Hammasini kōrsatiş"
+
+msgid "All dates"
+msgstr "Barça sanalar"

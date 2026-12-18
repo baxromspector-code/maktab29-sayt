@@ -36,6 +36,61 @@ def _tartibli_royxat(self, request, app_label=None):
 admin.AdminSite.get_app_list = _tartibli_royxat
 
 
+def _statistika():
+    """Admin bosh sahifasidagi qisqa hisobot: bir qarashda nima qilish kerakligi."""
+    roy = lambda nom, q="": reverse(f"admin:maktab_{nom}_changelist") + q
+    faol = Oquvchi.objects.filter(faol=True)
+    ogil, qiz = faol.filter(jinsi="o").count(), faol.filter(jinsi="q").count()
+    jins_izoh = f"{ogil} ōğil, {qiz} qiz" if ogil + qiz else "maktabda ōqiyotganlar"
+    bosh_sinflar = Sinf.objects.annotate(n=Count("oquvchilar")).filter(n=0).count()
+    return [
+        {"son": faol.count(), "nom": "ōquvçi", "izoh": jins_izoh,
+         "havola": roy("oquvchi", "?faol__exact=1")},
+        {"son": Ariza.objects.filter(holat="yangi").count(), "nom": "yangi ariza", "izoh": "kōrib çiqiş kerak",
+         "havola": roy("ariza", "?holat__exact=yangi"), "muhim": True},
+        {"son": Xabar.objects.filter(oqilgan=False).count(), "nom": "ōqilmagan xabar", "izoh": "«Aloqa» formasidan",
+         "havola": roy("xabar", "?oqilgan__exact=0"), "muhim": True},
+        {"son": Sinf.objects.count(), "nom": "sinf", "izoh": f"{bosh_sinflar} tasida ōquvçi yōq" if bosh_sinflar else "hammasida ōquvçi bor",
+         "havola": roy("sinf")},
+    ]
+
+
+_asl_index = admin.AdminSite.index
+
+
+def _index(self, request, extra_context=None):
+    return _asl_index(self, request, {**(extra_context or {}), "statistika": _statistika()})
+
+
+admin.AdminSite.index = _index
+
+
+# ---------------------------------------------------------------- Filtrlar
+
+CHIPLAR = "admin/maktab/filtr_chiplar.html"
+
+
+class SinfFiltri(admin.RelatedFieldListFilter):
+    """Aniq sinf: 1-A, 1-B ... tugmachalar; faqat o'quvchisi bor sinflar."""
+    template = CHIPLAR
+
+    def field_choices(self, field, request, model_admin):
+        # har sinf bir marta (distinct); parallel tanlangan bo'lsa, faqat shu parallel sinflari
+        sinflar = Sinf.objects.filter(pk__in=Oquvchi.objects.values("sinf_id"))
+        parallel = request.GET.get("parallel")
+        if parallel and parallel.isdigit():
+            sinflar = sinflar.filter(nomi__startswith=f"{parallel}-")
+        return [(s.pk, s.nomi) for s in sinflar]
+
+
+class TugmachaFiltr(admin.ChoicesFieldListFilter):
+    template = CHIPLAR
+
+
+class TugmachaHaYoq(admin.BooleanFieldListFilter):
+    template = CHIPLAR
+
+
 @admin.register(Yangilik)
 class YangilikAdmin(admin.ModelAdmin):
     list_display = ["sarlavha", "sana", "chop_etilgan"]
@@ -89,16 +144,19 @@ class DarsAdmin(admin.ModelAdmin):
 class XabarAdmin(admin.ModelAdmin):
     list_display = ["ism", "telefon", "yuborilgan", "oqilgan"]
     list_editable = ["oqilgan"]
-    list_filter = ["oqilgan"]
+    list_filter = [("oqilgan", TugmachaHaYoq)]
+    show_facets = admin.ShowFacets.ALWAYS
     readonly_fields = ["ism", "telefon", "matn", "yuborilgan"]  # xabarni o'zgartirib bo'lmaydi
 
 
 @admin.register(Ariza)
 class ArizaAdmin(admin.ModelAdmin):
-    list_display = ["raqam", "bola_ism", "sinf_raqami", "ota_ona_ism", "telefon", "holat",
+    list_display = ["raqam", "bola_ism", "sinf_raqami", "ota_ona_ism", "telefon", "holat_belgi",
                     "biriktirilgan_sinf", "takror", "yuborilgan"]
     list_display_links = ["raqam", "bola_ism"]
-    list_filter = ["holat", "sinf_raqami"]           # o'ng tomonda: holat va sinf bo'yicha saralash
+    list_filter = [("holat", TugmachaFiltr), ("sinf_raqami", TugmachaFiltr)]
+    show_facets = admin.ShowFacets.ALWAYS
+    search_help_text = "Bolaning yoki ota-onaning ismi, yoki telefon raqami."
     search_fields = ["bola_ism", "ota_ona_ism", "telefon"]
     autocomplete_fields = ["biriktirilgan_sinf"]     # 33 ta sinfdan qidirib tanlash
     date_hierarchy = "yuborilgan"
@@ -133,6 +191,11 @@ class ArizaAdmin(admin.ModelAdmin):
     def raqam(self, obj):
         return obj.raqam
 
+    @admin.display(description="Holat", ordering="holat")
+    def holat_belgi(self, obj):
+        # rangli belgi: yangi — qizil, ko'rilmoqda — sariq, joylashtirildi — yashil, rad — kulrang
+        return format_html('<span class="holat holat-{}">{}</span>', obj.holat, obj.get_holat_display())
+
     @admin.action(description="Tanlanganlarni «Kōrib çiqilmoqda» deb belgilaş")
     def korib_chiqilmoqda(self, request, queryset):
         soni = queryset.filter(holat="yangi").update(holat="korilmoqda")
@@ -162,12 +225,13 @@ def _formulasiz(qiymat):
 
 
 class SinfRaqamiFilter(admin.SimpleListFilter):
-    """O'ng paneldagi filtr: 1-sinflar, 2-sinflar ... 11-sinflar (parallel bo'yicha)."""
-    title = "sinf raqami (parallel)"
+    """O'ng paneldagi filtr: 1, 2 ... 11 (parallel bo'yicha), tugmacha ko'rinishida."""
+    title = "parallel (sinf raqami)"
     parameter_name = "parallel"
+    template = CHIPLAR
 
     def lookups(self, request, model_admin):
-        return [(str(n), f"{n}-sinflar") for n in range(1, 12)]
+        return [(str(n), f"{n}-sinf") for n in range(1, 12)]
 
     def queryset(self, request, queryset):
         if self.value():
@@ -200,11 +264,13 @@ class YuklashForm(forms.Form):
 
 @admin.register(Oquvchi)
 class OquvchiAdmin(admin.ModelAdmin):
-    list_display = ["fish", "sinf", "jinsi", "tugilgan_sana", "ota_ona_telefon", "faol"]
+    list_display = ["fish", "sinf_havola", "jinsi", "yoshi", "ota_ona_telefon", "faol"]
     list_display_links = ["fish"]
-    list_filter = [SinfRaqamiFilter, "sinf", "jinsi", "faol"]
+    list_filter = [SinfRaqamiFilter, ("sinf", SinfFiltri), ("jinsi", TugmachaFiltr), ("faol", TugmachaHaYoq)]
+    show_facets = admin.ShowFacets.ALWAYS      # har bir filtr yonida soni: "5-A (32)"
     # "Karimov Aziz" deb yozsa ham topadi: har bir so'z alohida qidiriladi
     search_fields = ["familiya", "ism", "otasining_ismi", "ota_ona_telefon"]
+    search_help_text = "Familiya, ism, otasining ismi yoki telefon. Bir neçta sōz yozsa ham bōladi: «Karimov Aziz»."
     list_select_related = ["sinf"]
     list_per_page = 50
     autocomplete_fields = ["sinf"]
@@ -219,6 +285,19 @@ class OquvchiAdmin(admin.ModelAdmin):
     @admin.display(description="F.I.Ş.", ordering="familiya")
     def fish(self, obj):
         return obj.fish
+
+    @admin.display(description="Sinf", ordering="sinf__nomi")
+    def sinf_havola(self, obj):
+        # bosilsa shu sinf ro'yxati ochiladi
+        manzil = reverse("admin:maktab_oquvchi_changelist") + f"?sinf__id__exact={obj.sinf_id}"
+        return format_html('<a class="sinf-belgi" href="{}" title="{} ōquvçilari">{}</a>', manzil, obj.sinf, obj.sinf)
+
+    @admin.display(description="Yoşi", ordering="-tugilgan_sana")
+    def yoshi(self, obj):
+        if not obj.tugilgan_sana:
+            return "—"
+        bugun = date.today(); t = obj.tugilgan_sana
+        return bugun.year - t.year - ((bugun.month, bugun.day) < (t.month, t.day))
 
     # --- amallar (ro'yxatda belgilab, pastdagi "Amal" menyusidan tanlanadi)
 

@@ -563,3 +563,107 @@ body.login .kirish-varaq .submit-row input:hover { background: linear-gradient(#
 @media (prefers-reduced-motion: reduce) {
   .button:active, input[type=submit]:active { transform: none; }
 }
+
+/* ---------- 13. Qulaylik: filtr tugmachalari, hisobot, belgilar ---------- */
+
+/* Filtr: uzun ro'yxat o'rniga ixcham tugmachalar ("5-A (32)") */
+body #changelist-filter ul.filtr-chiplar {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 4px 12px 14px;
+  margin: 0;
+  border: 0;
+}
+body #changelist-filter ul.filtr-chiplar li {
+  list-style: none;
+  margin: 0; padding: 0;
+  border: 0;
+}
+body #changelist-filter ul.filtr-chiplar a {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--chiziq);
+  border-radius: 999px;
+  background: #FFFEFA;
+  color: var(--body-fg);
+  font-size: .85rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body #changelist-filter ul.filtr-chiplar a:hover { border-color: var(--latun); background: #FBF0D6; color: var(--body-loud-color); }
+body #changelist-filter ul.filtr-chiplar li.selected a {
+  background: var(--charm);
+  border-color: var(--charm);
+  color: #FBF3E4;
+  font-weight: 600;
+}
+body #changelist-filter details summary { padding: 10px 12px 6px; }
+body #changelist-filter { min-width: 260px; }
+
+/* Bosh sahifa: qisqa hisobot kartochkalari (manila kartotekaga o'xshash) */
+.hisobot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.hisobot li, body ul.hisobot li { list-style: none; margin: 0; padding: 0; }
+.hisobot-karta a {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--manila-chiziq);
+  border-radius: 6px;
+  background: var(--manila);
+  color: var(--manila-matn);
+  text-decoration: none;
+  box-shadow: 0 1px 0 #FFF8E4 inset, 0 8px 16px -12px rgba(60, 40, 10, .55);
+}
+.hisobot-karta a:hover { background: #F5E5BD; color: var(--body-loud-color); }
+.hisobot-son { display: block; font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--body-loud-color); }
+.hisobot-nom { display: block; margin-top: 4px; font-weight: 600; }
+.hisobot-izoh { display: block; margin-top: 2px; font-size: .82rem; color: var(--body-quiet-color); }
+/* ko'rilishi kerak bo'lgan narsa bor: chap chetda qizil chiziq */
+.hisobot-karta.diqqat a { box-shadow: inset 4px 0 0 var(--qizil), 0 8px 16px -12px rgba(60, 40, 10, .55); }
+.hisobot-karta.diqqat .hisobot-son { color: var(--qizil); }
+
+/* Ariza holati: rangli belgi */
+.holat {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.holat-yangi { background: #F6DADA; color: #8E1A27; }
+.holat-korilmoqda { background: #F7EBC3; color: #6B5310; }
+.holat-joylashtirildi { background: #E3ECD2; color: #34561C; }
+.holat-rad { background: #E8E2D8; color: #5A4F44; }
+
+/* O'quvchilar ro'yxatidagi sinf: bosilsa shu sinf ochiladi */
+#result_list a.sinf-belgi {
+  display: inline-block;
+  min-width: 2.6em;
+  padding: 2px 8px;
+  border: 1px solid var(--manila-chiziq);
+  border-radius: 4px;
+  background: var(--manila);
+  color: var(--manila-matn);
+  text-align: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+#result_list a.sinf-belgi:hover { background: #F5E5BD; color: var(--body-loud-color); }
+
+/* Qidiruv ostidagi ko'rsatma */
+body #changelist #toolbar .help, body #searchbar_helptext { color: var(--body-quiet-color); font-size: .82rem; }
+
+@media (max-width: 767px) {
+  .hisobot { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hisobot-son { font-size: 1.6rem; }
+  body #changelist-filter { min-width: 0; }
+}

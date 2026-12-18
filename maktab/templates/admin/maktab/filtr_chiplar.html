@@ -1,0 +1,14 @@
+{% comment %}
+  Filtr variantlari uzun ro'yxat emas, ixcham tugmachalar bo'lib chiqadi:
+  "5-A (32)" — bitta qarashda hamma sinf ko'rinadi, bosish oson (telefonda ham).
+{% endcomment %}
+<details data-filter-title="{{ title }}" open>
+  <summary>{{ title|capfirst }}</summary>
+  <ul class="filtr-chiplar">
+  {% for choice in choices %}
+    <li{% if choice.selected %} class="selected"{% endif %}>
+      <a href="{{ choice.query_string|iriencode }}"{% if choice.selected %} aria-current="true"{% endif %}>{{ choice.display }}</a>
+    </li>
+  {% endfor %}
+  </ul>
+</details>
