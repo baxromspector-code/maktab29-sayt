@@ -1,4 +1,14 @@
-# Render "Blueprint": saytni bitta tugma bilan yaratish uchun sozlama
+# Render "Blueprint": saytni bitta tugma bilan yaratish uchun sozlama.
+# Hech qanday parol shu faylga yozilmaydi: baza manzilini ham, admin parolini ham
+# Render o'zi yaratadi va saytga beradi.
+
+databases:
+  - name: maktab29-db
+    plan: free            # DIQQAT: bepul baza 30 kundan keyin tugaydi -> pullik (~$6-7/oy) ga o'tkazish kerak
+    region: frankfurt     # sayt bilan bir joyda: ichki tarmoq orqali tez ulanadi
+    databaseName: maktab29
+    user: maktab29
+
 services:
   - type: web
     name: maktab29
@@ -15,8 +25,10 @@ services:
       - key: SECRET_KEY
         generateValue: true          # Render o'zi tasodifiy kalit yaratadi
       - key: DATABASE_URL
-        sync: false                  # Supabase → Connect → "Session pooler" manzili
+        fromDatabase:                # yuqoridagi bazaning ichki manzili (paroli bilan) avtomatik
+          name: maktab29-db
+          property: connectionString
       - key: DJANGO_SUPERUSER_USERNAME
-        sync: false
+        value: direktor
       - key: DJANGO_SUPERUSER_PASSWORD
-        sync: false
+        generateValue: true          # admin paroli: Render panelida Environment -> ko'z belgisi

@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import os
+from urllib.parse import urlparse
 from pathlib import Path
 
 import dj_database_url
@@ -101,12 +102,16 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # kompyuterdagi sinov bazasi (localhost) bundan mustasno.
 _DB_URL = os.environ.get("DATABASE_URL", "")
 _DB_MAHALLIY = "@localhost" in _DB_URL or "@127.0.0.1" in _DB_URL
+# Render'ning ichki tarmog'idagi baza (xost nomida nuqta yo'q, masalan "dpg-abc123-a"):
+# trafik Render ichidan chiqmaydi, SSL majburiy emas
+_DB_XOST = (urlparse(_DB_URL).hostname or "") if _DB_URL else ""
+_DB_ICHKI = bool(_DB_XOST) and "." not in _DB_XOST
 DATABASES = {
     'default': dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=600,
         conn_health_checks=True,
-        ssl_require=bool(_DB_URL) and not _DB_MAHALLIY,
+        ssl_require=bool(_DB_URL) and not _DB_MAHALLIY and not _DB_ICHKI,
     )
 }
 # PostgreSQL'da jadvallar shu sxemaga yoziladi (maktab/apps.py ga qarang).
