@@ -8,6 +8,7 @@ databases:
     region: frankfurt     # sayt bilan bir joyda: ichki tarmoq orqali tez ulanadi
     databaseName: maktab29
     user: maktab29
+    ipAllowList: []       # internetdan ulanib bo'lmaydi: faqat Render ichidagi sayt ulanadi
 
 services:
   - type: web
