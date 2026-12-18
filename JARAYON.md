@@ -528,3 +528,19 @@ Manzilda hudud bor edi, lekin u faqat pastki qismda va "Aloqa" sahifasida ko'rin
 - Tekshiruv: kompyuter (1366px) va telefon (375px) kengligida ko'rildi, gorizontal siljish yo'q. Sinov arizalari keyin o'chirildi. Testlar: 50 ta, hammasi o'tdi.
 
 > **Xavfsizlik tuzatishi (hisobot):** bosh sahifadagi kartochkalar har bir xodimga ko'rinardi, hatto o'sha bo'limga ruxsati bo'lmasa ham. Masalan, faqat yangiliklar bilan ishlaydigan xodim o'quvchilar va arizalar sonini ko'rardi. Endi har bir kartochka faqat `view_<model>` huquqi bor xodimga chiqadi. Testlar: 51 ta, hammasi o'tdi.
+
+## 29-qadam: O'quvchilar ro'yxatida sodda filtr va tartib
+Foydalanuvchi: "filtr va saralash juda qiyin". O'ng tomondagi to'rt guruhli filtr va ustun sarlavhasidagi kichik strelkalar chalkash edi.
+- **Hammasi ro'yxat tepasidagi bitta panelda** (`admin/maktab/oquvchi/change_list.html`):
+  - **Sinf:** katta tugmalar "Barçasi, 1, 2 … 11". Raqam bosilsa, ostida shu raqamdagi sinflar o'quvchilar soni bilan chiqadi: "5-A 28, 5-B 31…";
+  - **Tartib:** "Sinf bōyiça", "Familiya (A–Z)", "Yoşi bōyiça";
+  - **Kōrsatiş:** "Hammasi", "Maktabda ōqiydi", "Ketganlar".
+  - Tanlangan tugma charm rangda ajralib turadi.
+- O'ng tomondagi eski filtr paneli o'quvchilar sahifasida yashirildi. U kodda qoldi, chunki panel tugmalari shu filtrlar orqali ishlaydi.
+- **Odatiy tartib endi sinf, keyin familiya.** Sinflar raqam bo'yicha saralanadi: 2-A 10-A dan oldin keladi. Buning uchun har bir yozuvga `_sinf_tartib` qo'shiladi ("05" + "5-A" → "055-A").
+
+> **Saboq:** Django `ModelAdmin.get_queryset()` saralashni annotatsiyadan **oldin** qo'llaydi, shuning uchun `_sinf_tartib` topilmadi. Yechim: `get_queryset`ni o'zimiz yozish, ya'ni avval `annotate`, keyin `order_by`.
+
+> **Saboq 2:** PostgreSQL sinovida `namuna` yiqildi. Sababi Windows konsoli (cp1252) yangi alifbodagi "ō" harfini chiqara olmagani edi. `manage.py` endi chiqishni UTF-8 ga o'tkazadi. Render (Linux) da bu muammo yo'q edi.
+
+- Tekshiruv: brauzerda 10 → 10-V → "Familiya (A–Z)" yo'li sinab ko'rildi; telefonda (375px) tugmalar katta, gorizontal siljish yo'q. Testlar: 54 ta, SQLite'da ham, PostgreSQL'da ham o'tdi.

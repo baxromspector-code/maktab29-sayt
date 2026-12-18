@@ -667,3 +667,62 @@ body #changelist #toolbar .help, body #searchbar_helptext { color: var(--body-qu
   .hisobot-son { font-size: 1.6rem; }
   body #changelist-filter { min-width: 0; }
 }
+
+/* ---------- 14. O'quvchilar: tepadagi sodda panel ---------- */
+
+/* O'ng tomondagi murakkab filtr paneli kerak emas: hammasi tepadagi panelda */
+body.model-oquvchi.change-list #changelist-filter,
+body.model-oquvchi.change-list #changelist-filter-extra-actions { display: none; }
+
+.sodda-panel {
+  margin: 0 0 14px;
+  padding: 14px 16px 6px;
+  background: var(--varaq);
+  border: 1px solid var(--chiziq);
+  border-radius: 8px;
+  box-shadow: 0 10px 22px -18px rgba(40, 25, 10, .5);
+}
+.panel-qator {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 10px;
+}
+.panel-qator + .panel-qator { border-top: 1px dashed var(--hairline-color); padding-top: 10px; }
+.panel-yorliq {
+  flex: none;
+  width: 88px;
+  padding-top: 8px;
+  font-weight: 700;
+  color: var(--body-medium-color);
+}
+.panel-tugmalar { display: flex; flex-wrap: wrap; gap: 6px; }
+body .sodda-panel a.ptugma {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--chiziq);
+  border-radius: 8px;
+  background: #FFFEFA;
+  color: var(--body-fg);
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+body .sodda-panel a.ptugma.raqam { min-width: 44px; justify-content: center; padding: 0 10px; font-size: 1.05rem; }
+body .sodda-panel a.ptugma small { font-weight: 400; color: var(--body-quiet-color); }
+body .sodda-panel a.ptugma:hover { border-color: var(--latun); background: #FBF0D6; color: var(--body-loud-color); }
+body .sodda-panel a.ptugma.tanlangan {
+  background: var(--charm);
+  border-color: var(--charm);
+  color: #FBF3E4;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+body .sodda-panel a.ptugma.tanlangan small { color: rgba(251, 243, 228, .75); }
+
+@media (max-width: 767px) {
+  .panel-qator { flex-direction: column; gap: 6px; }
+  .panel-yorliq { width: auto; padding-top: 0; }
+  body .sodda-panel a.ptugma { min-height: 40px; }
+}

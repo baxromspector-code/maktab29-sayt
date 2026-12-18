@@ -1,8 +1,55 @@
 {% extends "admin/change_list.html" %}
-{% comment %}O'quvchilar ro'yxatining yuqori o'ng burchagiga "Excel'dan yuklash" tugmasini qo'shamiz{% endcomment %}
+{% comment %}
+  O'quvchilar ro'yxati: hamma filtr va tartib tepadagi bitta sodda panelda.
+  1) sinf raqami -> 2) shu raqamdagi sinflar; tartib va holat ham tugmalar.
+  O'ng tomondagi murakkab filtr paneli CSS'da yashirilgan.
+{% endcomment %}
+
 {% block object-tools-items %}
   {% if has_add_permission %}
     <li><a href="{% url 'admin:maktab_oquvchi_yuklash' %}" class="addlink">Excel'dan yuklaş</a></li>
   {% endif %}
   {{ block.super }}
+{% endblock %}
+
+{% block search %}
+{% if panel %}
+<div class="sodda-panel">
+  <div class="panel-qator">
+    <span class="panel-yorliq">Sinf</span>
+    <div class="panel-tugmalar">
+      <a href="{{ panel.hammasi_url }}" class="ptugma{% if panel.hech_biri %} tanlangan{% endif %}">Barçasi</a>
+      {% for p in panel.parallellar %}
+        <a href="{{ p.url }}" class="ptugma raqam{% if p.tanlangan %} tanlangan{% endif %}" title="{{ p.son }} nafar">{{ p.nom }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if panel.sinflar %}
+  <div class="panel-qator">
+    <span class="panel-yorliq">{{ panel.tanlangan_p }}-sinflar</span>
+    <div class="panel-tugmalar">
+      {% for s in panel.sinflar %}
+        <a href="{{ s.url }}" class="ptugma{% if s.tanlangan %} tanlangan{% endif %}">{{ s.nom }} <small>{{ s.son }}</small></a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="panel-qator">
+    <span class="panel-yorliq">Tartib</span>
+    <div class="panel-tugmalar">
+      {% for t in panel.tartiblar %}<a href="{{ t.url }}" class="ptugma{% if t.tanlangan %} tanlangan{% endif %}">{{ t.nom }}</a>{% endfor %}
+    </div>
+  </div>
+
+  <div class="panel-qator">
+    <span class="panel-yorliq">Kōrsatiş</span>
+    <div class="panel-tugmalar">
+      {% for h in panel.holatlar %}<a href="{{ h.url }}" class="ptugma{% if h.tanlangan %} tanlangan{% endif %}">{{ h.nom }}</a>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{{ block.super }}
 {% endblock %}

@@ -509,3 +509,32 @@ class HisobotHuquqTest(TestCase):
         self.client.force_login(xodim)
         nomlar = [k["nom"] for k in self.client.get(reverse("admin:index")).context["statistika"]]
         self.assertEqual(nomlar, ["yangi ariza"])
+
+
+class SoddaPanelTest(TestCase):
+    def setUp(self):
+        for nomi in ["2-A", "10-A", "10-B"]:
+            Sinf.objects.create(nomi=nomi)
+        Oquvchi.objects.create(familiya="Yusupov", ism="Ali", sinf=Sinf.objects.get(nomi="10-A"))
+        Oquvchi.objects.create(familiya="Aliyev", ism="Vali", sinf=Sinf.objects.get(nomi="10-B"))
+        Oquvchi.objects.create(familiya="Zokirov", ism="Sami", sinf=Sinf.objects.get(nomi="2-A"))
+        self.client.force_login(User.objects.create_superuser("t", "", "sinov-parol-999"))
+        self.url = reverse("admin:maktab_oquvchi_changelist")
+
+    def tartib(self, **params):
+        return [o.familiya for o in self.client.get(self.url, params).context["cl"].result_list]
+
+    def test_odatiy_tartib_sinf_raqami_boyicha(self):
+        self.assertEqual(self.tartib(), ["Zokirov", "Yusupov", "Aliyev"])     # 2-A, 10-A, 10-B
+
+    def test_familiya_tartibi(self):
+        javob = self.client.get(self.url)
+        fam = next(t for t in javob.context["panel"]["tartiblar"] if t["nom"].startswith("Familiya"))
+        o = fam["url"].split("o=")[1]
+        self.assertEqual(self.tartib(o=o), ["Aliyev", "Yusupov", "Zokirov"])
+
+    def test_parallel_tanlansa_sinflari_chiqadi(self):
+        panel = self.client.get(self.url, {"parallel": "10"}).context["panel"]
+        self.assertEqual([s["nom"] for s in panel["sinflar"]], ["10-A", "10-B"])
+        self.assertEqual([p["nom"] for p in panel["parallellar"]], [2, 10])
+        self.assertTrue(next(p for p in panel["parallellar"] if p["nom"] == 10)["tanlangan"])

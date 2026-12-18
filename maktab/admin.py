@@ -4,7 +4,8 @@ from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.helpers import ActionForm
 from django.core.exceptions import PermissionDenied
-from django.db.models import Count, Exists, OuterRef, Q
+from django.db.models import Count, Exists, OuterRef, Q, Value
+from django.db.models.functions import Concat, Left, LPad, StrIndex
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import path, reverse
@@ -292,7 +293,18 @@ class OquvchiAdmin(admin.ModelAdmin):
     def fish(self, obj):
         return obj.fish
 
-    @admin.display(description="Sinf", ordering="sinf__nomi")
+    # --- sinf tartibi: "05" + "5-A" -> "055-A"; shunda 2-A < 10-A (matn sifatida 10 < 2 bo'lardi)
+    def get_queryset(self, request):
+        nomi = "sinf__nomi"
+        raqam = LPad(Left(nomi, StrIndex(nomi, Value("-")) - 1), 2, Value("0"))
+        # super() emas: Django saralashni annotatsiyadan oldin qo'llaydi va "_sinf_tartib"ni topolmaydi
+        qs = self.model._default_manager.get_queryset().annotate(_sinf_tartib=Concat(raqam, nomi))
+        return qs.order_by(*self.get_ordering(request))
+
+    def get_ordering(self, request):
+        return ["_sinf_tartib", "familiya", "ism"]       # odatiy tartib: sinf, keyin familiya
+
+    @admin.display(description="Sinf", ordering="_sinf_tartib")
     def sinf_havola(self, obj):
         # bosilsa shu sinf ro'yxati ochiladi
         manzil = reverse("admin:maktab_oquvchi_changelist") + f"?sinf__id__exact={obj.sinf_id}"
@@ -344,6 +356,56 @@ class OquvchiAdmin(admin.ModelAdmin):
         return javob
 
     # --- Excel'dan yuklash: 1) fayl -> tekshiruv natijasi, 2) tasdiqlash -> bazaga
+
+    # --- tepadagi sodda panel: sinf tugmalari, tartib, holat
+    def changelist_view(self, request, extra_context=None):
+        return super().changelist_view(request, {**(extra_context or {}), "panel": self._panel(request)})
+
+    def _panel(self, request):
+        def url(**ozgar):
+            q = request.GET.copy()
+            q.pop("p", None)                            # filtr o'zgarsa, 1-sahifaga qaytamiz
+            for k, v in ozgar.items():
+                if v is None:
+                    q.pop(k, None)
+                else:
+                    q[k] = v
+            return "?" + q.urlencode() if q else "?"
+
+        tanlangan_p = request.GET.get("parallel", "")
+        tanlangan_s = request.GET.get("sinf__id__exact", "")
+        sinf_sonlari = {r["sinf__nomi"]: (r["sinf_id"], r["n"]) for r in
+                        Oquvchi.objects.values("sinf_id", "sinf__nomi").annotate(n=Count("id"))}
+        parallellar = []
+        for n in range(1, 12):
+            son = sum(v[1] for k, v in sinf_sonlari.items() if k.startswith(f"{n}-"))
+            if son:
+                parallellar.append({"nom": n, "son": son, "tanlangan": tanlangan_p == str(n),
+                                    "url": url(parallel=str(n), **{"sinf__id__exact": None})})
+        sinflar = []
+        if tanlangan_p:
+            for nom, (pk, son) in sorted(sinf_sonlari.items()):
+                if nom.startswith(f"{tanlangan_p}-"):
+                    sinflar.append({"nom": nom, "son": son, "tanlangan": tanlangan_s == str(pk),
+                                    "url": url(**{"sinf__id__exact": str(pk)})})
+        # tartib: "o" parametri — ro'yxat ustunining raqami (0 — belgilash katakchasi)
+        ustunlar = ["action_checkbox"] + list(self.get_list_display(request))
+        joriy_o = request.GET.get("o", "")
+        tartiblar = [
+            {"nom": "Sinf bōyiça", "url": url(o=None), "tanlangan": not joriy_o},
+            {"nom": "Familiya (A–Z)", "url": url(o=str(ustunlar.index("fish"))), "tanlangan": joriy_o == str(ustunlar.index("fish"))},
+            {"nom": "Yoşi bōyiça", "url": url(o=str(ustunlar.index("yoshi"))), "tanlangan": joriy_o == str(ustunlar.index("yoshi"))},
+        ]
+        faol = request.GET.get("faol__exact", "")
+        holatlar = [
+            {"nom": "Hammasi", "url": url(**{"faol__exact": None}), "tanlangan": not faol},
+            {"nom": "Maktabda ōqiydi", "url": url(**{"faol__exact": "1"}), "tanlangan": faol == "1"},
+            {"nom": "Ketganlar", "url": url(**{"faol__exact": "0"}), "tanlangan": faol == "0"},
+        ]
+        return {"parallellar": parallellar, "sinflar": sinflar, "tartiblar": tartiblar, "holatlar": holatlar,
+                "hammasi_url": url(parallel=None, **{"sinf__id__exact": None}),
+                "hech_biri": not tanlangan_p and not tanlangan_s, "tanlangan_p": tanlangan_p,
+                "tozalash": "?" if request.GET else None}
 
     def get_urls(self):
         return [

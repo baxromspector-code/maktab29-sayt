@@ -5,6 +5,11 @@ import sys
 
 
 def main():
+    # Windows konsoli (cp1252) yangi alifbo harflarini (ş, ç, ğ, ō) chiqara olmaydi
+    # va buyruq yiqiladi. Chiqishni UTF-8 ga o'tkazamiz.
+    for oqim in (sys.stdout, sys.stderr):
+        if oqim and (oqim.encoding or "").lower().replace("-", "") != "utf8":
+            oqim.reconfigure(encoding="utf-8", errors="replace")
     """Run administrative tasks."""
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     try:
