@@ -385,3 +385,45 @@ Render'ga chiqarish yo'riqnomasi: `DEPLOY.md`.
 2. Shu yerda `DJANGO_SUPERUSER_PASSWORD` ga admin parolini yozish.
 3. **Save, rebuild and deploy** tugmasini bosish. `build.sh` Supabase'da jadvallarni yaratadi, sinflarni to'ldiradi va `direktor` adminini ochadi.
 4. UptimeRobot'da `https://maktab29.onrender.com/salomatlik/` manziliga har 5 daqiqada ping qo'yish.
+
+## 21-qadam: Admin panelda o'quvchilar bazasi
+1033 nafar o'quvchini kiritish va tez topish uchun.
+
+### Model: `Oquvchi`
+- Maydonlar: familiya, ism, otasining ismi, sinf, jinsi, tug'ilgan sana, ota-ona telefoni, "Maktabda o'qiydi".
+- `on_delete=PROTECT`: ichida o'quvchi bor sinfni o'chirib bo'lmaydi, shuning uchun o'quvchilar tasodifan yo'qolmaydi.
+- Ketgan o'quvchi o'chirilmaydi, "faol emas" deb belgilanadi va tarixi saqlanib qoladi.
+- O'quvchilar ma'lumoti saytda ko'rinmaydi, faqat admin panelda. Bu bolalarning shaxsiy ma'lumoti.
+
+### Admin: O'quvchilar
+- **Filtrlar:** sinf raqami (1–11 parallel), aniq sinf, jinsi, faolligi.
+- **Qidiruv:** familiya, ism, otasining ismi, telefon. "Karimov Aziz" deb ikki so'z yozsa ham topadi.
+- **Amallar:** tanlanganlarni boshqa sinfga o'tkazish (masalan, yil oxirida), "maktabdan ketgan" deb belgilash, Excel'ga yuklab olish.
+- **Sinflar sahifasi:** har bir sinf yonida "31 nafar" havolasi turadi, u o'sha sinf ro'yxatini ochadi.
+- Bosh sahifadagi o'quvchilar soni endi bazadan olinadi (`SimpleLazyObject`: so'rov faqat son kerak bo'lganda yuboriladi).
+
+### Excel'dan yuklash (`maktab/oquvchi_import.py`)
+Ikki qadamda ishlaydi:
+1. **Tekshirish.** Fayl o'qiladi va natija ko'rsatiladi: nechta tayyor, sinflar bo'yicha taqsimot, birinchi 15 qator, xatolar, takrorlar. Bazaga hali hech narsa yozilmaydi.
+2. **Tasdiqlash.** Hammasi bitta tranzaksiyada yoziladi: yo hammasi saqlanadi, yo hech biri.
+
+Turli ko'rinishdagi ro'yxatlarni tushunadi:
+- F.I.Sh. bitta ustunda yoki "Familiya", "Ism", "Otasining ismi" alohida ustunlarda.
+- Sinf ustunda yoki har bir sinf alohida varaqda (varaq nomi "5-A").
+- Sarlavhalar lotin, kirill yoki rus tilida bo'lishi mumkin. Sarlavhadan oldingi "29-maktab o'quvchilari" kabi qatorlar o'tkazib yuboriladi.
+- Sinf nomlari: "5 «а»", "5А", "7-В sinf" ko'rinishlari "5-A", "7-V" ga aylantiriladi. Kirill "В" bu V, lotin "B" bu B.
+- Fayl turi .xlsx yoki .csv. CSV UTF-8 yoki Windows-1251 kodlashda, `;` yoki `,` bilan ajratilgan bo'lishi mumkin.
+- Qayta yuklanganda bazada bor o'quvchilar o'tkazib yuboriladi.
+
+> **Saboq:** 1033 nafar soxta o'quvchi bilan sinaganda 7 nafari "takror" deb tashlab yuborildi: bir sinfda bir xil F.I.Sh.li ikki bola bor edi. Haqiqiy ro'yxatda bu bolalardan biri yo'qolib qolardi. Endi takror F.I.Sh., sinf va **tug'ilgan sana** birga mos kelsagina hisoblanadi. Tashlab yuborilganlar ham nomma-nom ko'rsatiladi.
+
+### Sinflar tartibi
+Sinflar "1-A, 1-B, 10-A, 11-A, 2-A..." tartibida chiqardi, chunki ular matn sifatida saralanardi. Endi `Meta.ordering` chiziqchagacha bo'lgan qismni songa aylantirib saralaydi. Shu sababli sinf nomi faqat "5-A" ko'rinishida bo'lishi shart (`RegexValidator`). Aks holda "5A" kabi nom PostgreSQL'da xato berardi.
+
+### Maxfiylik
+- `.gitignore` ga `*.xlsx`, `*.xls`, `*.csv` qo'shildi. Repo public, shuning uchun o'quvchilar ro'yxati unga hech qachon tushmasligi kerak.
+- Ma'lumot faqat bazada saqlanadi (Supabase, API'dan yashirin `sayt29` sxemasi).
+
+### Tekshiruv
+- 34 ta test (13 tasi yangi) SQLite'da ham, PostgreSQL'da ham o'tdi.
+- Brauzerda 1033 nafar soxta o'quvchi yuklandi: filtr va qidiruv ishladi, sinflar bo'yicha sonlar to'g'ri chiqdi. Keyin soxta ma'lumotlar o'chirildi.

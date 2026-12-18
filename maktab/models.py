@@ -1,5 +1,8 @@
 from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
 from django.db import models
+from django.db.models import Value
+from django.db.models.functions import Cast, Left, StrIndex
 from django.urls import reverse
 from django.utils import timezone
 
@@ -60,14 +63,22 @@ class Oqituvchi(models.Model):
 
 
 class Sinf(models.Model):
-    nomi = models.CharField("Sinf", max_length=10, unique=True, help_text="Masalan: 5-A")
+    nomi = models.CharField(
+        "Sinf", max_length=10, unique=True, help_text="Masalan: 5-A (raqam, chiziqcha, lotin bosh harfi)",
+        validators=[RegexValidator(r"^([1-9]|1[01])-[A-Z]$",
+                                   "Sinf nomi «5-A» ko'rinishida bo'lsin: 1–11, chiziqcha, lotin bosh harfi.")])
     rahbar = models.ForeignKey(Oqituvchi, verbose_name="Sinf rahbari",
                                on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
         verbose_name = "Sinf"
         verbose_name_plural = "Sinflar"
-        ordering = ["nomi"]
+        # "10-A" ni "2-A" dan keyin qo'yish uchun: chiziqchagacha bo'lgan qismni
+        # songa aylantirib saralaymiz. Matn sifatida saralansa, 1, 10, 11, 2... bo'lardi.
+        ordering = [
+            Cast(Left("nomi", StrIndex("nomi", Value("-")) - 1), models.IntegerField()),
+            "nomi",
+        ]
 
     def __str__(self):
         return self.nomi
@@ -79,6 +90,40 @@ class Sinf(models.Model):
             return int(self.nomi.split("-")[0])
         except ValueError:
             return 0
+
+
+class Oquvchi(models.Model):
+    """Maktab o'quvchisi. Ma'lumotlar faqat admin panelda ko'rinadi, saytda emas."""
+
+    JINSLAR = [("o", "O'g'il bola"), ("q", "Qiz bola")]
+
+    familiya = models.CharField("Familiya", max_length=60)
+    ism = models.CharField("Ism", max_length=60)
+    otasining_ismi = models.CharField("Otasining ismi", max_length=60, blank=True)
+    # PROTECT: sinfni o'chirib yuborsangiz, ichidagi o'quvchilar ham o'chib
+    # ketmasin. Avval o'quvchilarni boshqa sinfga o'tkazish kerak bo'ladi.
+    sinf = models.ForeignKey(Sinf, verbose_name="Sinf", on_delete=models.PROTECT,
+                             related_name="oquvchilar")
+    jinsi = models.CharField("Jinsi", max_length=1, choices=JINSLAR, blank=True)
+    tugilgan_sana = models.DateField("Tug'ilgan sana", null=True, blank=True)
+    ota_ona_telefon = models.CharField("Ota-ona telefoni", max_length=20, blank=True)
+    faol = models.BooleanField("Maktabda o'qiydi", default=True,
+                               help_text="Boshqa maktabga ketgan bo'lsa, belgini olib tashlang "
+                                         "(o'chirmasdan, tarixi saqlanib qoladi)")
+    qoshilgan = models.DateTimeField("Bazaga qo'shilgan", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "O'quvchi"
+        verbose_name_plural = "O'quvchilar"
+        ordering = ["familiya", "ism"]
+
+    def __str__(self):
+        return f"{self.fish} ({self.sinf})"
+
+    @property
+    def fish(self):
+        """Familiya, ism, otasining ismi: hujjatlardagi tartibda."""
+        return " ".join(filter(None, [self.familiya, self.ism, self.otasining_ismi]))
 
 
 class Dars(models.Model):

@@ -4,7 +4,7 @@ Testlar: python manage.py test
 Django test uchun alohida bo'sh baza yaratadi, shuning uchun asl ma'lumotlarga tegmaydi.
 """
 from datetime import date
-from io import StringIO
+from io import BytesIO, StringIO
 
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
@@ -173,3 +173,171 @@ class SalomatlikTest(TestCase):
         javob = self.client.get(reverse("maktab:salomatlik"))
         self.assertEqual(javob.status_code, 200)
         self.assertEqual(javob.content, b"ok")
+
+
+# ---------------------------------------------------------------- O'quvchilar
+
+from django.contrib.auth.models import User  # noqa: E402
+from django.core.files.uploadedfile import SimpleUploadedFile  # noqa: E402
+
+from .models import Oquvchi  # noqa: E402
+from .oquvchi_import import sinf_nomi  # noqa: E402
+
+
+def xlsx_yasash(varaqlar):
+    """{varaq_nomi: [qatorlar]} -> .xlsx fayl baytlari (testlar uchun)."""
+    from openpyxl import Workbook
+    kitob = Workbook()
+    kitob.remove(kitob.active)
+    for nomi, qatorlar in varaqlar.items():
+        varaq = kitob.create_sheet(nomi)
+        for q in qatorlar:
+            varaq.append(q)
+    oqim = BytesIO()
+    kitob.save(oqim)
+    return oqim.getvalue()
+
+
+class SinfNomiTest(TestCase):
+    def test_har_xil_yozilishlar(self):
+        self.assertEqual(sinf_nomi("5-A"), "5-A")
+        self.assertEqual(sinf_nomi("5 «а»"), "5-A")
+        self.assertEqual(sinf_nomi("10b"), "10-B")
+        self.assertEqual(sinf_nomi("7-В sinf"), "7-V")   # kirill В -> V
+        self.assertEqual(sinf_nomi("11 \"Б\" класс"), "11-B")
+        self.assertIsNone(sinf_nomi("Jami"))
+        self.assertIsNone(sinf_nomi("15-A"))
+
+
+class OquvchiAdminTest(TestCase):
+    def setUp(self):
+        for nomi in ["5-A", "5-B", "6-A"]:
+            Sinf.objects.create(nomi=nomi)
+        self.admin = User.objects.create_superuser("direktor", "d@example.uz", "sinov-parol-123")
+        self.client.force_login(self.admin)
+        self.url = reverse("admin:maktab_oquvchi_yuklash")
+
+    def yukla(self, nomi, baytlar, **qoshimcha):
+        return self.client.post(self.url, {"fayl": SimpleUploadedFile(nomi, baytlar), **qoshimcha})
+
+    def tasdiqla(self):
+        return self.client.post(self.url, {"tasdiqlash": "1"})
+
+    def test_fish_va_sinf_ustunli_excel(self):
+        fayl = xlsx_yasash({"Ro'yxat": [
+            ["29-maktab o'quvchilari"],                       # sarlavhadan oldingi qator
+            ["№", "F.I.Sh.", "Sinf", "Tug'ilgan sana", "Jinsi"],
+            [1, "Karimov Aziz Botir o'g'li", "5-A", date(2014, 3, 12), "o'g'il"],
+            [2, "Rahimova Malika Anvar qizi", "5 «б»", "01.09.2014", "qiz"],
+            [3, "Toshmatov Sardor", "6-A", None, None],
+            [None, None, None, None, None],                    # bo'sh qator
+        ]})
+        javob = self.yukla("royxat.xlsx", fayl)
+        self.assertContains(javob, "qo'shishga tayyor")
+        self.assertEqual(Oquvchi.objects.count(), 0)           # tasdiqlanmaguncha bazaga yozilmaydi
+        self.tasdiqla()
+        self.assertEqual(Oquvchi.objects.count(), 3)
+        aziz = Oquvchi.objects.get(ism="Aziz")
+        self.assertEqual((aziz.familiya, aziz.otasining_ismi, aziz.sinf.nomi, aziz.jinsi),
+                         ("Karimov", "Botir o'g'li", "5-A", "o"))
+        self.assertEqual(aziz.tugilgan_sana, date(2014, 3, 12))
+        self.assertEqual(Oquvchi.objects.get(ism="Malika").sinf.nomi, "5-B")
+
+    def test_har_sinf_alohida_varaqda_kirill_sarlavha(self):
+        fayl = xlsx_yasash({
+            "5-А": [["Фамилия", "Имя", "Отчество"], ["Алиев", "Бобур", "Акмалович"]],
+            "6 A": [["Фамилия", "Имя", "Отчество"], ["Ким", "Анна", ""]],
+        })
+        self.yukla("sinflar.xlsx", fayl)
+        self.tasdiqla()
+        self.assertEqual(Oquvchi.objects.get(familiya="Алиев").sinf.nomi, "5-A")
+        self.assertEqual(Oquvchi.objects.get(familiya="Ким").sinf.nomi, "6-A")
+
+    def test_csv_windows1251_nuqtali_vergul(self):
+        matn = "Фамилия;Имя;Класс\nИванов;Пётр;5-А\nПетрова;Анна;5-Б\n"
+        self.yukla("royxat.csv", matn.encode("cp1251"))
+        self.tasdiqla()
+        self.assertEqual(Oquvchi.objects.count(), 2)
+
+    def test_qayta_yuklashda_takrorlar_otkazib_yuboriladi(self):
+        fayl = xlsx_yasash({"R": [["F.I.Sh.", "Sinf"], ["Karimov Aziz", "5-A"], ["Karimov Aziz", "5-A"]]})
+        self.yukla("a.xlsx", fayl)
+        self.tasdiqla()
+        self.assertEqual(Oquvchi.objects.count(), 1)           # fayl ichidagi takror ham
+        javob = self.yukla("a.xlsx", fayl)
+        self.assertContains(javob, "allaqachon bor")
+        self.assertNotContains(javob, "Tasdiqlash:")
+        self.assertEqual(Oquvchi.objects.count(), 1)
+
+    def test_bir_sinfda_adash_ikki_bola_tashlanmaydi(self):
+        fayl = xlsx_yasash({"R": [["F.I.Sh.", "Sinf", "Tug'ilgan sana"],
+                                  ["Karimov Aziz Botir o'g'li", "5-A", "12.03.2014"],
+                                  ["Karimov Aziz Botir o'g'li", "5-A", "05.11.2014"]]})
+        self.yukla("a.xlsx", fayl)
+        self.tasdiqla()
+        self.assertEqual(Oquvchi.objects.count(), 2)
+
+    def test_yoq_sinf_va_xatoli_qator(self):
+        fayl = xlsx_yasash({"R": [["F.I.Sh.", "Sinf"], ["Karimov Aziz", "5-G"], ["Faqatfamiliya", "5-A"],
+                                  ["Valiyev Ali", "nima"]]})
+        javob = self.yukla("a.xlsx", fayl)
+        self.assertContains(javob, "5-G")
+        self.assertContains(javob, "familiya yoki ism yetishmayapti")
+        self.assertContains(javob, "sinfni tushunib bo&#x27;lmadi")
+        self.assertNotContains(javob, "Tasdiqlash:")           # yo'q sinf bor, belgisiz saqlanmaydi
+        self.yukla("a.xlsx", fayl, sinf_yaratish="on")
+        self.tasdiqla()
+        self.assertTrue(Sinf.objects.filter(nomi="5-G").exists())
+        self.assertEqual(Oquvchi.objects.count(), 1)
+
+    def test_notogri_fayl_turi(self):
+        javob = self.yukla("royxat.docx", b"salom")
+        self.assertContains(javob, "Faqat .xlsx yoki .csv")
+
+    def test_filtr_qidiruv_va_amallar(self):
+        a5, b5, a6 = (Sinf.objects.get(nomi=n) for n in ["5-A", "5-B", "6-A"])
+        Oquvchi.objects.create(familiya="Karimov", ism="Aziz", sinf=a5)
+        Oquvchi.objects.create(familiya="Karimova", ism="Zuhra", sinf=b5)
+        Oquvchi.objects.create(familiya="Aliyev", ism="Aziz", sinf=a6)
+        ruyxat = reverse("admin:maktab_oquvchi_changelist")
+
+        javob = self.client.get(ruyxat, {"parallel": "5"})          # 5-sinflar
+        self.assertContains(javob, "Karimova")
+        self.assertNotContains(javob, "Aliyev")
+        javob = self.client.get(ruyxat, {"q": "Karimov Aziz"})       # ikki so'z bilan qidiruv
+        self.assertEqual(javob.context["cl"].result_count, 1)
+
+        self.client.post(ruyxat, {"action": "sinfga_otkazish", "_selected_action": [
+            o.pk for o in Oquvchi.objects.filter(sinf=a5)], "yangi_sinf": a6.pk})
+        self.assertEqual(Oquvchi.objects.filter(sinf=a6).count(), 2)
+
+        javob = self.client.post(ruyxat, {"action": "excelga_yuklab_olish",
+                                          "_selected_action": list(Oquvchi.objects.values_list("pk", flat=True))})
+        self.assertIn("spreadsheetml", javob["Content-Type"])
+        from openpyxl import load_workbook
+        varaq = load_workbook(BytesIO(javob.content)).active
+        self.assertEqual(varaq.max_row, 4)                          # sarlavha + 3 o'quvchi
+
+    def test_sinf_nomi_formati(self):
+        for yomon in ["5A", "12-A", "5-a", "5-АБ"]:
+            with self.assertRaises(ValidationError):
+                Sinf(nomi=yomon).full_clean()
+        Sinf(nomi="7-G").full_clean()
+
+    def test_sinfni_oquvchilari_bilan_ochirib_bolmaydi(self):
+        from django.db.models import ProtectedError
+        Oquvchi.objects.create(familiya="Karimov", ism="Aziz", sinf=Sinf.objects.get(nomi="5-A"))
+        with self.assertRaises(ProtectedError):
+            Sinf.objects.get(nomi="5-A").delete()
+
+    def test_bosh_sahifadagi_son_bazadan(self):
+        self.client.logout()
+        self.assertContains(self.client.get("/"), "<b>1033</b>")    # baza bo'sh: settings'dagi son
+        Oquvchi.objects.create(familiya="Karimov", ism="Aziz", sinf=Sinf.objects.get(nomi="5-A"))
+        self.assertContains(self.client.get("/"), "<b>1</b>")
+
+    def test_begona_odam_yuklash_sahifasiga_kira_olmaydi(self):
+        self.client.logout()
+        javob = self.client.get(self.url)
+        self.assertEqual(javob.status_code, 302)
+        self.assertIn("/admin/login/", javob["Location"])

@@ -7,3 +7,8 @@ staticfiles/
 .env
 .claude/
 .vscode/
+# O'quvchilar ro'yxati (shaxsiy ma'lumot): repoga hech qachon tushmasin
+*.xlsx
+*.xls
+*.csv
+.sinov_admin.txt
