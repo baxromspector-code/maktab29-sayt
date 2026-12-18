@@ -36,4 +36,16 @@
     {% include "maktab/_yozuvlar.html" with royxat=yangiliklar %}
   </div>
 </section>
+
+{% if maktab.xarita_havolalar %}
+<section class="bolim">
+  <div class="varaq">
+    <div class="bolim-bosh">
+      <h2>Bizni qanday topiş mumkin</h2>
+      <a href="{% url 'maktab:aloqa' %}">Aloqa</a>
+    </div>
+    {% include "maktab/_xarita.html" %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

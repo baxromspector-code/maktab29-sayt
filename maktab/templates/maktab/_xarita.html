@@ -1,0 +1,33 @@
+{% comment %}
+  Jonli xarita: devorga ilingan qog'oz xarita ko'rinishida.
+  iframe loading="lazy" — sahifa shu joygacha aylantirilganda yuklanadi,
+  shuning uchun telefonda bosh sahifa ochilishini sekinlashtirmaydi.
+{% endcomment %}
+{% with x=maktab.xarita_havolalar %}{% if x %}
+<figure class="xarita">
+  <div class="xarita-ramka">
+    {# src emas, data-src: xarita foydalanuvchi shu joyga yetganda yuklanadi (pastdagi skript) #}
+    <iframe data-src="{{ x.osm_embed }}" title="{{ maktab.qisqa }} xaritada" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <noscript><a href="{{ x.osm }}">Xaritani oçiş</a></noscript>
+  </div>
+  <figcaption>
+    <p class="xarita-manzil">{{ maktab.manzil }}</p>
+    <p class="xarita-tugmalar">
+      <a class="tugma xarita-geo" href="{{ x.geo }}">Yōl topiş</a>
+      <a class="tugma ikkinchi" href="{{ x.yandex }}" target="_blank" rel="noopener">Yandex Xaritalar</a>
+      <a class="tugma ikkinchi" href="{{ x.google }}" target="_blank" rel="noopener">Google Maps</a>
+    </p>
+  </figcaption>
+</figure>
+<script>
+  // Xaritani faqat ekranga 300px qolganda yuklaymiz: telefonda sahifa tezroq ochiladi
+  document.querySelectorAll(".xarita iframe[data-src]").forEach(function (f) {
+    function yukla() { f.src = f.dataset.src; f.removeAttribute("data-src"); }
+    if (!("IntersectionObserver" in window)) { yukla(); return; }
+    new IntersectionObserver(function (yozuvlar, kuzatuvchi) {
+      if (yozuvlar[0].isIntersecting) { yukla(); kuzatuvchi.disconnect(); }
+    }, { rootMargin: "300px" }).observe(f);
+  });
+</script>
+{% endif %}{% endwith %}

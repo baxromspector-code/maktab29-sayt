@@ -183,7 +183,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MAKTAB = {
     "nomi": "29-sonli umumiy ōrta ta'lim maktabi",
     "qisqa": "29-maktab",
-    "manzil": "Mustaqillik kōçasi, 29-uy",  # TODO: haqiqiy manzilni yozing
+    # Manba: davlat aktivlari reyestri va EduStats katalogi
+    "manzil": "Buxoro viloyati, Romitan tumani, Çelonğu QFY, Toşmaçit qişloği",
+    # Xaritadagi nuqta. TODO: OpenStreetMap'da maktab nomi yozilmagan, Çelonğu
+    # qişloğidagi maktab binosi olindi. Xaritada tekshirib, kerak bo'lsa tuzating.
+    "xarita": {"lat": 39.877573, "lon": 64.294395},
     "telefon": "+998 71 200 29 29",           # TODO: haqiqiy raqamni yozing
     "email": "maktab29@example.uz",           # TODO: haqiqiy pochtani yozing
     "ish_vaqti": "Duşanba–şanba, 8:00–17:00",

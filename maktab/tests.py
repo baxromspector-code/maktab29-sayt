@@ -437,3 +437,20 @@ class RasmBombaTest(TestCase):
         self.assertLess(len(fayl.getvalue()), 100_000)
         with self.assertRaises(VE):
             piksel_tekshir(fayl)
+
+
+class XaritaTest(TestCase):
+    def test_aloqa_va_bosh_sahifada_xarita(self):
+        for url in [reverse("maktab:aloqa"), reverse("maktab:bosh")]:
+            javob = self.client.get(url)
+            self.assertContains(javob, 'data-src="https://www.openstreetmap.org/export/embed.html')
+            self.assertContains(javob, "geo:39.877573,64.294395")
+            self.assertContains(javob, "yandex.uz/maps/?pt=64.294395,39.877573")
+            self.assertContains(javob, "Romitan tumani")
+
+    def test_nuqta_berilmasa_xarita_chiqmaydi(self):
+        from django.conf import settings
+        from django.test import override_settings
+        bez = {k: v for k, v in settings.MAKTAB.items() if k != "xarita"}
+        with override_settings(MAKTAB=bez):
+            self.assertNotContains(self.client.get(reverse("maktab:aloqa")), 'class="xarita"')

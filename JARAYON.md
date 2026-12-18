@@ -491,3 +491,14 @@ O'lchov: sahifaning eng og'ir qismi shriftlar edi. Ular Google'dan 8 ta fayl, ja
 - 7 ta ochiq sahifada eski yozuvdagi so'z qolmagan. Telefon kengligida (375px) gorizontal siljish yo'q.
 
 > **Xavfsizlik tuzatishi (rasm):** kichik fayl ichiga ochilganda gigabaytlab xotira oladigan rasm ("dekompressiya bombasi") yashirilishi mumkin. Endi rasm o'lchami to'liq ochishdan oldin, faqat sarlavhadan tekshiriladi: eng ko'pi 40 megapiksel. Oshsa, admin formada tushunarli xato chiqadi. JPEG'lar kichraytirilgan holda o'qiladi (`draft`), shuning uchun xotira kam sarflanadi. Testlar: 44 ta, hammasi o'tdi.
+
+## 26-qadam: Jonli xarita
+- **Manzil topildi:** "Buxoro viloyati, Romitan tumani, Chelongʻu QFY, Toshmachit qishlogʻi". Manbalar: davlat aktivlari reyestri va EduStats katalogi. Sozlamalardagi namuna manzil almashtirildi.
+- **Nuqta:** OpenStreetMap'da 29-maktab nomi bilan belgilanmagan. Romitan tumanidan atigi 11 ta maktab kiritilgan, ular orasida Chelongʻu qishlog'ida turgan nomsiz maktab binosi bor (39.877573, 64.294395). Shu nuqta olindi. **TODO:** xaritada tekshirib, kerak bo'lsa `settings.MAKTAB["xarita"]` ni tuzatish.
+- `_xarita.html`: OpenStreetMap xaritasi devorga lenta bilan yopishtirilgan qog'oz ko'rinishida. Uni surish va kattalashtirish mumkin. Ostida manzil va uchta tugma:
+  - **Yo'l topish** (`geo:`): telefondagi xarita ilovasini ochadi. Kompyuterda bu havola ishlamaydi, shuning uchun u yerda yashiriladi;
+  - **Yandex Xaritalar** va **Google Maps**.
+- Xarita bosh sahifa ("Bizni qanday topish mumkin") va "Aloqa" sahifasida turadi.
+- **Telefonda tezlik:** xarita sahifa ochilganda yuklanmaydi. U foydalanuvchi shu joyga 300 px qolganda yuklanadi (`IntersectionObserver`). Brauzerning o'z `loading="lazy"` qoidasi xaritani 1–2 ming piksel oldindan yuklab yuborardi.
+- Havolalar `context_processors.py` da bir marta hisoblanadi. Nuqta berilmasa, xarita umuman chiqmaydi.
+- Testlar: 46 ta, hammasi o'tdi.
