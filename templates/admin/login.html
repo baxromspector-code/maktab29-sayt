@@ -14,7 +14,7 @@
   <div class="muqova-yuz">
     <span class="nishon nishon-katta" aria-hidden="true">29</span>
     <h1 class="muqova-nom">{{ maktab.qisqa }}</h1>
-    <p class="muqova-izoh">Boşqaruv paneli</p>
+    <p class="muqova-izoh">{{ maktab.hudud }}<br>Boşqaruv paneli</p>
   </div>
 
   <form action="{{ app_path }}" method="post" id="login-form" class="kirish-varaq" novalidate>{% csrf_token %}

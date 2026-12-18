@@ -317,7 +317,12 @@ main > .varaq { padding-top: 48px; padding-bottom: 72px; }
   to   { clip-path: inset(0 0 0 0); }
 }
 
-.muqova h1 { margin-bottom: .4em; }
+.muqova-hudud {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--matn-och);
+}
+.muqova h1 { margin-top: 0; margin-bottom: .4em; }
 .muqova-matn { font-size: 1.15rem; }
 .muqova-tugmalar { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 

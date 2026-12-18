@@ -182,6 +182,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Maktab ma'lumotlari: shu yerni o'zgartirsangiz, butun saytda o'zgaradi
 MAKTAB = {
     "nomi": "29-sonli umumiy ōrta ta'lim maktabi",
+    "hudud": "Buxoro viloyati, Romitan tumani",
+    # Hujjat va sarlavhalardagi to'liq rasmiy nom
+    "rasmiy_nomi": "Buxoro viloyati Romitan tumani 29-sonli umumiy ōrta ta'lim maktabi",
     "qisqa": "29-maktab",
     # Manba: davlat aktivlari reyestri va EduStats katalogi
     "manzil": "Buxoro viloyati, Romitan tumani, Çelonğu QFY, Toşmaçit qişloği",

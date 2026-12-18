@@ -454,3 +454,11 @@ class XaritaTest(TestCase):
         bez = {k: v for k, v in settings.MAKTAB.items() if k != "xarita"}
         with override_settings(MAKTAB=bez):
             self.assertNotContains(self.client.get(reverse("maktab:aloqa")), 'class="xarita"')
+
+
+class HududTest(TestCase):
+    def test_hudud_sarlavha_va_nomda(self):
+        javob = self.client.get(reverse("maktab:bosh"))
+        self.assertContains(javob, "<title>Buxoro viloyati Romitan tumani 29-sonli")
+        self.assertContains(javob, '<p class="muqova-hudud">Buxoro viloyati, Romitan tumani</p>')
+        self.assertContains(self.client.get(reverse("admin:login")), "Buxoro viloyati, Romitan tumani")

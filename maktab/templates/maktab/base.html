@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ maktab.nomi }}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ maktab.nomi }}: yangiliklar, ōqituvçilar, dars jadvali va aloqa.{% endblock %}">
+  <title>{% block title %}{{ maktab.rasmiy_nomi }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ maktab.rasmiy_nomi }}: yangiliklar, ōqituvçilar, dars jadvali va aloqa.{% endblock %}">
   {# Eng kerakli ikki shrift oldindan yuklanadi: matn shrift almashib "sakramasin" #}
   <link rel="preload" href="{% static 'maktab/shrift/onest-400.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'maktab/shrift/ptserif-700.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -20,7 +20,7 @@
     <div class="varaq">
       <a class="logo" href="{% url 'maktab:bosh' %}">
         <span class="nishon" aria-hidden="true">29</span>
-        <span>{{ maktab.qisqa }}<small>Umumiy ōrta ta'lim maktabi</small></span>
+        <span>{{ maktab.qisqa }}<small>{{ maktab.hudud }}</small></span>
       </a>
 
       <nav class="menyu" id="menyu" aria-label="Asosiy menyu">
@@ -46,7 +46,7 @@
   <footer class="pastki charm">
     <div class="varaq pastki-tarmoq">
       <div>
-        <p class="pastki-nom">{{ maktab.nomi|capfirst }}</p>
+        <p class="pastki-nom">{{ maktab.rasmiy_nomi }}</p>
         <p>{{ maktab.manzil }}</p>
       </div>
       <div>

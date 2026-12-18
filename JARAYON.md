@@ -502,3 +502,12 @@ O'lchov: sahifaning eng og'ir qismi shriftlar edi. Ular Google'dan 8 ta fayl, ja
 - **Telefonda tezlik:** xarita sahifa ochilganda yuklanmaydi. U foydalanuvchi shu joyga 300 px qolganda yuklanadi (`IntersectionObserver`). Brauzerning o'z `loading="lazy"` qoidasi xaritani 1–2 ming piksel oldindan yuklab yuborardi.
 - Havolalar `context_processors.py` da bir marta hisoblanadi. Nuqta berilmasa, xarita umuman chiqmaydi.
 - Testlar: 46 ta, hammasi o'tdi.
+
+## 27-qadam: Hudud nomi (Buxoro viloyati, Romitan tumani)
+Manzilda hudud bor edi, lekin u faqat pastki qismda va "Aloqa" sahifasida ko'rinardi. Endi u ko'zga tashlanadigan joylarda ham bor:
+- `settings.MAKTAB`: `hudud` ("Buxoro viloyati, Romitan tumani") va `rasmiy_nomi` ("Buxoro viloyati Romitan tumani 29-sonli umumiy ōrta ta'lim maktabi").
+- **Sarlavha:** logo ostidagi kichik yozuv endi hudud.
+- **Bosh sahifa:** katta nom ustida hudud turadi.
+- **Brauzer tab nomi, qidiruv tavsifi (meta), pastki qism, "Maktab haqida":** to'liq rasmiy nom.
+- **Admin kirish sahifasi:** jurnal muqovasida hudud yozilgan.
+- Tekshiruv: telefonda (375px) gorizontal siljish yo'q, kompyuterda (1280px) menyu bir qatorda. Testlar: 47 ta, hammasi o'tdi.
