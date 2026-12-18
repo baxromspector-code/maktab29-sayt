@@ -369,3 +369,24 @@ class OquvchiAdminTest(TestCase):
         javob = self.client.get(self.url)
         self.assertEqual(javob.status_code, 302)
         self.assertIn("/admin/login/", javob["Location"])
+
+
+class AdminKorinishTest(TestCase):
+    def test_kirish_sahifasi_ozbekcha_va_bezakli(self):
+        javob = self.client.get(reverse("admin:login"))
+        self.assertContains(javob, "jurnal-muqova")
+        self.assertContains(javob, 'value="Kirish"')
+        self.assertContains(javob, "maktab/admin")          # bizning CSS ulangan
+        self.assertNotContains(javob, "dark_mode.css")       # tungi rejim o'chirilgan
+
+    def test_notogri_parol_xabari(self):
+        javob = self.client.post(reverse("admin:login"), {"username": "yoq", "password": "yoq"})
+        self.assertContains(javob, "Login yoki parol noto")
+
+    def test_maktab_bolimi_birinchi_va_oquvchilar_tepada(self):
+        self.client.force_login(User.objects.create_superuser("direktor_t", "", "sinov-parol-789"))
+        ilovalar = self.client.get(reverse("admin:index")).context["app_list"]
+        self.assertEqual(ilovalar[0]["app_label"], "maktab")
+        self.assertEqual(ilovalar[0]["models"][0]["object_name"], "Oquvchi")
+        javob = self.client.get(reverse("admin:maktab_oquvchi_changelist"))
+        self.assertContains(javob, "O&#x27;quvchi ro&#x27;yxati")   # loyiha tarjimasi ishlaydi

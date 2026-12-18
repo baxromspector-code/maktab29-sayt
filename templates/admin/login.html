@@ -1,0 +1,47 @@
+{% extends "admin/login.html" %}
+{% comment %}
+  Kirish sahifasi: charm muqovali sinf jurnali. Muqovada latun nishon va
+  maktab nomi, ichida qog'oz varaq: login va parol.
+  Formaning o'zi (maydon nomlari, CSRF, next) Django'nikidek qoladi.
+{% endcomment %}
+
+{% block title %}Kirish | {{ maktab.qisqa }}{% endblock %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<div class="jurnal-muqova">
+  <div class="muqova-yuz">
+    <span class="nishon nishon-katta" aria-hidden="true">29</span>
+    <h1 class="muqova-nom">{{ maktab.qisqa }}</h1>
+    <p class="muqova-izoh">Boshqaruv paneli</p>
+  </div>
+
+  <form action="{{ app_path }}" method="post" id="login-form" class="kirish-varaq" novalidate>{% csrf_token %}
+    {% if user.is_authenticated %}
+      <p class="errornote">Siz {{ username }} sifatida kirgansiz, lekin bu sahifaga ruxsatingiz yo'q. Boshqa akkaunt bilan kiring.</p>
+    {% elif form.non_field_errors %}
+      <p class="errornote" role="alert">Login yoki parol noto'g'ri. Katta-kichik harflarni ham tekshiring.</p>
+    {% elif form.errors %}
+      <p class="errornote" role="alert">Login va parolni kiriting.</p>
+    {% endif %}
+
+    <div class="form-row">
+      <label for="{{ form.username.id_for_label }}">Login</label>
+      {{ form.username }}
+    </div>
+    <div class="form-row">
+      <label for="{{ form.password.id_for_label }}">Parol</label>
+      {{ form.password }}
+      <input type="hidden" name="next" value="{{ next }}">
+    </div>
+
+    <div class="submit-row">
+      <input type="submit" value="Kirish">
+    </div>
+    <p class="kirish-yordam">Login va parolni maktab direktoridan oling.</p>
+  </form>
+
+  <a class="saytga" href="{% url 'maktab:bosh' %}">Saytga qaytish</a>
+</div>
+{% endblock %}

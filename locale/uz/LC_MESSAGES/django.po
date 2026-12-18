@@ -1,0 +1,166 @@
+#
+msgid ""
+msgstr ""
+"Language: uz\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Select %s to change"
+msgstr "%s ro'yxati"
+
+msgid "Select %s to view"
+msgstr "%s ro'yxati"
+
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s bo'yicha "
+
+msgid "Show counts"
+msgstr "Sonini ko'rsatish"
+
+msgid "Hide counts"
+msgstr "Sonini yashirish"
+
+msgid "Clear all filters"
+msgstr "Filtrlarni tozalash"
+
+msgid "Log in"
+msgstr "Kirish"
+
+msgid "Log in again"
+msgstr "Qayta kirish"
+
+msgid "Home"
+msgstr "Bosh sahifa"
+
+msgid "Go"
+msgstr "Bajarish"
+
+msgid "None available"
+msgstr "Hali yo'q"
+
+msgid "Save and add another"
+msgstr "Saqlash va yana qo'shish"
+
+msgid "Save and continue editing"
+msgstr "Saqlash va tahrirni davom ettirish"
+
+msgid "Save and view"
+msgstr "Saqlash va ko'rish"
+
+msgid "History"
+msgstr "Tarix"
+
+msgid "Start typing to filter…"
+msgstr "Bo'limni qidirish…"
+
+msgid "Skip to main content"
+msgstr "Asosiy qismga o'tish"
+
+msgid "Site administration"
+msgstr "Boshqaruv paneli"
+
+msgid "Close"
+msgstr "Yopish"
+
+msgid "Page not found"
+msgstr "Sahifa topilmadi"
+
+msgid "Add %(name)s"
+msgstr "%(name)s qo'shish"
+
+msgid "Add %s"
+msgstr "%s qo'shish"
+
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "Quyidagi xatoni tuzating."
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s ta natija"
+
+msgid "%(full_result_count)s total"
+msgstr "jami %(full_result_count)s"
+
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)s ta tanlandi"
+
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s tadan 0 ta tanlandi"
+
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "Barcha %(total_count)s ta yozuvni tanlash"
+
+msgid "No action selected."
+msgstr "Amal tanlanmadi."
+
+msgid ""
+"Items must be selected in order to perform actions on them. No items have "
+"been changed."
+msgstr ""
+"Amalni bajarish uchun avval ro'yxatdan kerakli qatorlarni belgilang. Hech "
+"narsa o'zgarmadi."
+
+msgid "Delete selected %(verbose_name_plural)s"
+msgstr "Tanlanganlarni o'chirish"
+
+msgid ""
+"Deleting the selected %(objects_name)s would require deleting the following "
+"protected related objects:"
+msgstr ""
+"Tanlanganlarni o'chirib bo'lmaydi: ularga bog'liq quyidagi yozuvlar bor:"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"Tanlanganlarni o'chirasizmi? Quyidagi yozuvlar va ularga bog'liq hamma narsa"
+" o'chiriladi:"
+
+msgid "username"
+msgstr "login"
+
+msgid "group"
+msgstr "guruh"
+
+msgid "user"
+msgstr "xodim"
+
+msgid "users"
+msgstr "xodimlar"
+
+msgid "groups"
+msgstr "guruhlar (rollar)"
+
+msgid "Authentication and Authorization"
+msgstr "Xodimlar va ruxsatlar"
+
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "%(name)s topilmadi (ID “%(key)s”). Ehtimol, o'chirilgan."
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” qo'shildi."
+
+msgid ""
+"The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} “{obj}” qo'shildi. Quyida yana birini qo'shishingiz mumkin."
+
+msgid ""
+"The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” saqlandi. Quyida tahrirni davom ettirishingiz mumkin."
+
+msgid ""
+"The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "{name} “{obj}” qo'shildi. Quyida tahrirni davom ettirishingiz mumkin."
+
+msgid ""
+"The {name} “{obj}” was changed successfully. You may add another {name} "
+"below."
+msgstr "{name} “{obj}” saqlandi. Quyida yana birini qo'shishingiz mumkin."
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” saqlandi."
+
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s “%(obj)s” o'chirildi."

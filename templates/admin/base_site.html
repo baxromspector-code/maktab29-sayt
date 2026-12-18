@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% comment %}
+  Admin panelning umumiy "qobig'i": har bir admin sahifasi shundan meros oladi.
+  Django'ning o'z base_site.html'ini almashtiradi (settings: TEMPLATES DIRS).
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ maktab.qisqa }}{% endblock %}
+
+{# Tungi rejim o'chirilgan: panel har doim qog'oz-charm ranglarida #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'maktab/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<a class="brend" href="{% url 'admin:index' %}">
+  <span class="nishon" aria-hidden="true">29</span>
+  <span class="brend-matn">{{ maktab.qisqa }}<small>Boshqaruv paneli</small></span>
+</a>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

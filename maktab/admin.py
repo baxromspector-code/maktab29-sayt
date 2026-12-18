@@ -17,6 +17,24 @@ admin.site.site_header = "29-maktab boshqaruv paneli"
 admin.site.site_title = "29-maktab"
 admin.site.index_title = "Sayt bo'limlari"
 
+# Bo'limlar tartibi: Django ularni alifbo bo'yicha qo'yadi, bizga esa eng ko'p
+# ishlatiladiganlari tepada kerak. "Maktab" ilovasi birinchi, xodimlar oxirida.
+BOLIMLAR_TARTIBI = ["Oquvchi", "Ariza", "Sinf", "Dars", "Oqituvchi", "Yangilik", "Xabar"]
+_asl_royxat = admin.AdminSite.get_app_list
+
+
+def _tartibli_royxat(self, request, app_label=None):
+    ilovalar = _asl_royxat(self, request, app_label)
+    ilovalar.sort(key=lambda a: a["app_label"] != "maktab")
+    for ilova in ilovalar:
+        if ilova["app_label"] == "maktab":
+            ilova["models"].sort(key=lambda m: BOLIMLAR_TARTIBI.index(m["object_name"])
+                                 if m["object_name"] in BOLIMLAR_TARTIBI else 99)
+    return ilovalar
+
+
+admin.AdminSite.get_app_list = _tartibli_royxat
+
 
 @admin.register(Yangilik)
 class YangilikAdmin(admin.ModelAdmin):

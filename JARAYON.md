@@ -445,3 +445,25 @@ Sinflar "1-A, 1-B, 10-A, 11-A, 2-A..." tartibida chiqardi, chunki ular matn sifa
 - Xira o'qilgan 35 ta qator Excel'da sariq rang bilan belgilandi. Ularni jurnal bilan solishtirib tekshirish kerak.
 
 > **Saboq:** ekrandagi jadvalni telefonda suratga olganda "moire" (to'lqinsimon chiziqlar) paydo bo'ladi. Kontrastni oshirish ularni kuchaytirib yubordi. Eng yaxshi natijani rasmni o'z holicha, yetarli o'lchamda kesib olish berdi.
+
+## 23-qadam: Admin panel dizayni (sayt uslubida)
+Admin panel endi saytning o'zidek: charm, qog'oz, manila papka va latun.
+
+### Fayllar
+- `templates/admin/base_site.html`: har bir admin sahifasining "qobig'i". Unda latun "29" tangasi, "29-maktab / Boshqaruv paneli" yozuvi, shriftlar (PT Serif, Onest) va `admin.css` ulanadi. Tungi rejim o'chirilgan, panel doim bir xil ranglarda.
+- `templates/admin/login.html`: kirish sahifasi **charm muqovali sinf jurnali** ko'rinishida. Muqova chetida tikuv, latun tanga va "bosilgan" oltinrang nom bor, ichida qog'oz varaqqa login va parol yoziladi. Xato xabari qisqa va o'zbekcha.
+- `maktab/static/maktab/admin.css`: Django admin CSS o'zgaruvchilari (`--primary`, `--header-bg`...) qayta belgilandi. Qo'shimcha bezaklar:
+  - sarlavha: tikuvli charm;
+  - bo'lim yorliqlari: manila;
+  - jadvallar: daftar qatorlari;
+  - tugmalar: bo'rtma charm;
+  - chap menyuda tanlangan bo'lim: latun xatcho'p.
+- `config/settings.py`: `TEMPLATES['DIRS'] = [BASE_DIR / 'templates']`, shunda bizning shablonlar Django'nikidan oldin topiladi. `LOCALE_PATHS` ham qo'shildi.
+- `locale/uz/`: Django'ning o'zbekcha tarjimasida yo'q yoki xato 40 dan ortiq yozuv. Masalan: "Select O'quvchi to change" → "O'quvchi ro'yxati", "O'quvchiqo'shish" → "O'quvchi qo'shish", "Users" → "Xodimlar".
+- `admin.py`: bo'limlar endi alifbo bo'yicha emas, muhimligi bo'yicha turadi. "Maktab" birinchi, uning ichida esa O'quvchilar, Arizalar va Sinflar tepada.
+
+> **Saboq:** Django admin har sahifaga o'z CSS'ini (`login.css`, `forms.css`, `changelists.css`) **bizning faylimizdan keyin** ulaydi. Bir xil kuchdagi selektorda keyingisi yutadi, shuning uchun ba'zi bezaklar "yo'qolib qoldi". Masalan "SAQLASH" katta harflarda chiqdi, kirish qutisi chapga surildi. Yechim: selektor oldiga `body` qo'shib, uni kuchliroq qilish.
+
+### Tekshiruv
+- Kirish sahifasi, bosh sahifa, o'quvchilar ro'yxati (filtr bilan), o'quvchi kartasi va Excel yuklash sahifasi brauzerda 1366px va 375px (telefon) kenglikda ko'rildi. Gorizontal siljish yo'q.
+- Testlar: 40 ta (3 tasi yangi), hammasi o'tdi. Production yig'ilishida `admin.css` hash nom bilan beriladi.

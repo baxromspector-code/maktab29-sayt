@@ -72,7 +72,9 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        # templates/admin/ — admin panel ko'rinishini almashtiradigan shablonlar.
+        # Ilova papkalaridan oldin qidiriladi, shuning uchun Django'nikidan ustun turadi.
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -141,6 +143,9 @@ LANGUAGE_CODE = 'uz'  # admin panel ham o'zbekcha bo'ladi
 TIME_ZONE = 'Asia/Tashkent'
 
 USE_I18N = True
+
+# Django'ning o'zbekcha tarjimasida yo'q yoki xato yozuvlar (admin panel uchun)
+LOCALE_PATHS = [BASE_DIR / 'locale']
 
 USE_TZ = True
 
