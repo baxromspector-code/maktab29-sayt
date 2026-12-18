@@ -13,14 +13,14 @@
     </div>
     <div>
       <h1>{{ maktab.nomi|capfirst }}</h1>
-      <p class="muqova-matn">{{ maktab.tashkil_yili }}-yildan beri bolalarga bilim beramiz. Bu yerda maktab yangiliklari, dars jadvali va o'qituvchilarimiz haqida ma'lumot bor.</p>
+      <p class="muqova-matn">{{ maktab.tashkil_yili }}-yildan beri bolalarga bilim beramiz. Bu yerda maktab yangiliklari, dars jadvali va ōqituvçilarimiz haqida ma'lumot bor.</p>
       <div class="muqova-tugmalar">
-        <a class="tugma" href="{% url 'maktab:ariza' %}">Ariza topshirish</a>
-        <a class="tugma ikkinchi" href="{% url 'maktab:jadval' %}">Dars jadvalini ko'rish</a>
+        <a class="tugma" href="{% url 'maktab:ariza' %}">Ariza topşiriş</a>
+        <a class="tugma ikkinchi" href="{% url 'maktab:jadval' %}">Dars jadvalini kōriş</a>
       </div>
       <ul class="raqamlar">
-        <li><b>{{ maktab.oquvchilar_soni }}</b> o'quvchi</li>
-        <li><b>{{ oqituvchilar_soni }}</b> o'qituvchi</li>
+        <li><b>{{ maktab.oquvchilar_soni }}</b> ōquvçi</li>
+        <li><b>{{ oqituvchilar_soni }}</b> ōqituvçi</li>
         <li><b>{{ sinflar_soni }}</b> sinf</li>
       </ul>
     </div>
@@ -30,8 +30,8 @@
 <section class="bolim">
   <div class="varaq">
     <div class="bolim-bosh">
-      <h2>So'nggi yangiliklar</h2>
-      <a href="{% url 'maktab:yangiliklar' %}">Barcha yangiliklar</a>
+      <h2>Sōnggi yangiliklar</h2>
+      <a href="{% url 'maktab:yangiliklar' %}">Barça yangiliklar</a>
     </div>
     {% include "maktab/_yozuvlar.html" with royxat=yangiliklar %}
   </div>

@@ -78,7 +78,7 @@ def aloqa(request):
         form = XabarForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request, "Xabaringiz yuborildi. Maktab ma'muriyati tez orada bog'lanadi.")
+            messages.success(request, "Xabaringiz yuborildi. Maktab ma'muriyati tez orada boğlanadi.")
             # POST'dan keyin redirect: sahifa yangilansa forma qayta yuborilmaydi
             return redirect("maktab:aloqa")
     else:

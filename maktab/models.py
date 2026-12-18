@@ -6,6 +6,8 @@ from django.db.models.functions import Cast, Left, StrIndex
 from django.urls import reverse
 from django.utils import timezone
 
+from .rasm import KichikRasmField
+
 
 class Yangilik(models.Model):
     """Maktab yangiliklari. Har bir obyekt — bazadagi bitta qator."""
@@ -13,11 +15,11 @@ class Yangilik(models.Model):
     sarlavha = models.CharField("Sarlavha", max_length=200)
     slug = models.SlugField("Havola nomi", unique=True, max_length=120,
                             help_text="Manzildagi nom, masalan: bilimlar-kuni-2026")
-    qisqacha = models.CharField("Qisqacha", max_length=300)
-    matn = models.TextField("To'liq matn")
-    rasm = models.ImageField("Rasm", upload_to="yangiliklar/", blank=True)
+    qisqacha = models.CharField("Qisqaça", max_length=300)
+    matn = models.TextField("Tōliq matn")
+    rasm = KichikRasmField("Rasm", upload_to="yangiliklar/", blank=True)
     sana = models.DateTimeField("Sana", default=timezone.now)
-    chop_etilgan = models.BooleanField("Saytda ko'rinsin", default=True)
+    chop_etilgan = models.BooleanField("Saytda kōrinsin", default=True)
 
     class Meta:
         verbose_name = "Yangilik"
@@ -34,22 +36,22 @@ class Yangilik(models.Model):
 class Oqituvchi(models.Model):
     TOIFALAR = [
         ("oliy", "Oliy toifa"),
-        ("1", "Birinchi toifa"),
-        ("2", "Ikkinchi toifa"),
+        ("1", "Birinçi toifa"),
+        ("2", "Ikkinçi toifa"),
         ("mutaxassis", "Mutaxassis"),
     ]
 
-    ism = models.CharField("F.I.Sh.", max_length=150)
+    ism = models.CharField("F.I.Ş.", max_length=150)
     fan = models.CharField("Fan", max_length=100)
     toifa = models.CharField("Toifa", max_length=20, choices=TOIFALAR, default="mutaxassis")
-    tajriba = models.PositiveSmallIntegerField("Ish tajribasi (yil)", default=0)
-    rasm = models.ImageField("Rasm", upload_to="oqituvchilar/", blank=True)
+    tajriba = models.PositiveSmallIntegerField("Iş tajribasi (yil)", default=0)
+    rasm = KichikRasmField("Rasm", upload_to="oqituvchilar/", blank=True)
     tartib = models.PositiveSmallIntegerField("Tartib raqami", default=0,
-                                              help_text="Kichik raqam ro'yxatda yuqorida turadi")
+                                              help_text="Kiçik raqam rōyxatda yuqorida turadi")
 
     class Meta:
-        verbose_name = "O'qituvchi"
-        verbose_name_plural = "O'qituvchilar"
+        verbose_name = "Ōqituvçi"
+        verbose_name_plural = "Ōqituvçilar"
         ordering = ["tartib", "ism"]
 
     def __str__(self):
@@ -64,9 +66,9 @@ class Oqituvchi(models.Model):
 
 class Sinf(models.Model):
     nomi = models.CharField(
-        "Sinf", max_length=10, unique=True, help_text="Masalan: 5-A (raqam, chiziqcha, lotin bosh harfi)",
+        "Sinf", max_length=10, unique=True, help_text="Masalan: 5-A (raqam, çiziqça, lotin boş harfi)",
         validators=[RegexValidator(r"^([1-9]|1[01])-[A-Z]$",
-                                   "Sinf nomi «5-A» ko'rinishida bo'lsin: 1–11, chiziqcha, lotin bosh harfi.")])
+                                   "Sinf nomi «5-A» kōrinişida bōlsin: 1–11, çiziqça, lotin boş harfi.")])
     rahbar = models.ForeignKey(Oqituvchi, verbose_name="Sinf rahbari",
                                on_delete=models.SET_NULL, null=True, blank=True)
 
@@ -95,7 +97,7 @@ class Sinf(models.Model):
 class Oquvchi(models.Model):
     """Maktab o'quvchisi. Ma'lumotlar faqat admin panelda ko'rinadi, saytda emas."""
 
-    JINSLAR = [("o", "O'g'il bola"), ("q", "Qiz bola")]
+    JINSLAR = [("o", "Ōğil bola"), ("q", "Qiz bola")]
 
     familiya = models.CharField("Familiya", max_length=60)
     ism = models.CharField("Ism", max_length=60)
@@ -105,16 +107,16 @@ class Oquvchi(models.Model):
     sinf = models.ForeignKey(Sinf, verbose_name="Sinf", on_delete=models.PROTECT,
                              related_name="oquvchilar")
     jinsi = models.CharField("Jinsi", max_length=1, choices=JINSLAR, blank=True)
-    tugilgan_sana = models.DateField("Tug'ilgan sana", null=True, blank=True)
+    tugilgan_sana = models.DateField("Tuğilgan sana", null=True, blank=True)
     ota_ona_telefon = models.CharField("Ota-ona telefoni", max_length=20, blank=True)
-    faol = models.BooleanField("Maktabda o'qiydi", default=True,
-                               help_text="Boshqa maktabga ketgan bo'lsa, belgini olib tashlang "
-                                         "(o'chirmasdan, tarixi saqlanib qoladi)")
-    qoshilgan = models.DateTimeField("Bazaga qo'shilgan", auto_now_add=True)
+    faol = models.BooleanField("Maktabda ōqiydi", default=True,
+                               help_text="Boşqa maktabga ketgan bōlsa, belgini olib taşlang "
+                                         "(ōçirmasdan, tarixi saqlanib qoladi)")
+    qoshilgan = models.DateTimeField("Bazaga qōşilgan", auto_now_add=True)
 
     class Meta:
-        verbose_name = "O'quvchi"
-        verbose_name_plural = "O'quvchilar"
+        verbose_name = "Ōquvçi"
+        verbose_name_plural = "Ōquvçilar"
         ordering = ["familiya", "ism"]
 
     def __str__(self):
@@ -128,20 +130,20 @@ class Oquvchi(models.Model):
 
 class Dars(models.Model):
     KUNLAR = [
-        (1, "Dushanba"),
-        (2, "Seshanba"),
-        (3, "Chorshanba"),
-        (4, "Payshanba"),
+        (1, "Duşanba"),
+        (2, "Seşanba"),
+        (3, "Çorşanba"),
+        (4, "Payşanba"),
         (5, "Juma"),
-        (6, "Shanba"),
+        (6, "Şanba"),
     ]
 
     sinf = models.ForeignKey(Sinf, verbose_name="Sinf", on_delete=models.CASCADE,
                              related_name="darslar")
     kun = models.PositiveSmallIntegerField("Kun", choices=KUNLAR)
-    soat = models.PositiveSmallIntegerField("Nechanchi dars", help_text="1 dan 7 gacha")
+    soat = models.PositiveSmallIntegerField("Neçançi dars", help_text="1 dan 7 gaça")
     fan = models.CharField("Fan", max_length=100)
-    oqituvchi = models.ForeignKey(Oqituvchi, verbose_name="O'qituvchi",
+    oqituvchi = models.ForeignKey(Oqituvchi, verbose_name="Ōqituvçi",
                                   on_delete=models.SET_NULL, null=True, blank=True)
 
     class Meta:
@@ -162,34 +164,34 @@ class Ariza(models.Model):
 
     HOLATLAR = [
         ("yangi", "Yangi"),
-        ("korilmoqda", "Ko'rib chiqilmoqda"),
-        ("joylashtirildi", "Sinfga joylashtirildi"),
+        ("korilmoqda", "Kōrib çiqilmoqda"),
+        ("joylashtirildi", "Sinfga joylaştirildi"),
         ("rad", "Rad etildi"),
     ]
     OCHIQ_HOLATLAR = ["yangi", "korilmoqda"]  # hali hal bo'lmagan arizalar
     SINF_RAQAMLARI = [(r, f"{r}-sinf") for r in range(1, 12)]
 
     # --- Farzand haqida ---
-    bola_ism = models.CharField("Farzandning F.I.Sh.", max_length=150)
-    tugilgan_sana = models.DateField("Tug'ilgan sanasi")
+    bola_ism = models.CharField("Farzandning F.I.Ş.", max_length=150)
+    tugilgan_sana = models.DateField("Tuğilgan sanasi")
     sinf_raqami = models.PositiveSmallIntegerField("Qaysi sinfga", choices=SINF_RAQAMLARI)
-    oldingi_maktab = models.CharField("Hozir qaysi maktabda o'qiydi", max_length=150, blank=True,
-                                      help_text="1-sinfga kirayotgan bo'lsa, bo'sh qoldiring")
+    oldingi_maktab = models.CharField("Hozir qaysi maktabda ōqiydi", max_length=150, blank=True,
+                                      help_text="1-sinfga kirayotgan bōlsa, bōş qoldiring")
 
     # --- Ota-ona haqida ---
-    ota_ona_ism = models.CharField("Ota-ona (vasiy) F.I.Sh.", max_length=150)
+    ota_ona_ism = models.CharField("Ota-ona (vasiy) F.I.Ş.", max_length=150)
     telefon = models.CharField("Telefon", max_length=20)
-    manzil = models.CharField("Yashash manzili", max_length=200,
-                              help_text="Mahalla, ko'cha, uy raqami")
-    izoh = models.TextField("Qo'shimcha izoh", blank=True)
-    rozilik = models.BooleanField("Shaxsiy ma'lumotlarni qayta ishlashga rozilik", default=False)
+    manzil = models.CharField("Yaşaş manzili", max_length=200,
+                              help_text="Mahalla, kōça, uy raqami")
+    izoh = models.TextField("Qōşimça izoh", blank=True)
+    rozilik = models.BooleanField("Şaxsiy ma'lumotlarni qayta işlaşga rozilik", default=False)
 
     # --- Ma'muriyat to'ldiradi ---
     holat = models.CharField("Holati", max_length=20, choices=HOLATLAR, default="yangi")
-    biriktirilgan_sinf = models.ForeignKey(Sinf, verbose_name="Joylashtirilgan sinf",
+    biriktirilgan_sinf = models.ForeignKey(Sinf, verbose_name="Joylaştirilgan sinf",
                                            on_delete=models.SET_NULL, null=True, blank=True)
     mamuriyat_izohi = models.TextField("Ma'muriyat izohi", blank=True,
-                                       help_text="Faqat admin panelda ko'rinadi")
+                                       help_text="Faqat admin panelda kōrinadi")
     yuborilgan = models.DateTimeField("Yuborilgan vaqt", auto_now_add=True)
 
     class Meta:
@@ -213,7 +215,7 @@ class Ariza(models.Model):
         if self.holat == "joylashtirildi":
             if not self.biriktirilgan_sinf:
                 raise ValidationError({"biriktirilgan_sinf":
-                                       "Sinfga joylashtirish uchun qaysi sinf ekanini tanlang."})
+                                       "Sinfga joylaştiriş uçun qaysi sinf ekanini tanlang."})
             if self.biriktirilgan_sinf.raqam != self.sinf_raqami:
                 raise ValidationError({"biriktirilgan_sinf":
                                        f"Ota-ona {self.sinf_raqami}-sinfga ariza bergan, "
@@ -227,7 +229,7 @@ class Xabar(models.Model):
     telefon = models.CharField("Telefon", max_length=20)
     matn = models.TextField("Xabar")
     yuborilgan = models.DateTimeField("Yuborilgan vaqt", auto_now_add=True)
-    oqilgan = models.BooleanField("O'qildi", default=False)
+    oqilgan = models.BooleanField("Ōqildi", default=False)
 
     class Meta:
         verbose_name = "Xabar"

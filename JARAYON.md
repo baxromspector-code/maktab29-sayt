@@ -467,3 +467,25 @@ Admin panel endi saytning o'zidek: charm, qog'oz, manila papka va latun.
 ### Tekshiruv
 - Kirish sahifasi, bosh sahifa, o'quvchilar ro'yxati (filtr bilan), o'quvchi kartasi va Excel yuklash sahifasi brauzerda 1366px va 375px (telefon) kenglikda ko'rildi. Gorizontal siljish yo'q.
 - Testlar: 40 ta (3 tasi yangi), hammasi o'tdi. Production yig'ilishida `admin.css` hash nom bilan beriladi.
+
+## 24-qadam: Yangi alifbo (2021-yilgi loyiha)
+Saytdagi barcha ko'rinadigan matn shu alifboga o'tkazildi: **sh → ş, ch → ç, g' → ğ, o' → ō** (bosh harflarda Ş Ç Ğ Ō).
+- `maktab/alifbo.py`: `yangi_alifbo()` va teskari `eski_alifbo()`. "Is'hoq" kabi tutuqli so'zlarga va `&shy;` kabi HTML belgilarga tegmaydi.
+- 22 ta fayl skript bilan o'girildi: shablonlar, model nomlari, formalar, xabarlar, admin, sozlamalar. Skript faqat odam o'qiydigan matnni o'zgartirdi. Kod nomlari (`fish`, `charm`, `ish_vaqti`), `Asia/Tashkent`, HTTP sarlavhasi va model nomlari joyida qoldi. O'zgargan 226 ta so'z ro'yxati qo'lda ko'zdan kechirildi.
+- Django'ning o'zbekcha tarjimalari (508 + 49 yozuv) yangi alifboda qayta yig'ildi. Natijada sana "19-dekabr, şanba", admin "Çiqiş", "Ōquvçi rōyxati" ko'rinishida chiqadi.
+- Excel import sarlavhalarni ikkala alifboda ham taniydi. Yangilik havolalari (slug) oddiy lotinda qoladi.
+- O'quvchilarning ismlari **o'zgartirilmadi**: ular rasmiy hujjat va eMaktab'dagidek qoladi.
+- Migratsiya: `0007_yangi_alifbo`, faqat yorliqlar o'zgardi.
+
+## 25-qadam: Android telefonlarda tez va silliq ishlash
+O'lchov: sahifaning eng og'ir qismi shriftlar edi. Ular Google'dan 8 ta fayl, jami ~264 KB bo'lib, ikki xil tashqi serverga ulanishni talab qilardi.
+- **Shriftlar saytning o'zidan** (`maktab/static/maktab/shrift/`, `shrift.css`). Har bir faylda faqat kerakli harflar qoldi (lotin, ş ç ğ ō, tinish belgilari), ekranda ko'rinmaydigan xinting olib tashlandi: **264 KB → 107 KB**. Eng kerakli 2 ta shrift `preload` bilan oldindan yuklanadi.
+- **Bosh sahifa jami 116 KB**, tashqi serverga birorta so'rov yo'q.
+- **Rasmlar:** `maktab/rasm.py` (`KichikRasmField`). Admin telefondan 4–5 MB surat yuklasa, u saqlanishdan oldin eng uzun tomoni 1600 px gacha kichraytiriladi, to'g'ri buriladi va JPEG 82% sifatda siqiladi. Rasm teglariga `decoding="async"` qo'shildi.
+- **Tegish:** `touch-action: manipulation`, shuning uchun bosilganda ikki marta bosib kattalashtirishni kutmaydi. Telefonda e'lon qog'ozi bosilgandan keyin "ko'tarilgan" holatda qotib qolmaydi (`@media (hover: none)`). Kichik ekranda katta xira soyalar yengillashtirildi.
+- **Siqish:** `Brotli` o'rnatildi, endi WhiteNoise CSS'ni brotli bilan ham siqadi.
+- `<meta name="theme-color">`: Android brauzerining tepa qismi charm rangida bo'ladi.
+
+### Tekshiruv
+- Testlar: 43 ta (alifbo va rasm kichraytirish uchun yangilari bilan), hammasi o'tdi.
+- 7 ta ochiq sahifada eski yozuvdagi so'z qolmagan. Telefon kengligida (375px) gorizontal siljish yo'q.

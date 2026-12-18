@@ -86,7 +86,7 @@ class AloqaFormaTest(TestCase):
             "ism": "Aziz", "telefon": "123", "matn": "Salom!",
         })
         self.assertEqual(Xabar.objects.count(), 0)
-        self.assertContains(javob, "Telefon raqamini to")
+        self.assertContains(javob, "Telefon raqamini tō")
 
     def test_bosh_maydonlar(self):
         self.client.post(reverse("maktab:aloqa"), {"ism": "", "telefon": "", "matn": ""})
@@ -98,13 +98,13 @@ class ArizaTest(TestCase):
         """To'g'ri to'ldirilgan ariza; testda kerakli maydonni o'zgartirib ishlatamiz."""
         bugun = date.today()
         data = {
-            "bola_ism": "Karimov Aziz Botirovich",
+            "bola_ism": "Karimov Aziz Botiroviç",
             "tugilgan_sana": date(bugun.year - 7, 3, 15).isoformat(),
             "sinf_raqami": "1",
             "oldingi_maktab": "",
             "ota_ona_ism": "Karimov Botir",
             "telefon": "+998 90 123 45 67",
-            "manzil": "Navro'z mahallasi, 5-uy",
+            "manzil": "Navrōz mahallasi, 5-uy",
             "izoh": "",
             "rozilik": "on",
         }
@@ -225,22 +225,22 @@ class OquvchiAdminTest(TestCase):
         return self.client.post(self.url, {"tasdiqlash": "1"})
 
     def test_fish_va_sinf_ustunli_excel(self):
-        fayl = xlsx_yasash({"Ro'yxat": [
-            ["29-maktab o'quvchilari"],                       # sarlavhadan oldingi qator
-            ["№", "F.I.Sh.", "Sinf", "Tug'ilgan sana", "Jinsi"],
-            [1, "Karimov Aziz Botir o'g'li", "5-A", date(2014, 3, 12), "o'g'il"],
+        fayl = xlsx_yasash({"Rōyxat": [
+            ["29-maktab ōquvçilari"],                       # sarlavhadan oldingi qator
+            ["№", "F.I.Sh.", "Sinf", "Tuğilgan sana", "Jinsi"],
+            [1, "Karimov Aziz Botir ōğli", "5-A", date(2014, 3, 12), "ōğil"],
             [2, "Rahimova Malika Anvar qizi", "5 «б»", "01.09.2014", "qiz"],
-            [3, "Toshmatov Sardor", "6-A", None, None],
+            [3, "Toşmatov Sardor", "6-A", None, None],
             [None, None, None, None, None],                    # bo'sh qator
         ]})
         javob = self.yukla("royxat.xlsx", fayl)
-        self.assertContains(javob, "qo'shishga tayyor")
+        self.assertContains(javob, "qōşişga tayyor")
         self.assertEqual(Oquvchi.objects.count(), 0)           # tasdiqlanmaguncha bazaga yozilmaydi
         self.tasdiqla()
         self.assertEqual(Oquvchi.objects.count(), 3)
         aziz = Oquvchi.objects.get(ism="Aziz")
         self.assertEqual((aziz.familiya, aziz.otasining_ismi, aziz.sinf.nomi, aziz.jinsi),
-                         ("Karimov", "Botir o'g'li", "5-A", "o"))
+                         ("Karimov", "Botir ōğli", "5-A", "o"))
         self.assertEqual(aziz.tugilgan_sana, date(2014, 3, 12))
         self.assertEqual(Oquvchi.objects.get(ism="Malika").sinf.nomi, "5-B")
 
@@ -266,14 +266,14 @@ class OquvchiAdminTest(TestCase):
         self.tasdiqla()
         self.assertEqual(Oquvchi.objects.count(), 1)           # fayl ichidagi takror ham
         javob = self.yukla("a.xlsx", fayl)
-        self.assertContains(javob, "allaqachon bor")
-        self.assertNotContains(javob, "Tasdiqlash:")
+        self.assertContains(javob, "allaqaçon bor")
+        self.assertNotContains(javob, "Tasdiqlaş:")
         self.assertEqual(Oquvchi.objects.count(), 1)
 
     def test_bir_sinfda_adash_ikki_bola_tashlanmaydi(self):
-        fayl = xlsx_yasash({"R": [["F.I.Sh.", "Sinf", "Tug'ilgan sana"],
-                                  ["Karimov Aziz Botir o'g'li", "5-A", "12.03.2014"],
-                                  ["Karimov Aziz Botir o'g'li", "5-A", "05.11.2014"]]})
+        fayl = xlsx_yasash({"R": [["F.I.Sh.", "Sinf", "Tuğilgan sana"],
+                                  ["Karimov Aziz Botir ōğli", "5-A", "12.03.2014"],
+                                  ["Karimov Aziz Botir ōğli", "5-A", "05.11.2014"]]})
         self.yukla("a.xlsx", fayl)
         self.tasdiqla()
         self.assertEqual(Oquvchi.objects.count(), 2)
@@ -283,9 +283,9 @@ class OquvchiAdminTest(TestCase):
                                   ["Valiyev Ali", "nima"]]})
         javob = self.yukla("a.xlsx", fayl)
         self.assertContains(javob, "5-G")
-        self.assertContains(javob, "familiya yoki ism yetishmayapti")
-        self.assertContains(javob, "sinfni tushunib bo&#x27;lmadi")
-        self.assertNotContains(javob, "Tasdiqlash:")           # yo'q sinf bor, belgisiz saqlanmaydi
+        self.assertContains(javob, "familiya yoki ism yetişmayapti")
+        self.assertContains(javob, "sinfni tuşunib bōlmadi")
+        self.assertNotContains(javob, "Tasdiqlaş:")           # yo'q sinf bor, belgisiz saqlanmaydi
         self.yukla("a.xlsx", fayl, sinf_yaratish="on")
         self.tasdiqla()
         self.assertTrue(Sinf.objects.filter(nomi="5-G").exists())
@@ -375,13 +375,13 @@ class AdminKorinishTest(TestCase):
     def test_kirish_sahifasi_ozbekcha_va_bezakli(self):
         javob = self.client.get(reverse("admin:login"))
         self.assertContains(javob, "jurnal-muqova")
-        self.assertContains(javob, 'value="Kirish"')
+        self.assertContains(javob, 'value="Kiriş"')
         self.assertContains(javob, "maktab/admin")          # bizning CSS ulangan
         self.assertNotContains(javob, "dark_mode.css")       # tungi rejim o'chirilgan
 
     def test_notogri_parol_xabari(self):
         javob = self.client.post(reverse("admin:login"), {"username": "yoq", "password": "yoq"})
-        self.assertContains(javob, "Login yoki parol noto")
+        self.assertContains(javob, "Login yoki parol notōğri")
 
     def test_maktab_bolimi_birinchi_va_oquvchilar_tepada(self):
         self.client.force_login(User.objects.create_superuser("direktor_t", "", "sinov-parol-789"))
@@ -389,4 +389,39 @@ class AdminKorinishTest(TestCase):
         self.assertEqual(ilovalar[0]["app_label"], "maktab")
         self.assertEqual(ilovalar[0]["models"][0]["object_name"], "Oquvchi")
         javob = self.client.get(reverse("admin:maktab_oquvchi_changelist"))
-        self.assertContains(javob, "O&#x27;quvchi ro&#x27;yxati")   # loyiha tarjimasi ishlaydi
+        self.assertContains(javob, "Ōquvçi rōyxati")   # loyiha tarjimasi ishlaydi
+
+
+class AlifboTest(TestCase):
+    def test_yangi_va_eski(self):
+        from .alifbo import eski_alifbo, yangi_alifbo
+        self.assertEqual(yangi_alifbo("O'quvchilar ro'yxati, shahar choyxonasi"), "Ōquvçilar rōyxati, şahar çoyxonasi")
+        self.assertEqual(yangi_alifbo("G‘alaba, SHANBA"), "Ğalaba, ŞANBA")
+        self.assertEqual(yangi_alifbo("Is'hoq &shy; ma'lumot"), "Is'hoq &shy; ma'lumot")   # tutuq va HTML tegilmaydi
+        self.assertEqual(eski_alifbo("Ōquvçi şahar"), "O'quvchi shahar")
+
+
+class RasmKichraytirishTest(TestCase):
+    def test_katta_telefon_surati_kichrayadi(self):
+        import tempfile
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from django.test import override_settings
+        from PIL import Image
+        katta = BytesIO()
+        Image.effect_noise((4000, 3000), 60).convert("RGB").save(katta, "JPEG", quality=95)
+        self.assertGreater(len(katta.getvalue()), 1_000_000)
+        with tempfile.TemporaryDirectory() as papka, override_settings(MEDIA_ROOT=papka):
+            y = Yangilik.objects.create(sarlavha="Sinov", slug="sinov-rasm", qisqacha="q", matn="m",
+                                        rasm=SimpleUploadedFile("telefon.HEIC.jpg", katta.getvalue(), "image/jpeg"))
+            with Image.open(y.rasm.path) as r:
+                self.assertEqual(max(r.size), 1600)
+            self.assertLess(y.rasm.size, len(katta.getvalue()) // 2)
+            y.rasm.close()
+
+    def test_kichik_rasm_ozgarmaydi(self):
+        from .rasm import kichraytir
+        from PIL import Image
+        kichik = BytesIO()
+        Image.new("RGB", (400, 300), "white").save(kichik, "JPEG")
+        kichik.size = len(kichik.getvalue())
+        self.assertIsNone(kichraytir(kichik))

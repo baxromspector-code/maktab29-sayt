@@ -11,16 +11,14 @@
 {% block dark-mode-vars %}{% endblock %}
 
 {% block extrastyle %}{{ block.super }}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'maktab/shrift.css' %}">
 <link rel="stylesheet" href="{% static 'maktab/admin.css' %}">
 {% endblock %}
 
 {% block branding %}
 <a class="brend" href="{% url 'admin:index' %}">
   <span class="nishon" aria-hidden="true">29</span>
-  <span class="brend-matn">{{ maktab.qisqa }}<small>Boshqaruv paneli</small></span>
+  <span class="brend-matn">{{ maktab.qisqa }}<small>Boşqaruv paneli</small></span>
 </a>
 {% endblock %}
 

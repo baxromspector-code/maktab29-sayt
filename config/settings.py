@@ -28,7 +28,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "0" if RENDER else "1") == "1"
 SECRET_KEY = os.environ.get("SECRET_KEY", "")
 if not SECRET_KEY:
     if not DEBUG:
-        raise RuntimeError("SECRET_KEY muhit o'zgaruvchisi berilmagan")
+        raise RuntimeError("SECRET_KEY muhit ōzgaruvçisi berilmagan")
     SECRET_KEY = 'django-insecure-g(sf=op(^xfmn&dxo(2-tp6!a@b-2*rumhv*xopzc=6xob-6pv'
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
@@ -113,7 +113,7 @@ DATABASES = {
 # Sxema nomi faqat harf, raqam va _ bo'lishi kerak.
 DB_SXEMA = os.environ.get("DB_SXEMA", "sayt29")
 if not DB_SXEMA.replace("_", "").isalnum():
-    raise RuntimeError("DB_SXEMA faqat harf, raqam va _ dan iborat bo'lishi kerak")
+    raise RuntimeError("DB_SXEMA faqat harf, raqam va _ dan iborat bōlişi kerak")
 
 
 # Password validation
@@ -181,13 +181,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Maktab ma'lumotlari: shu yerni o'zgartirsangiz, butun saytda o'zgaradi
 MAKTAB = {
-    "nomi": "29-sonli umumiy o'rta ta'lim maktabi",
+    "nomi": "29-sonli umumiy ōrta ta'lim maktabi",
     "qisqa": "29-maktab",
-    "manzil": "Mustaqillik ko'chasi, 29-uy",  # TODO: haqiqiy manzilni yozing
+    "manzil": "Mustaqillik kōçasi, 29-uy",  # TODO: haqiqiy manzilni yozing
     "telefon": "+998 71 200 29 29",           # TODO: haqiqiy raqamni yozing
     "email": "maktab29@example.uz",           # TODO: haqiqiy pochtani yozing
-    "ish_vaqti": "Dushanba–shanba, 8:00–17:00",
+    "ish_vaqti": "Duşanba–şanba, 8:00–17:00",
     "tashkil_yili": 1962,                     # TODO: aniq yilni yozing
     "oquvchilar_soni": 1033,
-    "ariza_muddati": "3 ish kuni",            # TODO: ma'muriyat arizaga qancha vaqtda javob beradi
+    "ariza_muddati": "3 iş kuni",            # TODO: ma'muriyat arizaga qancha vaqtda javob beradi
 }

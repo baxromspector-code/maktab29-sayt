@@ -1,11 +1,11 @@
 {% extends "maktab/base.html" %}
 
-{% block title %}O'qituvchilar — {{ maktab.qisqa }}{% endblock %}
+{% block title %}Ōqituvçilar — {{ maktab.qisqa }}{% endblock %}
 
 {% block content %}
 <div class="varaq">
-  <h1>O'qituvchilar</h1>
-  <p>Maktabimizda {{ oqituvchilar|length }} nafar o'qituvchi dars beradi.</p>
+  <h1>Ōqituvçilar</h1>
+  <p>Maktabimizda {{ oqituvchilar|length }} nafar ōqituvçi dars beradi.</p>
 
   {% if oqituvchilar %}
   <ul class="jurnal">
@@ -13,7 +13,7 @@
     <li>
       <span class="quloqcha" title="{{ o.fan }}">{{ o.fan }}</span>
       {% if o.rasm %}
-        <img class="yuz" src="{{ o.rasm.url }}" alt="" loading="lazy">
+        <img class="yuz" src="{{ o.rasm.url }}" alt="" loading="lazy" decoding="async">
       {% else %}
         <span class="yuz harf" aria-hidden="true">{{ o.bosh_harflar }}</span>
       {% endif %}
@@ -25,7 +25,7 @@
     {% endfor %}
   </ul>
   {% else %}
-  <p>O'qituvchilar ro'yxati hali kiritilmagan.</p>
+  <p>Ōqituvçilar rōyxati hali kiritilmagan.</p>
   {% endif %}
 </div>
 {% endblock %}

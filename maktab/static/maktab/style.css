@@ -397,8 +397,11 @@ main > .varaq { padding-top: 48px; padding-bottom: 72px; }
   box-shadow: 0 2px 3px rgba(0, 0, 0, .45);
 }
 
-/* sichqoncha olib borilsa yoki Tab bilan tanlansa, qog'oz to'g'rilanib ko'tariladi */
-.elon:hover, .elon:focus-within {
+/* sichqoncha olib borilsa yoki Tab bilan tanlansa, qog'oz to'g'rilanib ko'tariladi.
+   Faqat sichqonchali qurilmada: telefonda bosilgan qog'oz "ko'tarilgan" holda qotib qolmasin */
+@media (hover: none) { .elon { transition: none; } }
+.elon:focus-within,
+.elon:hover {
   transform: rotate(0) translateY(-3px);
   box-shadow:
     0 1px 1px rgba(0, 0, 0, .12),
@@ -906,4 +909,24 @@ main > .varaq { padding-top: 48px; padding-bottom: 72px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Telefon: silliq tegish va aylantirish ---------- */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* ikki marta bosib kattalashtirishni kutmasdan darhol bosiladi */
+a, button, input, select, textarea, label, summary { touch-action: manipulation; }
+a, button, .tugma { -webkit-tap-highlight-color: rgba(74, 46, 34, .15); }
+img { max-width: 100%; height: auto; }
+
+@media (hover: none) {
+  /* telefonda "hover" yo'q: bosilgandan keyin qolib ketadigan effektlar o'chiriladi */
+  .elon:hover { transform: none; box-shadow: 0 1px 1px rgba(0, 0, 0, .12), 0 6px 10px -8px rgba(40, 20, 5, .55); }
+  .elon:nth-child(3n + 2):hover { transform: rotate(.9deg); }
+  .elon:nth-child(3n):hover { transform: rotate(-.5deg); }
+}
+
+@media (max-width: 600px) {
+  /* kichik ekranda katta xira soyalar yengillashtiriladi: aylantirganda kamroq qayta chiziladi */
+  .elon { box-shadow: 0 1px 1px rgba(0, 0, 0, .12), 0 6px 10px -8px rgba(40, 20, 5, .55); }
 }

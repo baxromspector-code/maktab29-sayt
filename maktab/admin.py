@@ -13,9 +13,9 @@ from django.utils.html import format_html
 from . import oquvchi_import
 from .models import Ariza, Dars, Oqituvchi, Oquvchi, Sinf, Xabar, Yangilik
 
-admin.site.site_header = "29-maktab boshqaruv paneli"
+admin.site.site_header = "29-maktab boşqaruv paneli"
 admin.site.site_title = "29-maktab"
-admin.site.index_title = "Sayt bo'limlari"
+admin.site.index_title = "Sayt bōlimlari"
 
 # Bo'limlar tartibi: Django ularni alifbo bo'yicha qo'yadi, bizga esa eng ko'p
 # ishlatiladiganlari tepada kerak. "Maktab" ilovasi birinchi, xodimlar oxirida.
@@ -71,7 +71,7 @@ class SinfAdmin(admin.ModelAdmin):
         return super().get_queryset(request).annotate(
             _soni=Count("oquvchilar", filter=Q(oquvchilar__faol=True)))
 
-    @admin.display(description="O'quvchilar", ordering="_soni")
+    @admin.display(description="Ōquvçilar", ordering="_soni")
     def oquvchilar_soni(self, obj):
         # Bosilganda shu sinf o'quvchilari ro'yxati ochiladi
         manzil = reverse("admin:maktab_oquvchi_changelist") + f"?sinf__id__exact={obj.pk}"
@@ -133,12 +133,12 @@ class ArizaAdmin(admin.ModelAdmin):
     def raqam(self, obj):
         return obj.raqam
 
-    @admin.action(description="Tanlanganlarni «Ko'rib chiqilmoqda» deb belgilash")
+    @admin.action(description="Tanlanganlarni «Kōrib çiqilmoqda» deb belgilaş")
     def korib_chiqilmoqda(self, request, queryset):
         soni = queryset.filter(holat="yangi").update(holat="korilmoqda")
-        self.message_user(request, f"{soni} ta ariza ko'rib chiqilmoqda deb belgilandi.")
+        self.message_user(request, f"{soni} ta ariza kōrib çiqilmoqda deb belgilandi.")
 
-    @admin.action(description="Tanlanganlarni rad etish")
+    @admin.action(description="Tanlanganlarni rad etiş")
     def rad_etish(self, request, queryset):
         soni = queryset.filter(holat__in=Ariza.OCHIQ_HOLATLAR).update(holat="rad")
         self.message_user(request, f"{soni} ta ariza rad etildi.")
@@ -183,18 +183,18 @@ class SinfgaOtkazishForm(ActionForm):
 
 class YuklashForm(forms.Form):
     fayl = forms.FileField(label="Fayl (.xlsx yoki .csv)",
-                           help_text="Ustunlar: «F.I.Sh.» (yoki «Familiya» va «Ism»), «Sinf». "
-                                     "Ixtiyoriy: «Otasining ismi», «Tug'ilgan sana», «Jinsi», "
-                                     "«Telefon». Har bir sinf alohida varaqda bo'lsa, varaq nomi "
-                                     "sinf nomi bo'lsin (masalan «5-A»).")
+                           help_text="Ustunlar: «F.I.Ş.» (yoki «Familiya» va «Ism»), «Sinf». "
+                                     "Ixtiyoriy: «Otasining ismi», «Tuğilgan sana», «Jinsi», "
+                                     "«Telefon». Har bir sinf alohida varaqda bōlsa, varaq nomi "
+                                     "sinf nomi bōlsin (masalan «5-A»).")
     sinf_yaratish = forms.BooleanField(
-        label="Bazada yo'q sinflarni avtomatik yaratish", required=False,
-        help_text="Masalan, ro'yxatda 5-G sinfi bor-u, saytda yo'q bo'lsa.")
+        label="Bazada yōq sinflarni avtomatik yaratiş", required=False,
+        help_text="Masalan, rōyxatda 5-G sinfi bor-u, saytda yōq bōlsa.")
 
     def clean_fayl(self):
         fayl = self.cleaned_data["fayl"]
         if fayl.size > 5 * 1024 * 1024:
-            raise forms.ValidationError("Fayl 5 MB dan katta bo'lmasin.")
+            raise forms.ValidationError("Fayl 5 MB dan katta bōlmasin.")
         return fayl
 
 
@@ -210,47 +210,47 @@ class OquvchiAdmin(admin.ModelAdmin):
     autocomplete_fields = ["sinf"]
     fieldsets = [
         (None, {"fields": [("familiya", "ism", "otasining_ismi"), "sinf", "faol"]}),
-        ("Qo'shimcha", {"fields": ["jinsi", "tugilgan_sana", "ota_ona_telefon"]}),
+        ("Qōşimça", {"fields": ["jinsi", "tugilgan_sana", "ota_ona_telefon"]}),
     ]
     action_form = SinfgaOtkazishForm
     actions = ["sinfga_otkazish", "ketgan_deb_belgilash", "excelga_yuklab_olish"]
     change_list_template = "admin/maktab/oquvchi/change_list.html"
 
-    @admin.display(description="F.I.Sh.", ordering="familiya")
+    @admin.display(description="F.I.Ş.", ordering="familiya")
     def fish(self, obj):
         return obj.fish
 
     # --- amallar (ro'yxatda belgilab, pastdagi "Amal" menyusidan tanlanadi)
 
     # permissions=["change"]: faqat o'zgartirish huquqi bor xodimga ko'rinadi va ishlaydi
-    @admin.action(description="Tanlanganlarni boshqa sinfga o'tkazish", permissions=["change"])
+    @admin.action(description="Tanlanganlarni boşqa sinfga ōtkaziş", permissions=["change"])
     def sinfga_otkazish(self, request, queryset):
         sinf_id = request.POST.get("yangi_sinf")
         if not sinf_id:
-            self.message_user(request, "Amal qatoridagi «Yangi sinf» ro'yxatidan sinfni tanlang.",
+            self.message_user(request, "Amal qatoridagi «Yangi sinf» rōyxatidan sinfni tanlang.",
                               messages.WARNING)
             return
         sinf = Sinf.objects.get(pk=sinf_id)
         soni = queryset.update(sinf=sinf)
-        self.message_user(request, f"{soni} nafar o'quvchi {sinf} sinfiga o'tkazildi.")
+        self.message_user(request, f"{soni} nafar ōquvçi {sinf} sinfiga ōtkazildi.")
 
-    @admin.action(description="Tanlanganlarni «maktabdan ketgan» deb belgilash", permissions=["change"])
+    @admin.action(description="Tanlanganlarni «maktabdan ketgan» deb belgilaş", permissions=["change"])
     def ketgan_deb_belgilash(self, request, queryset):
         soni = queryset.update(faol=False)
-        self.message_user(request, f"{soni} nafar o'quvchi faol emas deb belgilandi.")
+        self.message_user(request, f"{soni} nafar ōquvçi faol emas deb belgilandi.")
 
-    @admin.action(description="Tanlanganlarni Excel faylga yuklab olish", permissions=["view"])
+    @admin.action(description="Tanlanganlarni Excel faylga yuklab oliş", permissions=["view"])
     def excelga_yuklab_olish(self, request, queryset):
         from openpyxl import Workbook
         kitob = Workbook()
         varaq = kitob.active
-        varaq.title = "O'quvchilar"
+        varaq.title = "Ōquvçilar"
         varaq.append(["№", "Familiya", "Ism", "Otasining ismi", "Sinf", "Jinsi",
-                      "Tug'ilgan sana", "Ota-ona telefoni", "Maktabda o'qiydi"])
+                      "Tuğilgan sana", "Ota-ona telefoni", "Maktabda ōqiydi"])
         for n, o in enumerate(queryset.select_related("sinf").order_by("sinf__nomi", "familiya", "ism"), 1):
             varaq.append([n] + [_formulasiz(x) for x in [
                 o.familiya, o.ism, o.otasining_ismi, o.sinf.nomi, o.get_jinsi_display(),
-                o.tugilgan_sana, o.ota_ona_telefon, "ha" if o.faol else "yo'q"]])
+                o.tugilgan_sana, o.ota_ona_telefon, "ha" if o.faol else "yōq"]])
         for ustun, kenglik in zip("ABCDEFGHI", [5, 18, 14, 18, 7, 11, 14, 17, 10]):
             varaq.column_dimensions[ustun].width = kenglik
         javob = HttpResponse(content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
@@ -270,12 +270,12 @@ class OquvchiAdmin(admin.ModelAdmin):
             raise PermissionDenied
         sessiya_kaliti = "oquvchi_import"
         kontekst = {**self.admin_site.each_context(request), "opts": self.model._meta,
-                    "title": "O'quvchilarni Excel'dan yuklash"}
+                    "title": "Ōquvçilarni Excel'dan yuklaş"}
 
         if request.method == "POST" and "tasdiqlash" in request.POST:
             tayyor = request.session.pop(sessiya_kaliti, None)
             if not tayyor:
-                self.message_user(request, "Tekshiruv natijasi topilmadi, faylni qaytadan yuklang.",
+                self.message_user(request, "Tekşiruv natijasi topilmadi, faylni qaytadan yuklang.",
                                   messages.WARNING)
                 return redirect("admin:maktab_oquvchi_yuklash")
             try:
@@ -283,20 +283,20 @@ class OquvchiAdmin(admin.ModelAdmin):
             except ValueError as e:
                 self.message_user(request, str(e), messages.ERROR)
                 return redirect("admin:maktab_oquvchi_yuklash")
-            self.message_user(request, f"{soni} nafar o'quvchi bazaga qo'shildi.", messages.SUCCESS)
+            self.message_user(request, f"{soni} nafar ōquvçi bazaga qōşildi.", messages.SUCCESS)
             return redirect("admin:maktab_oquvchi_changelist")
 
         form = YuklashForm(request.POST or None, request.FILES or None)
         if (request.method == "POST" and form.is_valid() and form.cleaned_data["sinf_yaratish"]
                 and not request.user.has_perm("maktab.add_sinf")):
-            form.add_error("sinf_yaratish", "Sinf yaratishga huquqingiz yo'q.")
+            form.add_error("sinf_yaratish", "Sinf yaratişga huquqingiz yōq.")
         if request.method == "POST" and form.is_valid():
             fayl = form.cleaned_data["fayl"]
             mavjud = set(Sinf.objects.values_list("nomi", flat=True))
             try:
                 tahlil = oquvchi_import.tahlil_qil(fayl, fayl.name, mavjud)
             except Exception as e:  # buzuq fayl: foydalanuvchiga tushunarli xabar
-                form.add_error("fayl", f"Faylni o'qib bo'lmadi: {e}")
+                form.add_error("fayl", f"Faylni ōqib bōlmadi: {e}")
             else:
                 sinf_yaratish = form.cleaned_data["sinf_yaratish"]
                 request.session[sessiya_kaliti] = {"qatorlar": tahlil.qatorlar, "sinf_yaratish": sinf_yaratish}

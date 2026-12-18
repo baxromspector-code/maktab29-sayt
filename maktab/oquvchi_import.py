@@ -19,6 +19,8 @@ from datetime import date, datetime
 
 from django.db import transaction
 
+from .alifbo import eski_alifbo
+
 # Kirill harfi -> sinf nomida ishlatiladigan lotin harfi.
 # Diqqat: kirill "В" bu V, lotin "B" esa B. Ko'rinishi bir xil, kodi har xil.
 KIRILL_LOTIN = {"А": "A", "Б": "B", "В": "V", "Г": "G", "Д": "D", "Е": "E", "Ж": "J"}
@@ -35,7 +37,7 @@ ENG_KATTA_OCHILGAN = 50 * 1024 * 1024   # .xlsx ichidagi fayllar jami 50 MB
 # tekshiriladi, aks holda "familiya ism" ustuni "familiya" bo'lib qolardi.
 SARLAVHALAR = [
     ("fish", ["fish", "fio", "фио", "familiya ism", "ism familiya", "toliq ism",
-              "oquvchining ismi", "фамилия имя"]),
+              "oquvçining ismi", "фамилия имя"]),
     ("otasining_ismi", ["otasining", "sharifi", "отчество", "отасининг"]),
     ("familiya", ["familiya", "фамилия", "фамилияси", "surname"]),
     ("ism", ["ism", "имя", "исми", "name"]),
@@ -55,8 +57,12 @@ class Tahlil:
 
 
 def _norm(matn):
-    """Sarlavhani solishtirish uchun: kichik harf, tutuq belgilari va nuqtalarsiz."""
-    matn = str(matn or "").lower()
+    """Sarlavhani solishtirish uchun: kichik harf, tutuq belgilari va nuqtalarsiz.
+
+    Yangi alifbodagi harflar (ş, ç, ğ, ō) eskisiga qaytariladi: "Fiş" ham,
+    "F.I.Sh." ham bir xil "fish" bo'ladi.
+    """
+    matn = eski_alifbo(str(matn or "")).lower()
     matn = re.sub(r"[’‘ʻʼ'`.\-_№#]", "", matn)
     return re.sub(r"\s+", " ", matn).strip()
 
@@ -88,7 +94,7 @@ def _sana(qiymat):
             return datetime.strptime(matn, shakl).date()
         except ValueError:
             pass
-    raise ValueError(f"sanani tushunib bo'lmadi: «{matn}»")
+    raise ValueError(f"sanani tuşunib bōlmadi: «{matn}»")
 
 
 def _jins(qiymat):
@@ -121,7 +127,7 @@ def _varaqlar(fayl, nomi):
         except zipfile.BadZipFile:
             raise ValueError("Bu haqiqiy .xlsx fayl emas")
         if ochilgan > ENG_KATTA_OCHILGAN:
-            raise ValueError("Fayl ichidagi ma'lumot juda katta")
+            raise ValueError("Fayl içidagi ma'lumot juda katta")
         fayl.seek(0)
         kitob = load_workbook(fayl, read_only=True, data_only=True)
         jami = 0
@@ -144,7 +150,7 @@ def _varaqlar(fayl, nomi):
             except UnicodeDecodeError:
                 continue
         else:
-            raise ValueError("Fayl kodlashini aniqlab bo'lmadi (UTF-8 yoki Windows-1251 bo'lishi kerak)")
+            raise ValueError("Fayl kodlaşini aniqlab bōlmadi (UTF-8 yoki Windows-1251 bōlişi kerak)")
         ajratgich = ";" if matn.count(";") > matn.count(",") else ","
         qatorlar = []
         for qator in csv.reader(io.StringIO(matn), delimiter=ajratgich):
@@ -153,8 +159,8 @@ def _varaqlar(fayl, nomi):
             qatorlar.append(qator[:ENG_KOP_USTUN])
         yield "CSV", qatorlar
     else:
-        raise ValueError("Faqat .xlsx yoki .csv fayl yuklang. Eski .xls bo'lsa, Excel'da "
-                         "«Saqlash sifatida → Excel kitobi (.xlsx)» qiling.")
+        raise ValueError("Faqat .xlsx yoki .csv fayl yuklang. Eski .xls bōlsa, Excel'da "
+                         "«Saqlaş sifatida → Excel kitobi (.xlsx)» qiling.")
 
 
 def _sarlavhani_top(qatorlar):
@@ -166,7 +172,7 @@ def _sarlavhani_top(qatorlar):
             if not n:
                 continue
             for maydon, sozlar in SARLAVHALAR:
-                if maydon not in ustunlar and any(s in n for s in sozlar):
+                if maydon not in ustunlar and any(_norm(s) in n for s in sozlar):
                     ustunlar[maydon] = j
                     break
         if "fish" in ustunlar or {"familiya", "ism"} <= ustunlar.keys():
@@ -195,13 +201,13 @@ def tahlil_qil(fayl, nomi, mavjud_sinflar):
         bosh, ustun = _sarlavhani_top(qatorlar)
         if bosh is None:
             if any(any(k not in (None, "") for k in q) for q in qatorlar):
-                natija.xatolar.append((f"«{varaq_nomi}» varag'i",
-                                       "sarlavha topilmadi: «F.I.Sh.» yoki «Familiya» va «Ism» ustunlari kerak"))
+                natija.xatolar.append((f"«{varaq_nomi}» varaği",
+                                       "sarlavha topilmadi: «F.I.Ş.» yoki «Familiya» va «Ism» ustunlari kerak"))
             continue
         varaq_sinfi = sinf_nomi(varaq_nomi)
         if "sinf" not in ustun and not varaq_sinfi:
-            natija.xatolar.append((f"«{varaq_nomi}» varag'i",
-                                   "«Sinf» ustuni yo'q va varaq nomidan ham sinfni aniqlab bo'lmadi"))
+            natija.xatolar.append((f"«{varaq_nomi}» varaği",
+                                   "«Sinf» ustuni yōq va varaq nomidan ham sinfni aniqlab bōlmadi"))
             continue
 
         for n, qator in enumerate(qatorlar[bosh + 1:], start=bosh + 2):
@@ -223,12 +229,12 @@ def tahlil_qil(fayl, nomi, mavjud_sinflar):
             if not familiya and not ism:
                 continue  # bo'sh qator yoki "Jami: 31" kabi pastki qator
             if not familiya or not ism:
-                natija.xatolar.append((joy, "familiya yoki ism yetishmayapti"))
+                natija.xatolar.append((joy, "familiya yoki ism yetişmayapti"))
                 continue
 
             sinf = sinf_nomi(ol("sinf")) if "sinf" in ustun else varaq_sinfi
             if not sinf:
-                natija.xatolar.append((joy, f"sinfni tushunib bo'lmadi: «{_matn(ol('sinf'))}»"))
+                natija.xatolar.append((joy, f"sinfni tuşunib bōlmadi: «{_matn(ol('sinf'))}»"))
                 continue
             try:
                 sana = _sana(ol("tugilgan_sana"))
@@ -261,7 +267,7 @@ def saqlash(qatorlar, sinf_yaratish=False):
     yetishmaydi = {q["sinf"] for q in qatorlar} - sinflar.keys()
     if yetishmaydi:
         if not sinf_yaratish:
-            raise ValueError("Bazada yo'q sinflar: " + ", ".join(sorted(yetishmaydi)))
+            raise ValueError("Bazada yōq sinflar: " + ", ".join(sorted(yetishmaydi)))
         for nomi in yetishmaydi:
             sinf = Sinf(nomi=nomi)
             sinf.full_clean()  # "5-A" formatini modeldagi validator tekshiradi

@@ -20,17 +20,17 @@ SINFLAR = [f"{raqam}-{harf}" for raqam in range(1, 12) for harf in HARFLAR]
 # ---------- O'qituvchilar ----------
 # Boshlang'ich sinflar (1–4) o'qituvchilari: har bir sinfga bittadan, jami 12 ta
 BOSHLANGICH = [
-    "Aliyeva Mohira", "Hamidova Sevara", "Jo'rayeva Nodira", "Ismoilova Gulchehra",
-    "Ortiqova Dildora", "Rasulova Mavluda", "Saidova Kamola", "Turg'unova Shahnoza",
+    "Aliyeva Mohira", "Hamidova Sevara", "Jōrayeva Nodira", "Ismoilova Gulçehra",
+    "Ortiqova Dildora", "Rasulova Mavluda", "Saidova Kamola", "Turğunova Şahnoza",
     "Umarova Lola", "Valiyeva Muqaddas", "Xasanova Barno", "Zokirova Iroda",
 ]
 
 # Fan o'qituvchilari: ism, fan, toifa, tajriba
 FAN_OQITUVCHILARI = [
-    ("Toshmatov Bahodir", "Matematika", "oliy", 18),
-    ("Islomov Shoxrux", "Matematika", "2", 6),
+    ("Toşmatov Bahodir", "Matematika", "oliy", 18),
+    ("Islomov Şoxrux", "Matematika", "2", 6),
     ("Qurbonova Madina", "Matematika", "1", 11),
-    ("Sultonov Ravshan", "Matematika", "oliy", 24),
+    ("Sultonov Ravşan", "Matematika", "oliy", 24),
     ("Karimova Dilnoza", "Ona tili va adabiyot", "oliy", 22),
     ("Boboyeva Munisa", "Ona tili va adabiyot", "1", 13),
     ("Mahmudova Zulfiya", "Ona tili va adabiyot", "2", 8),
@@ -41,23 +41,23 @@ FAN_OQITUVCHILARI = [
     ("Mirzayeva Zarina", "Rus tili", "mutaxassis", 3),
     ("Fayziyeva Olga", "Rus tili", "oliy", 27),
     ("Nazarov Otabek", "Tarix", "oliy", 25),
-    ("Ruziyev Ulug'bek", "Tarix", "1", 12),
+    ("Ruziyev Uluğbek", "Tarix", "1", 12),
     ("Yusupov Jasur", "Fizika", "1", 12),
     ("Davronov Akmal", "Fizika", "2", 7),
     ("Abdullayeva Malika", "Kimyo", "oliy", 20),
     ("Qodirova Feruza", "Biologiya", "1", 14),
-    ("Eshmatova Yulduz", "Biologiya", "2", 5),
+    ("Eşmatova Yulduz", "Biologiya", "2", 5),
     ("Sobirova Gulnora", "Geografiya", "2", 7),
-    ("Ergashev Sardor", "Informatika", "2", 5),
+    ("Ergaşev Sardor", "Informatika", "2", 5),
     ("Rustamov Doniyor", "Informatika", "mutaxassis", 1),
     ("Xolmatov Anvar", "Jismoniy tarbiya", "1", 11),
-    ("Bekmurodov Sherzod", "Jismoniy tarbiya", "2", 6),
+    ("Bekmurodov Şerzod", "Jismoniy tarbiya", "2", 6),
 ]
 
 # ---------- Fanlar ----------
 # 1–4-sinf: Ingliz tili va Jismoniy tarbiyadan boshqa hammasini sinf o'qituvchisi o'tadi
 BOSHLANGICH_FANLAR = [
-    "Ona tili", "Matematika", "O'qish savodxonligi", "Tabiiy fan", "Ingliz tili",
+    "Ona tili", "Matematika", "Ōqiş savodxonligi", "Tabiiy fan", "Ingliz tili",
     "Jismoniy tarbiya", "Tasviriy san'at", "Musiqa", "Texnologiya", "Tarbiya",
 ]
 YUQORI_FANLAR = [
@@ -77,40 +77,43 @@ def darslar_soni(sinf_raqami):
 
 
 YANGILIKLAR = [
-    ("Fan olimpiadasining tuman bosqichi natijalari",
-     "O'quvchilarimiz matematika va kimyo fanlaridan sovrinli o'rinlarni egalladi.",
-     "Tuman bosqichida maktabimizdan 14 nafar o'quvchi qatnashdi. Matematika fanidan "
-     "9-A sinf o'quvchisi birinchi o'rinni, kimyo fanidan 11-B sinf o'quvchisi ikkinchi "
-     "o'rinni egalladi.\n\nG'oliblar viloyat bosqichiga yo'llanma oldi. Ularni tayyorlagan "
-     "o'qituvchilarga minnatdorchilik bildiramiz.", 2),
-    ("Ota-onalar yig'ilishi 20-dekabr kuni bo'lib o'tadi",
-     "Yig'ilish soat 17:00 da maktab majlislar zalida boshlanadi.",
-     "Kun tartibida: birinchi chorak yakunlari, qishki ta'til davridagi to'garaklar "
-     "jadvali va maktab oshxonasi bo'yicha takliflar.\n\nBarcha ota-onalarni kutib qolamiz.", 5),
+    ("Fan olimpiadasining tuman bosqiçi natijalari",
+     "Ōquvçilarimiz matematika va kimyo fanlaridan sovrinli ōrinlarni egalladi.",
+     "Tuman bosqiçida maktabimizdan 14 nafar ōquvçi qatnaşdi. Matematika fanidan "
+     "9-A sinf ōquvçisi birinçi ōrinni, kimyo fanidan 11-B sinf ōquvçisi ikkinçi "
+     "ōrinni egalladi.\n\nĞoliblar viloyat bosqiçiga yōllanma oldi. Ularni tayyorlagan "
+     "ōqituvçilarga minnatdorçilik bildiramiz.", 2),
+    ("Ota-onalar yiğilişi 20-dekabr kuni bōlib ōtadi",
+     "Yiğiliş soat 17:00 da maktab majlislar zalida boşlanadi.",
+     "Kun tartibida: birinçi çorak yakunlari, qişki ta'til davridagi tōgaraklar "
+     "jadvali va maktab oşxonasi bōyiça takliflar.\n\nBarça ota-onalarni kutib qolamiz.", 5),
     ("Maktab kutubxonasiga 300 dan ortiq yangi kitob keldi",
-     "Badiiy adabiyot, ensiklopediyalar va ingliz tilidagi kitoblar o'quvchilar uchun ochiq.",
-     "Kutubxona har kuni 8:30 dan 16:00 gacha ishlaydi. Kitob olish uchun o'quvchi "
-     "guvohnomasi yetarli.\n\nKitobxonlar klubi har payshanba kuni kutubxonada yig'iladi.", 9),
-    ("Robototexnika to'garagi o'z ishini boshladi",
-     "5–9-sinf o'quvchilari uchun haftasiga ikki marta mashg'ulot.",
-     "Mashg'ulotlar seshanba va juma kunlari soat 15:00 da informatika xonasida o'tadi. "
-     "O'quvchilar konstruktor yig'ish va oddiy dasturlashni o'rganadi.", 16),
+     "Badiiy adabiyot, ensiklopediyalar va ingliz tilidagi kitoblar ōquvçilar uçun oçiq.",
+     "Kutubxona har kuni 8:30 dan 16:00 gaça işlaydi. Kitob oliş uçun ōquvçi "
+     "guvohnomasi yetarli.\n\nKitobxonlar klubi har payşanba kuni kutubxonada yiğiladi.", 9),
+    ("Robototexnika tōgaragi ōz işini boşladi",
+     "5–9-sinf ōquvçilari uçun haftasiga ikki marta maşğulot.",
+     "Maşğulotlar seşanba va juma kunlari soat 15:00 da informatika xonasida ōtadi. "
+     "Ōquvçilar konstruktor yiğiş va oddiy dasturlaşni ōrganadi.", 16),
     ("Kuzgi sport musobaqalari yakunlandi",
-     "Mini-futbol bo'yicha 10-V sinf jamoasi g'olib bo'ldi.",
-     "Musobaqalarda 7–11-sinflarning 15 ta jamoasi qatnashdi. Voleybol bo'yicha birinchi "
-     "o'rinni 9-A sinf qizlar jamoasi oldi.", 30),
-    ("Bilimlar kuni tantanali o'tdi",
-     "Yangi o'quv yili birinchi qo'ng'iroq bilan boshlandi.",
-     "Tantanali tadbirda 1-A, 1-B va 1-V sinflarga qadam qo'ygan o'quvchilar va ularning "
-     "ota-onalari ishtirok etdi.", 101),
-    ("Qishki ta'til jadvali e'lon qilindi",
-     "Ta'til 28-dekabrdan 10-yanvargacha davom etadi.",
-     "Ta'til davomida kutubxona va sport zali ochiq bo'ladi. To'garaklar jadvali "
+     "Mini-futbol bōyiça 10-V sinf jamoasi ğolib bōldi.",
+     "Musobaqalarda 7–11-sinflarning 15 ta jamoasi qatnaşdi. Voleybol bōyiça birinçi "
+     "ōrinni 9-A sinf qizlar jamoasi oldi.", 30),
+    ("Bilimlar kuni tantanali ōtdi",
+     "Yangi ōquv yili birinçi qōnğiroq bilan boşlandi.",
+     "Tantanali tadbirda 1-A, 1-B va 1-V sinflarga qadam qōygan ōquvçilar va ularning "
+     "ota-onalari iştirok etdi.", 101),
+    ("Qişki ta'til jadvali e'lon qilindi",
+     "Ta'til 28-dekabrdan 10-yanvargaça davom etadi.",
+     "Ta'til davomida kutubxona va sport zali oçiq bōladi. Tōgaraklar jadvali "
      "maktab e'lonlar taxtasida.", 1),
 ]
 
 
 def slug_yasash(matn):
+    # yangi alifbo harflari (ş, ç, ğ, ō) URL uchun oddiy lotinga qaytariladi
+    from maktab.alifbo import eski_alifbo
+    matn = eski_alifbo(matn)
     for belgi in ["'", "‘", "’", "ʻ", "ʼ"]:
         matn = matn.replace(belgi, "")
     harflar = [c.lower() if c.isalnum() else "-" for c in matn]
@@ -119,11 +122,11 @@ def slug_yasash(matn):
 
 
 class Command(BaseCommand):
-    help = "Saytni sinash uchun namuna ma'lumotlar bilan to'ldiradi (33 ta sinf)"
+    help = "Saytni sinaş uçun namuna ma'lumotlar bilan tōldiradi (33 ta sinf)"
 
     def add_arguments(self, parser):
         parser.add_argument("--tozalash", action="store_true",
-                            help="Avval eski o'qituvchi, sinf, dars va yangiliklarni o'chiradi")
+                            help="Avval eski ōqituvçi, sinf, dars va yangiliklarni ōçiradi")
 
     @transaction.atomic  # xato chiqsa, hech narsa yozilmaydi (hammasi yoki hech narsa)
     def handle(self, *args, **opts):
@@ -135,8 +138,8 @@ class Command(BaseCommand):
 
         if Sinf.objects.exists():
             self.stdout.write(self.style.WARNING(
-                "Bazada sinflar allaqachon bor. Qaytadan to'ldirish uchun: "
-                "python manage.py namuna --tozalash"
+                "Bazada sinflar allaqaçon bor. Qaytadan tōldiriş uçun: "
+                "python manage.py namuna --tozalaş"
             ))
             return
 
@@ -146,7 +149,7 @@ class Command(BaseCommand):
         self.yangiliklar_yarat()
 
         self.stdout.write(self.style.SUCCESS(
-            f"Tayyor: {Oqituvchi.objects.count()} o'qituvchi, {Sinf.objects.count()} sinf, "
+            f"Tayyor: {Oqituvchi.objects.count()} ōqituvçi, {Sinf.objects.count()} sinf, "
             f"{Dars.objects.count()} dars, {Yangilik.objects.count()} yangilik."
         ))
 
@@ -165,7 +168,7 @@ class Command(BaseCommand):
         boshlangich_sinflar = [s for s in SINFLAR if int(s.split("-")[0]) <= 4]
         for i, (ism, sinf_nomi) in enumerate(zip(BOSHLANGICH, boshlangich_sinflar)):
             o = Oqituvchi.objects.create(
-                ism=ism, fan="Boshlang'ich ta'lim",
+                ism=ism, fan="Boşlanğiç ta'lim",
                 toifa=["oliy", "1", "2", "mutaxassis"][i % 4],
                 tajriba=3 + (i * 7) % 25, tartib=tartib,
             )

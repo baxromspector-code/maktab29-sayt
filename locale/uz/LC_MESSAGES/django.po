@@ -5,71 +5,1668 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Afrikaans"
+msgstr "Afrika tili"
+
+msgid "Arabic"
+msgstr "Arab tili"
+
+msgid "Algerian Arabic"
+msgstr "Jazoir arab tili"
+
+msgid "Asturian"
+msgstr "Asturiya tili"
+
+msgid "Azerbaijani"
+msgstr "Ozarbayjon tili"
+
+msgid "Bulgarian"
+msgstr "Bolgar tili"
+
+msgid "Belarusian"
+msgstr "Belorus tili"
+
+msgid "Bengali"
+msgstr "Bengal tili"
+
+msgid "Breton"
+msgstr "Breton tili"
+
+msgid "Bosnian"
+msgstr "Bosniya tili"
+
+msgid "Catalan"
+msgstr "Katalon tili"
+
+msgid "Czech"
+msgstr "Çex tili"
+
+msgid "Welsh"
+msgstr "Uels tili"
+
+msgid "Danish"
+msgstr "Daniya tili"
+
+msgid "German"
+msgstr "Nemis tili"
+
+msgid "Lower Sorbian"
+msgstr "Quyi sorbiya tili"
+
+msgid "Greek"
+msgstr "Yunon tili"
+
+msgid "English"
+msgstr "Ingliz tili"
+
+msgid "Australian English"
+msgstr "Avstraliya ingliz tili"
+
+msgid "British English"
+msgstr "Britan Ingliz tili"
+
+msgid "Esperanto"
+msgstr "Esperanto tili"
+
+msgid "Spanish"
+msgstr "Ispan tili"
+
+msgid "Argentinian Spanish"
+msgstr "Argentina Ispan tili"
+
+msgid "Colombian Spanish"
+msgstr "Kolumbiya Ispan tili"
+
+msgid "Mexican Spanish"
+msgstr "Meksika Ispan tili "
+
+msgid "Nicaraguan Spanish"
+msgstr "Nikaragua Ispan tili"
+
+msgid "Venezuelan Spanish"
+msgstr "Venesuela Ispan tili"
+
+msgid "Estonian"
+msgstr "Estoniya tili"
+
+msgid "Basque"
+msgstr "Bask tili"
+
+msgid "Persian"
+msgstr "Fors tili"
+
+msgid "Finnish"
+msgstr "Fin tili"
+
+msgid "French"
+msgstr "Fransuz tili"
+
+msgid "Frisian"
+msgstr "Friziya tili"
+
+msgid "Irish"
+msgstr "Irland tili"
+
+msgid "Scottish Gaelic"
+msgstr "Şotland Gal tili"
+
+msgid "Galician"
+msgstr "Galisiya tili"
+
+msgid "Hebrew"
+msgstr "Ibroniy tili"
+
+msgid "Hindi"
+msgstr "Hind tili"
+
+msgid "Croatian"
+msgstr "Xorvat tili"
+
+msgid "Upper Sorbian"
+msgstr "Yuqori Sorbiya tili"
+
+msgid "Hungarian"
+msgstr "Vengriya tili"
+
+msgid "Armenian"
+msgstr "Arman tili"
+
+msgid "Interlingua"
+msgstr "Interlingua tili"
+
+msgid "Indonesian"
+msgstr "Indoneziya tili"
+
+msgid "Igbo"
+msgstr "Igbo tili"
+
+msgid "Ido"
+msgstr "Ido tili"
+
+msgid "Icelandic"
+msgstr "Island tili"
+
+msgid "Italian"
+msgstr "Italyan tili"
+
+msgid "Japanese"
+msgstr "Yapon tili"
+
+msgid "Georgian"
+msgstr "Gruzin tili"
+
+msgid "Kabyle"
+msgstr "Kabil tili"
+
+msgid "Kazakh"
+msgstr "Qozoq tili"
+
+msgid "Khmer"
+msgstr "Xmer tili"
+
+msgid "Kannada"
+msgstr "Kannada tili"
+
+msgid "Korean"
+msgstr "Koreys tili"
+
+msgid "Kyrgyz"
+msgstr "Qirğiz tili"
+
+msgid "Luxembourgish"
+msgstr "Lyuksemburg tili"
+
+msgid "Lithuanian"
+msgstr "Litva tili"
+
+msgid "Latvian"
+msgstr "Latviya tili"
+
+msgid "Macedonian"
+msgstr "Makedoniya tili"
+
+msgid "Malayalam"
+msgstr "Malayalam tili"
+
+msgid "Mongolian"
+msgstr "Mōğul tili"
+
+msgid "Marathi"
+msgstr "Marati tili"
+
+msgid "Burmese"
+msgstr "Birma tili"
+
+msgid "Norwegian Bokmål"
+msgstr "Norvegiya Bokmal tili"
+
+msgid "Nepali"
+msgstr "Nepal tili"
+
+msgid "Dutch"
+msgstr "Golland tili"
+
+msgid "Norwegian Nynorsk"
+msgstr "Norvegiya Ninorsk tili"
+
+msgid "Ossetic"
+msgstr "Osetik tili"
+
+msgid "Punjabi"
+msgstr "Panjob tili"
+
+msgid "Polish"
+msgstr "Polyak tili"
+
+msgid "Portuguese"
+msgstr "Portugal tili"
+
+msgid "Brazilian Portuguese"
+msgstr "Braziliya Portugal tili"
+
+msgid "Romanian"
+msgstr "Rumin tili"
+
+msgid "Russian"
+msgstr "Rus tili"
+
+msgid "Slovak"
+msgstr "Slovak tili"
+
+msgid "Slovenian"
+msgstr "Slovan tili"
+
+msgid "Albanian"
+msgstr "Alban tili"
+
+msgid "Serbian"
+msgstr "Serb tili"
+
+msgid "Serbian Latin"
+msgstr "Serbiya Lotin tili"
+
+msgid "Swedish"
+msgstr "Şved tili"
+
+msgid "Swahili"
+msgstr "Suaxili tili"
+
+msgid "Tamil"
+msgstr "Tamil tili"
+
+msgid "Telugu"
+msgstr "Telugu tili"
+
+msgid "Tajik"
+msgstr "Tojik tili"
+
+msgid "Thai"
+msgstr "Tay tili"
+
+msgid "Turkmen"
+msgstr "Turkman tili"
+
+msgid "Turkish"
+msgstr "Turk tili"
+
+msgid "Tatar"
+msgstr "Tatar tili"
+
+msgid "Udmurt"
+msgstr "Udmurt tili"
+
+msgid "Ukrainian"
+msgstr "Ukrain tili"
+
+msgid "Urdu"
+msgstr "Urdu tili"
+
+msgid "Uzbek"
+msgstr "Ōzbek tili"
+
+msgid "Vietnamese"
+msgstr "Vetnam tili"
+
+msgid "Simplified Chinese"
+msgstr "Soddalaştirilgan xitoy tili"
+
+msgid "Traditional Chinese"
+msgstr "An'anaviy xitoy tili"
+
+msgid "Messages"
+msgstr "Xabarlar"
+
+msgid "Site Maps"
+msgstr "Sayt xaritalari"
+
+msgid "Static Files"
+msgstr "Statik fayllar"
+
+msgid "Syndication"
+msgstr "Sindikatsiya"
+
+msgid "That page number is not an integer"
+msgstr "Bu sahifa raqami butun son emas"
+
+msgid "That page number is less than 1"
+msgstr "Bu sahifa raqami 1 dan kiçik"
+
+msgid "That page contains no results"
+msgstr "Uşbu sahifada heç qanday natija yōq"
+
+msgid "Enter a valid value."
+msgstr "Tōğri qiymatni kiriting."
+
+msgid "Enter a valid URL."
+msgstr "Tōğri URL manzilini kiriting."
+
+msgid "Enter a valid integer."
+msgstr "Tōğri butun sonni kiriting."
+
+msgid "Enter a valid email address."
+msgstr "Tōğri elektron poçta manzilini kiriting."
+
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+"Harflar, raqamlar, pastki çiziqlar yoki çiziqlardan iborat tōğri \"slug\" ni"
+" kiriting."
+
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or"
+" hyphens."
+msgstr ""
+"Unicode harflari, raqamlari, pastki çiziqlari yoki çiziqlardan iborat tōğri "
+"\"slug\" ni kiriting."
+
+msgid "Enter a valid IPv4 address."
+msgstr "Tōğri IPv4 manzilini kiriting."
+
+msgid "Enter a valid IPv6 address."
+msgstr "Tōğri IPv6 manzilini kiriting."
+
+msgid "Enter a valid IPv4 or IPv6 address."
+msgstr "Tōğri IPv4 yoki IPv6 manzilini kiriting."
+
+msgid "Enter only digits separated by commas."
+msgstr "Faqat vergul bilan ajratilgan raqamlarni kiriting."
+
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+"Uşbu qiymat %(limit_value)s ekanligiga işonç hosil qiling (Hozir u "
+"%(show_value)s)."
+
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+"Uşbu qiymat %(limit_value)s dan kiçik yoki unga teng ekanligini tekşiring."
+
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+"Uşbu qiymat %(limit_value)s dan katta yoki unga teng ekanligini tekşiring."
+
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+"Uşbu qiymat kamida %(limit_value)dga ega ekanligiga işonç hosil qiling (unda"
+" bor %(show_value)d)"
+
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+"Uşbu qiymat eng kōpi bilan %(limit_value)d ta belgidan iboratligiga işonç "
+"hosil qiling (hozir, %(show_value)d tadan iborat)."
+
+msgid "Enter a number."
+msgstr "Raqamni kiriting."
+
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+"Umumiy raqamlar soni %(max)s tadan kōp bōlmasligiga işonç hosil qiling."
+
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+"Ōnlik kasr xonalari %(max)s tadan kōp bōlmasligiga işonç hosil qiling."
+
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+"Ōnli kasr nuqtasidan oldin %(max)s tadan kōp raqam bōlmasligiga işonç hosil "
+"qiling."
+
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+"\"%(extension)s\" fayl kengaytmasiga ruxsat berilmagan Ruxsat berilgan "
+"kengaytmalar: %(allowed_extensions)s."
+
+msgid "Null characters are not allowed."
+msgstr "Bōşliq belgilaridan foydalaniş mumkin emas."
+
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr "%(field_labels)s bilan %(model_name)s allaqaçon mavjud."
+
+msgid "Value %(value)r is not a valid choice."
+msgstr "%(value)r qiymati tōğri tanlov emas."
+
+msgid "This field cannot be null."
+msgstr "Bu maydon bōşliq belgisidan iborat bōlişi mumkin emas."
+
+msgid "This field cannot be blank."
+msgstr "Bu maydon bōş bōlişi mumkin emas."
+
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr "\"%(field_label)s\" %(model_name)s allaqaçon mavjud."
+
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+"%(field_label)s %(date_field_label)s %(lookup_type)s uçun noyob bōlişi "
+"kerak."
+
+msgid "Field of type: %(field_type)s"
+msgstr "Maydon turi: %(field_type)s"
+
+msgid "“%(value)s” value must be either True or False."
+msgstr "\"%(value)s\" qiymati rost yoki yolğon bōlişi kerak."
+
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+"\"%(value)s\" qiymati Rost, Yolğon yoki Bōşliq belgisidan iborat bōlişi "
+"kerak."
+
+msgid "Boolean (Either True or False)"
+msgstr "Mantiqiy (Rost yoki Yolğon)"
+
+msgid "String (up to %(max_length)s)"
+msgstr "Birikma uzunligi (%(max_length)s gaça)"
+
+msgid "Comma-separated integers"
+msgstr "Vergul bilan ajratilgan butun sonlar"
+
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+"\"%(value)s\" qiymati yaroqsiz sana formatiga ega. U YYYY-MM-DD formatida "
+"bōlişi kerak."
+
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+"\"%(value)s\" qiymati tōğri formatga (YYYY-MM-DD) ega, ammo bu notōğri sana."
+
+msgid "Date (without time)"
+msgstr "Sana (vaqtsiz)"
+
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ] format."
+msgstr ""
+"\"%(value)s\" qiymati notōğri formatga ega. U YYYY-MM-DD HH: MM [: ss "
+"[.uuuuuu]] [TZ] formatida bōlişi kerak."
+
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD "
+"HH:MM[:ss[.uuuuuu]][TZ]) but it is an invalid date/time."
+msgstr ""
+"\"%(value)s\" qiymati tōğri formatga ega (YYYY-MM-DD HH: MM [: ss [.uuuuuu]]"
+" [TZ]), lekin u notōğri sana / vaqt."
+
+msgid "Date (with time)"
+msgstr "Sana (vaqt bilan)"
+
+msgid "“%(value)s” value must be a decimal number."
+msgstr "\"%(value)s\" qiymati ōnlik kasr sonlardan iborat bōlişi kerak."
+
+msgid "Decimal number"
+msgstr "Ōnli kasr son"
+
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] "
+"[[HH:]MM:]ss[.uuuuuu] format."
+msgstr ""
+"\"%(value)s\" qiymati notōğri formatga ega. U [DD] [[HH:] MM:] ss [.uuuuuu] "
+"formatida bōlişi kerak."
+
+msgid "Duration"
+msgstr "Davomiyligi"
+
+msgid "Email address"
+msgstr "Elektron poçta manzili"
+
+msgid "File path"
+msgstr "Fayl manzili"
+
+msgid "“%(value)s” value must be a float."
+msgstr "\"%(value)s\" qiymati haqiqiy son bōlişi kerak."
+
+msgid "Floating point number"
+msgstr "Haqiqiy son"
+
+msgid "“%(value)s” value must be an integer."
+msgstr "\"%(value)s\" qiymati butun son bōlişi kerak."
+
+msgid "Integer"
+msgstr "Butun son"
+
+msgid "Big (8 byte) integer"
+msgstr "Katta (8 bayt) butun son"
+
+msgid "Small integer"
+msgstr "Kiçik butun son"
+
+msgid "IPv4 address"
+msgstr "IPv4 manzili"
+
+msgid "IP address"
+msgstr "IP manzili"
+
+msgid "“%(value)s” value must be either None, True or False."
+msgstr "\"%(value)s\" qiymati Yōq, Tōğri yoki Notōğri bōlişi kerak."
+
+msgid "Boolean (Either True, False or None)"
+msgstr "Boolean (Tōğri, Yolğon yoki Heç biri)"
+
+msgid "Positive big integer"
+msgstr "Musbat katta butun son"
+
+msgid "Positive integer"
+msgstr "Ijobiy butun son"
+
+msgid "Positive small integer"
+msgstr "Musbat kiçik butun son"
+
+msgid "Slug (up to %(max_length)s)"
+msgstr "Slug uzunligi (%(max_length)s gaça)"
+
+msgid "Text"
+msgstr "Matn"
+
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+"\"%(value)s\" qiymati notōğri formatga ega. U HH: MM [: ss [.uuuuuu]] "
+"formatida bōlişi kerak."
+
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+"\"%(value)s\" qiymati tōğri formatga ega (HH: MM [: ss [.uuuuuu]]), lekin bu"
+" notōğri vaqt."
+
+msgid "Time"
+msgstr "Vaqt"
+
+msgid "URL"
+msgstr "URL manzili"
+
+msgid "Raw binary data"
+msgstr "Tartibsiz Ikkilik ma'lumotlar"
+
+msgid "“%(value)s” is not a valid UUID."
+msgstr "\"%(value)s\" tōğri UUID emas."
+
+msgid "Universally unique identifier"
+msgstr "Umum noyob aniqlovçi"
+
+msgid "File"
+msgstr "Fayl"
+
+msgid "Image"
+msgstr "Rasm"
+
+msgid "A JSON object"
+msgstr "JSON ob'ekti"
+
+msgid "Value must be valid JSON."
+msgstr "Qiymat yaroqli JSON bōlişi kerak."
+
+msgid "%(model)s instance with %(field)s %(value)r does not exist."
+msgstr "%(field)s %(value)r lari bilan %(model)s namunasi uçun mavjud emas."
+
+msgid "Foreign Key (type determined by related field)"
+msgstr "Taşqi kalit (turi aloqador maydon tomonidan belgilanadi)"
+
+msgid "One-to-one relationship"
+msgstr "Birga-bir yago munosabat"
+
+msgid "%(from)s-%(to)s relationship"
+msgstr "%(from)s -%(to)s gaça bōlgan munosabat"
+
+msgid "%(from)s-%(to)s relationships"
+msgstr "%(from)s -%(to)s gaça bōlgan munosabatlar"
+
+msgid "Many-to-many relationship"
+msgstr "Kōpçilikka-kōpçilik munosabatlar"
+
+msgid ":?.!"
+msgstr ":?.!"
+
+msgid "This field is required."
+msgstr "Uşbu maydon tōldirilişi şart."
+
+msgid "Enter a whole number."
+msgstr "Butun raqamni kiriting."
+
+msgid "Enter a valid date."
+msgstr "Sanani tōğri kiriting."
+
+msgid "Enter a valid time."
+msgstr "Vaqtni tōğri kiriting."
+
+msgid "Enter a valid date/time."
+msgstr "Sana/vaqtni tōğri kiriting."
+
+msgid "Enter a valid duration."
+msgstr "Muddatni tōğri kiriting."
+
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr "Kunlar soni {min_days} va {max_days} orasida bōlişi kerak."
+
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr "Heç qanday fayl yuborilmadi. Formadagi kodlaş turini tekşiring."
+
+msgid "No file was submitted."
+msgstr "Heç qanday fayl yuborilmadi."
+
+msgid "The submitted file is empty."
+msgstr "Yuborilgan etilgan fayl bōş."
+
+msgid ""
+"Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+"Fayl nomi maksimum %(max)d belgilardan kōp emasligiga işonç hosil qiling "
+"(hozir %(length)d belgi işlatilgan)."
+
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+"Iltimos, faylni yuboring yoki kataçani belgilang, lekin ikkalasinimas."
+
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+"Tōğri rasmni yuklang. Siz yuklagan fayl yoki rasm emas yoki buzilgan rasm "
+"edi."
+
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "Tōğri tanlovni tanlang. %(value)s mavjud tanlovlardan biri emas."
+
+msgid "Enter a list of values."
+msgstr "Qiymatlar rōyxatini kiriting."
+
+msgid "Enter a complete value."
+msgstr "Tōliq qiymatni kiriting."
+
+msgid "Enter a valid UUID."
+msgstr "Tōğri UUID kiriting."
+
+msgid "Enter a valid JSON."
+msgstr "Yaroqli JSONni kiriting."
+
+msgid ":"
+msgstr ":"
+
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr "(Yaşirilgan maydon %(name)s) %(error)s"
+
+msgid "Order"
+msgstr "Buyurtma"
+
+msgid "Please correct the duplicate data for %(field)s."
+msgstr "Iltimos,  %(field)s uçun takroriy ma'lumotni tuzating."
+
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+"Iltimos, noyob bōlişi kerak bōlgan %(field)s uçun takroriy ma'lumotlarni "
+"tōğrilang."
+
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+"Iltimos, %(field_name)s uçun takroriy ma'lumotlarni %(date_field)s ga noyob "
+"bōla oladigan %(lookup)s içidagi ma'lumotlarni moslab tōğrilang."
+
+msgid "Please correct the duplicate values below."
+msgstr "Iltimos, quyidagi takroriy qiymatlarni tōğirlang."
+
+msgid "The inline value did not match the parent instance."
+msgstr "Kiritilgan içki qiymat ajdod misoliga mos kelmaydi."
+
+msgid ""
+"Select a valid choice. That choice is not one of the available choices."
+msgstr "Tōğri tanlovni tanlang. Bu tanlov mavjud tanlovlardan biri emas."
+
+msgid "“%(pk)s” is not a valid value."
+msgstr "\"%(pk)s\" tōğri qiymat emas."
+
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+"%(datetime)s vaqtni %(current_timezone)s mintaqa talqinida ifodalab bōlmadi;"
+" u noaniq yoki mavjud bōlmasligi mumkin."
+
+msgid "Clear"
+msgstr "Aniq"
+
+msgid "Currently"
+msgstr "Hozirda"
+
+msgid "yes,no,maybe"
+msgstr "ha,yōq,ehtimol"
+
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] "%(size)dbayt"
+
+msgid "%s KB"
+msgstr "%s KB"
+
+msgid "%s MB"
+msgstr "%s MB"
+
+msgid "%s GB"
+msgstr "%s GB"
+
+msgid "%s TB"
+msgstr "%s TB"
+
+msgid "%s PB"
+msgstr "%s PB"
+
+msgid "p.m."
+msgstr "keçqurun"
+
+msgid "a.m."
+msgstr "ertalab"
+
+msgid "PM"
+msgstr "Keçqurun"
+
+msgid "AM"
+msgstr "Ertalab"
+
+msgid "midnight"
+msgstr "yarim tunda"
+
+msgid "noon"
+msgstr "peşin"
+
+msgid "Monday"
+msgstr "Duşanba"
+
+msgid "Tuesday"
+msgstr "Seşanba"
+
+msgid "Wednesday"
+msgstr "Çorşanba"
+
+msgid "Thursday"
+msgstr "Payşanba"
+
+msgid "Friday"
+msgstr "Juma"
+
+msgid "Saturday"
+msgstr "Şanba"
+
+msgid "Sunday"
+msgstr "Yakşanba"
+
+msgid "Mon"
+msgstr "Duş"
+
+msgid "Tue"
+msgstr "Seş"
+
+msgid "Wed"
+msgstr "Çor"
+
+msgid "Thu"
+msgstr "Pay"
+
+msgid "Fri"
+msgstr "Jum"
+
+msgid "Sat"
+msgstr "Şan"
+
+msgid "Sun"
+msgstr "Yak"
+
+msgid "January"
+msgstr "Yanvar"
+
+msgid "February"
+msgstr "Fevral"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "April"
+msgstr "Aprel"
+
+msgid "May"
+msgstr "May"
+
+msgid "June"
+msgstr "Iyun"
+
+msgid "July"
+msgstr "Iyul"
+
+msgid "August"
+msgstr "Avgust"
+
+msgid "September"
+msgstr "Sentabr"
+
+msgid "October"
+msgstr "Oktabr"
+
+msgid "November"
+msgstr "Noyabr"
+
+msgid "December"
+msgstr "Dekabr"
+
+msgid "jan"
+msgstr "yan"
+
+msgid "feb"
+msgstr "fev"
+
+msgid "mar"
+msgstr "mar"
+
+msgid "apr"
+msgstr "apr"
+
+msgid "may"
+msgstr "may"
+
+msgid "jun"
+msgstr "iyn"
+
+msgid "jul"
+msgstr "iyl"
+
+msgid "aug"
+msgstr "avg"
+
+msgid "sep"
+msgstr "sen"
+
+msgid "oct"
+msgstr "okt"
+
+msgid "nov"
+msgstr "noy"
+
+msgid "dec"
+msgstr "dek"
+
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr "Yan,"
+
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr "Fev."
+
+msgctxt "abbrev. month"
+msgid "March"
+msgstr "Mart"
+
+msgctxt "abbrev. month"
+msgid "April"
+msgstr "Aprel"
+
+msgctxt "abbrev. month"
+msgid "May"
+msgstr "May"
+
+msgctxt "abbrev. month"
+msgid "June"
+msgstr "Iyun"
+
+msgctxt "abbrev. month"
+msgid "July"
+msgstr "Iyul"
+
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr "Avg."
+
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr "Sen."
+
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr "Okt."
+
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr "Noy."
+
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr "Dek."
+
+msgctxt "alt. month"
+msgid "January"
+msgstr "Yanvar"
+
+msgctxt "alt. month"
+msgid "February"
+msgstr "Fevral"
+
+msgctxt "alt. month"
+msgid "March"
+msgstr "Mart"
+
+msgctxt "alt. month"
+msgid "April"
+msgstr "Aprel"
+
+msgctxt "alt. month"
+msgid "May"
+msgstr "May"
+
+msgctxt "alt. month"
+msgid "June"
+msgstr "Iyun"
+
+msgctxt "alt. month"
+msgid "July"
+msgstr "Iyul"
+
+msgctxt "alt. month"
+msgid "August"
+msgstr "Avgust"
+
+msgctxt "alt. month"
+msgid "September"
+msgstr "Sentabr"
+
+msgctxt "alt. month"
+msgid "October"
+msgstr "Oktabr"
+
+msgctxt "alt. month"
+msgid "November"
+msgstr "Noyabr"
+
+msgctxt "alt. month"
+msgid "December"
+msgstr "Dekabr"
+
+msgid "This is not a valid IPv6 address."
+msgstr "Bu tōğri IPv6 manzili emas."
+
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr "%(truncated_text)s…"
+
+msgid "or"
+msgstr "yoki"
+
+msgid ", "
+msgstr ","
+
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d yil"
+
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)doy"
+
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d hafta"
+
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d kun"
+
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d soat"
+
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d daqiqa"
+
+msgid "Forbidden"
+msgstr "Taqiqlangan"
+
+msgid "CSRF verification failed. Request aborted."
+msgstr "CSRF tekşiruvi amalga oşmadi. Sōrov bekor qilindi."
+
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+"Agar siz \"Referer\" sarlavhalarini ōçirib qōyiş uçun brauzeringizni "
+"sozlagan bōlsangiz, iltimos, heç bōlmasa uşbu sayt uçun, HTTPS ulanişlari, "
+"yoki \"same-origin\" sōrovlari uçun ularni qayta yoqib qōying."
+
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or"
+" including the “Referrer-Policy: no-referrer” header, please remove them. "
+"The CSRF protection requires the “Referer” header to do strict referer "
+"checking. If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+"Agar siz <meta name=\"referrer\" content=\"no-referrer\"> yorliğidan yoki "
+"\"Referrer-Policy: no-referer\" sarlavhasidan  foydalanayotgan bōlsangiz, "
+"iltimos ularni olib taşlang. CSRF himoyasi \"Referer\" sarlavhasini "
+"havolalarni qat'iy tekşirişni talab qiladi. Agar maxfiyligingiz haqida "
+"xavotirda bōlsangiz, uçinçi tomon saytlari <a rel=\"noreferrer\" …> kabi "
+"havola alternativalaridan foydalaning."
+
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+"Siz uşbu xabarni kōrmoqdasiz, çunki uşbu sayt formalarni yuborişda CSRF "
+"cookie ma'lumotlarini talab qiladi. Uşbu cookie ma'lumotlari xavfsizlik "
+"nuqtai nazaridan, brauzeringizni uçinçi şaxslar tomonidan ōğirlanmasligini "
+"ta'minlaş uçun xizmat qilinadi."
+
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+"Agar siz cookie ma'lumotlarni ōçirib qōyiş uçun brauzeringizni "
+"konfiguratsiya qilgan bōlsangiz, iltimos, uşbu sayt yoki \"same-origin\" "
+"sōrovlari uçun ularni qayta yoqib qōying."
+
+msgid "More information is available with DEBUG=True."
+msgstr "Qōşimça ma'lumotlarni DEBUG = True ifodasi bilan kōriş mumkin."
+
+msgid "No year specified"
+msgstr "Yil kōrsatilmagan"
+
+msgid "Date out of range"
+msgstr "Sana çegaradan taşqarida"
+
+msgid "No month specified"
+msgstr "Oy kōrsatilmagan"
+
+msgid "No day specified"
+msgstr "Heç qanday kun kōrsatilmagan"
+
+msgid "No week specified"
+msgstr "Heç qanday hafta belgilanmagan"
+
+msgid "No %(verbose_name_plural)s available"
+msgstr "Heç qanday %(verbose_name_plural)s lar mavjud emas"
+
+msgid ""
+"Future %(verbose_name_plural)s not available because "
+"%(class_name)s.allow_future is False."
+msgstr ""
+"Kelajak %(verbose_name_plural)s lari mavjud emas, çunki "
+"%(class_name)s.allow_future yolğondur."
+
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+"\"%(datestr)s\" sana birikmasi notōğri berilgan. \"%(format)s\" formati "
+"tavsiya etilgan"
+
+msgid "No %(verbose_name)s found matching the query"
+msgstr "Sōrovga mos keladigan %(verbose_name)s topilmadi"
+
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr "Sahifa \"oxirgi\" emas va uni butun songa aylantiriş mumkin emas."
+
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr "Notōğri sahifa (%(page_number)s): %(message)s"
+
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr "Bōş rōyxat va \"%(class_name)s.allow_empty\" yolğon."
+
+msgid "Directory indexes are not allowed here."
+msgstr "Bu yerda katalog indekslaridan foydalanib bōlmaydi."
+
+msgid "“%(path)s” does not exist"
+msgstr "\"%(path)s\" mavjud emas"
+
+msgid "Index of %(directory)s"
+msgstr "%(directory)s indeksi"
+
+msgid "The install worked successfully! Congratulations!"
+msgstr "Ōrnatiş muvaffaqiyatli amalga oşdi! Tabriklaymiz!"
+
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+"Django %(version)s uçun  çiqarilgan<a "
+"href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\"> naşrlarni</a> kōriş"
+
+msgid ""
+"You are seeing this page because <a "
+"href=\"https://docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" "
+"target=\"_blank\" rel=\"noopener\">DEBUG=True</a> is in your settings file "
+"and you have not configured any URLs."
+msgstr ""
+"Siz uşbu sahifani kōrmoqdasiz, çunki <a "
+"href=\"https://docs.djangoproject.com/en/%(version)s/ref/settings/#debug\" "
+"target=\"_blank\" rel=\"noopener\">DEBUG = True ifodasi</a> sizning "
+"sozlamalar faylingizda kōrsatilgan va siz biron bir URL manzilini tōgri "
+"sozlamagansiz."
+
+msgid "Django Documentation"
+msgstr "Django Hujjatlari"
+
+msgid "Topics, references, &amp; how-to’s"
+msgstr "Mavzular, havolalar va qanday qiliş yōllari"
+
+msgid "Tutorial: A Polling App"
+msgstr "Qōllanma: Sōrovnoma"
+
+msgid "Get started with Django"
+msgstr "Django bilan boşlang"
+
+msgid "Django Community"
+msgstr "Django hamjamiyati"
+
+msgid "Connect, get help, or contribute"
+msgstr "Boğlaning, yordam oling yoki hissa qōşing"
+
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "%(count)d%(items)s muvaffaqiyatli ōçirildi."
+
+msgid "Cannot delete %(name)s"
+msgstr "%(name)s ōçirib bōlmadi"
+
+msgid "Are you sure?"
+msgstr "Işonçingiz komilmi?"
+
+msgid "Administration"
+msgstr "Administratsiya"
+
+msgid "All"
+msgstr "Barçasi"
+
+msgid "Yes"
+msgstr "Ha"
+
+msgid "No"
+msgstr "Yōq"
+
+msgid "Unknown"
+msgstr "Noma'lum"
+
+msgid "Any date"
+msgstr "Istalgan kun"
+
+msgid "Today"
+msgstr "Bugun"
+
+msgid "Past 7 days"
+msgstr "Ōtgan 7 kun"
+
+msgid "This month"
+msgstr "Şu oyda"
+
+msgid "This year"
+msgstr "Şu yilda"
+
+msgid "No date"
+msgstr "Sanasi yōq"
+
+msgid "Has date"
+msgstr "Sanasi bor"
+
+msgid "Empty"
+msgstr "Bōş"
+
+msgid "Not empty"
+msgstr "Bōş emas"
+
+msgid ""
+"Please enter the correct %(username)s and password for a staff account. Note"
+" that both fields may be case-sensitive."
+msgstr ""
+"Xodimlar akkaunti uçun tōğri %(username)s va parolni kiriting. E'tibor "
+"bering, har ikkala maydon ham harf katta-kiçikligini hisobga olişi mumkin."
+
+msgid "Action:"
+msgstr "Harakat:"
+
+msgid "Add another %(verbose_name)s"
+msgstr "Boşqa %(verbose_name)s qōşiş"
+
+msgid "Remove"
+msgstr "Ōçiriş"
+
+msgid "Addition"
+msgstr " Qōşiş"
+
+msgid "Change"
+msgstr "Ōzgartiriş"
+
+msgid "Deletion"
+msgstr "Ōçiriş"
+
+msgid "action time"
+msgstr "harakat vaqti"
+
+msgid "content type"
+msgstr "tarkib turi"
+
+msgid "object id"
+msgstr "obyekt identifikatori"
+
+msgid "object repr"
+msgstr "obyekt taqdimi"
+
+msgid "action flag"
+msgstr "harakat bayroği"
+
+msgid "change message"
+msgstr "xabarni ōzgartiriş"
+
+msgid "log entry"
+msgstr "jurnal yozuvi"
+
+msgid "log entries"
+msgstr "jurnal yozuvlari"
+
+msgid "Added “%(object)s”."
+msgstr "\"%(object)s\" qōşildi."
+
+msgid "Changed “%(object)s” — %(changes)s"
+msgstr "%(object)s dan %(changes)sga ōzgartirildi."
+
+msgid "Deleted “%(object)s.”"
+msgstr "\"%(object)s\" ōçirildi."
+
+msgid "and"
+msgstr "va"
+
+msgid "None"
+msgstr "Bōş"
+
+msgid "Change %s"
+msgstr "%sni ōzgartiriş"
+
+msgid "View %s"
+msgstr "Kōriş %s"
+
+msgid "Database error"
+msgstr "Ma'lumotlar bazasi xatoligi yuz berdi"
+
+msgid "Server error"
+msgstr "Server xatoligi"
+
+msgid "Server error (500)"
+msgstr "Server xatoligi (500)"
+
+msgid "Server Error <em>(500)</em>"
+msgstr "Server xatoligi <em>(500)</em>"
+
+msgid "Run the selected action"
+msgstr "Tanlangan faoliyatni işga tuşiriş"
+
+msgid "Add"
+msgstr "Qōşiş"
+
+msgid "View"
+msgstr "Kōriş"
+
+msgid "Enter a username and password."
+msgstr "Username va parolni kiritiş"
+
+msgid "Change password"
+msgstr "Parolni ōzgartiriş"
+
+msgid "Welcome,"
+msgstr "Xuş kelibsiz,"
+
+msgid "View site"
+msgstr "Saytni kōriş"
+
+msgid "Documentation"
+msgstr "Qōllanma"
+
+msgid "Log out"
+msgstr "Çiqiş"
+
+msgid "View on site"
+msgstr "Saytda kōriş"
+
+msgid "Filter"
+msgstr "Saralaş"
+
+msgid "Remove from sorting"
+msgstr "Tartiblaşdan çiqariş"
+
+msgid "Delete"
+msgstr "Ōçiriş"
+
+msgid "Delete?"
+msgstr "Ōçirasizmi?"
+
+msgid "Summary"
+msgstr "Xulosa"
+
+msgid "Recent actions"
+msgstr "Sōngi harakatlar"
+
+msgid "My actions"
+msgstr "Mening harakatlarim"
+
+msgid "Toggle navigation"
+msgstr "Navigatsiyani almaştiriş"
+
+msgid "Save"
+msgstr "Saqlaş"
+
+msgid "Search"
+msgstr "Izlaş"
+
+msgid "Reset my password"
+msgstr "Parolimni tiklaş"
+
+msgid "All dates"
+msgstr "Barça sanalar"
+
+msgid "Select %s"
+msgstr "%sni tanlaş"
+
+msgid "Date:"
+msgstr "Sana:"
+
+msgid "Time:"
+msgstr "Vaqt:"
+
+msgid "Lookup"
+msgstr "Izlaş"
+
+msgid "Currently:"
+msgstr "Hozirda:"
+
+msgid "Change:"
+msgstr "Ōzgartiriş:"
+
+msgid "Personal info"
+msgstr "Şaxsiy ma'lumotlar"
+
+msgid "Permissions"
+msgstr "Ruhsatnomalar"
+
+msgid "Important dates"
+msgstr "Muhim sanalar"
+
+msgid "%(name)s object with primary key %(key)r does not exist."
+msgstr "%(key)r asosiy kalitli %(name)s obyekt mavjud emas"
+
+msgid "Password changed successfully."
+msgstr "Parol muvaffaqiyatli ōzgartirildi."
+
+msgid "Change password: %s"
+msgstr "Parolni ōzgartiriş: %s"
+
+msgid "password"
+msgstr "parol"
+
+msgid "last login"
+msgstr "oxirgi kiriş"
+
+msgid "No password set."
+msgstr "Heç qanday parol qōyilmagan."
+
+msgid "Invalid password format or unknown hashing algorithm."
+msgstr "Notōğri parol formati yoki noma'lum heşlaş algoritmi işlatilgan."
+
+msgid "The two password fields didn’t match."
+msgstr "Ikkala parol maydoni bir-biriga mos kelmadi."
+
+msgid "Password"
+msgstr "Parol"
+
+msgid "Password confirmation"
+msgstr "Parolni tasdiqlaş"
+
+msgid "Enter the same password as before, for verification."
+msgstr "Tekşiriş uçun avvalgi parolni kiriting.."
+
+msgid ""
+"Raw passwords are not stored, so there is no way to see this user’s "
+"password, but you can change the password using <a href=\"{}\">this "
+"form</a>."
+msgstr ""
+"Xom parollar saqlanmaydi, şuning uçun bu foydanaluvçining parolini kōrişni "
+"iloji yōq, lekin siz <a href=\"{}\"> şu formadan </a> foydalanib parolni "
+"ōzgartirişingiz mumkin. "
+
+msgid ""
+"Please enter a correct %(username)s and password. Note that both fields may "
+"be case-sensitive."
+msgstr ""
+"Iltimos, tōğri %(username)s va parolni kiriting. Ahamiyat bering, ikkala "
+"maydonlar ham katta-kiçik harfga sezgir bōlişi mumkin."
+
+msgid "This account is inactive."
+msgstr "Bu akkaunt nofaol"
+
+msgid "Email"
+msgstr "Elektron poçta"
+
+msgid "New password"
+msgstr "Yangi parol"
+
+msgid "New password confirmation"
+msgstr "Yangi parolni tasdiqlaş"
+
+msgid "Your old password was entered incorrectly. Please enter it again."
+msgstr ""
+"Sizning eski parolingiz notōğri kiritilgan edi. Iltimos, qaytadan kiriting."
+
+msgid "Sessions"
+msgstr "Sessiyalar"
+
+msgid "session key"
+msgstr "sessiya kaliti"
+
+msgid "session data"
+msgstr "sessiya ma'lumotlari "
+
+msgid "expire date"
+msgstr "tugaş vaqti"
+
+msgid "session"
+msgstr "sessiya"
+
+msgid "sessions"
+msgstr "sessiyalar"
+
+msgid "one"
+msgstr "bir"
+
+msgid "two"
+msgstr "ikki"
+
+msgid "three"
+msgstr "uç"
+
+msgid "four"
+msgstr "tōrt"
+
+msgid "five"
+msgstr "beş"
+
+msgid "six"
+msgstr "olti"
+
+msgid "seven"
+msgstr "yetti"
+
+msgid "eight"
+msgstr "sakkiz"
+
+msgid "nine"
+msgstr "tōqqiz"
+
+msgid "today"
+msgstr "ōn"
+
+msgid "tomorrow"
+msgstr "ertaga"
+
+msgid "yesterday"
+msgstr "keça"
+
+msgid "%(delta)s ago"
+msgstr "%(delta)s oldin"
+
+msgid "an hour ago"
+msgid_plural "%(count)s hours ago"
+msgstr[0] "%(count)s soat oldin"
+
+msgid "a minute ago"
+msgid_plural "%(count)s minutes ago"
+msgstr[0] "%(count)s daqiqa oldin"
+
+msgid "a second ago"
+msgid_plural "%(count)s seconds ago"
+msgstr[0] "%(count)s soniya oldin"
+
+msgid "now"
+msgstr "hozir"
+
+msgctxt "naturaltime-past"
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d yil"
+
+msgctxt "naturaltime-past"
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d oy"
+
+msgctxt "naturaltime-past"
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d hafta"
+
+msgctxt "naturaltime-past"
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d kun"
+
+msgctxt "naturaltime-past"
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d soat"
+
+msgctxt "naturaltime-past"
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d daqiqa"
+
+msgctxt "naturaltime-future"
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d yil"
+
+msgctxt "naturaltime-future"
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d oy"
+
+msgctxt "naturaltime-future"
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d hafta"
+
+msgctxt "naturaltime-future"
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d kun"
+
+msgctxt "naturaltime-future"
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d soat"
+
+msgctxt "naturaltime-future"
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d daqiqa"
+
+msgid "Sites"
+msgstr "Saytlar"
+
+msgid "The domain name cannot contain any spaces or tabs."
+msgstr "Domen ismi tab`lar va bōşliqlarsiz bōlişi kerak"
+
+msgid "domain name"
+msgstr "domen nomi"
+
+msgid "display name"
+msgstr "kōrsatiladigan ismi"
+
+msgid "site"
+msgstr "sayt"
+
+msgid "sites"
+msgstr "saytlar"
+
 msgid "Select %s to change"
-msgstr "%s ro'yxati"
+msgstr "%s rōyxati"
 
 msgid "Select %s to view"
-msgstr "%s ro'yxati"
+msgstr "%s rōyxati"
 
 msgid " By %(filter_title)s "
-msgstr " %(filter_title)s bo'yicha "
+msgstr " %(filter_title)s bōyiça "
 
 msgid "Show counts"
-msgstr "Sonini ko'rsatish"
+msgstr "Sonini kōrsatiş"
 
 msgid "Hide counts"
-msgstr "Sonini yashirish"
+msgstr "Sonini yaşiriş"
 
 msgid "Clear all filters"
-msgstr "Filtrlarni tozalash"
+msgstr "Filtrlarni tozalaş"
 
 msgid "Log in"
-msgstr "Kirish"
+msgstr "Kiriş"
 
 msgid "Log in again"
-msgstr "Qayta kirish"
+msgstr "Qayta kiriş"
 
 msgid "Home"
-msgstr "Bosh sahifa"
+msgstr "Boş sahifa"
 
 msgid "Go"
-msgstr "Bajarish"
+msgstr "Bajariş"
 
 msgid "None available"
-msgstr "Hali yo'q"
+msgstr "Hali yōq"
 
 msgid "Save and add another"
-msgstr "Saqlash va yana qo'shish"
+msgstr "Saqlaş va yana qōşiş"
 
 msgid "Save and continue editing"
-msgstr "Saqlash va tahrirni davom ettirish"
+msgstr "Saqlaş va tahrirni davom ettiriş"
 
 msgid "Save and view"
-msgstr "Saqlash va ko'rish"
+msgstr "Saqlaş va kōriş"
 
 msgid "History"
 msgstr "Tarix"
 
 msgid "Start typing to filter…"
-msgstr "Bo'limni qidirish…"
+msgstr "Bōlimni qidiriş…"
 
 msgid "Skip to main content"
-msgstr "Asosiy qismga o'tish"
+msgstr "Asosiy qismga ōtiş"
 
 msgid "Site administration"
-msgstr "Boshqaruv paneli"
+msgstr "Boşqaruv paneli"
 
 msgid "Close"
-msgstr "Yopish"
+msgstr "Yopiş"
 
 msgid "Page not found"
 msgstr "Sahifa topilmadi"
 
 msgid "Add %(name)s"
-msgstr "%(name)s qo'shish"
+msgstr "%(name)s qōşiş"
 
 msgid "Add %s"
-msgstr "%s qo'shish"
+msgstr "%s qōşiş"
 
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
@@ -90,7 +1687,7 @@ msgid "0 of %(cnt)s selected"
 msgstr "%(cnt)s tadan 0 ta tanlandi"
 
 msgid "Select all %(total_count)s %(module_name)s"
-msgstr "Barcha %(total_count)s ta yozuvni tanlash"
+msgstr "Barça %(total_count)s ta yozuvni tanlaş"
 
 msgid "No action selected."
 msgstr "Amal tanlanmadi."
@@ -99,24 +1696,23 @@ msgid ""
 "Items must be selected in order to perform actions on them. No items have "
 "been changed."
 msgstr ""
-"Amalni bajarish uchun avval ro'yxatdan kerakli qatorlarni belgilang. Hech "
-"narsa o'zgarmadi."
+"Amalni bajariş uçun avval rōyxatdan kerakli qatorlarni belgilang. Heç narsa "
+"ōzgarmadi."
 
 msgid "Delete selected %(verbose_name_plural)s"
-msgstr "Tanlanganlarni o'chirish"
+msgstr "Tanlanganlarni ōçiriş"
 
 msgid ""
 "Deleting the selected %(objects_name)s would require deleting the following "
 "protected related objects:"
-msgstr ""
-"Tanlanganlarni o'chirib bo'lmaydi: ularga bog'liq quyidagi yozuvlar bor:"
+msgstr "Tanlanganlarni ōçirib bōlmaydi: ularga boğliq quyidagi yozuvlar bor:"
 
 msgid ""
 "Are you sure you want to delete the selected %(objects_name)s? All of the "
 "following objects and their related items will be deleted:"
 msgstr ""
-"Tanlanganlarni o'chirasizmi? Quyidagi yozuvlar va ularga bog'liq hamma narsa"
-" o'chiriladi:"
+"Tanlanganlarni ōçirasizmi? Quyidagi yozuvlar va ularga boğliq hamma narsa "
+"ōçiriladi:"
 
 msgid "username"
 msgstr "login"
@@ -137,30 +1733,30 @@ msgid "Authentication and Authorization"
 msgstr "Xodimlar va ruxsatlar"
 
 msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
-msgstr "%(name)s topilmadi (ID “%(key)s”). Ehtimol, o'chirilgan."
+msgstr "%(name)s topilmadi (ID “%(key)s”). Ehtimol, ōçirilgan."
 
 msgid "The {name} “{obj}” was added successfully."
-msgstr "{name} “{obj}” qo'shildi."
+msgstr "{name} “{obj}” qōşildi."
 
 msgid ""
 "The {name} “{obj}” was added successfully. You may add another {name} below."
-msgstr "{name} “{obj}” qo'shildi. Quyida yana birini qo'shishingiz mumkin."
+msgstr "{name} “{obj}” qōşildi. Quyida yana birini qōşişingiz mumkin."
 
 msgid ""
 "The {name} “{obj}” was changed successfully. You may edit it again below."
-msgstr "{name} “{obj}” saqlandi. Quyida tahrirni davom ettirishingiz mumkin."
+msgstr "{name} “{obj}” saqlandi. Quyida tahrirni davom ettirişingiz mumkin."
 
 msgid ""
 "The {name} “{obj}” was added successfully. You may edit it again below."
-msgstr "{name} “{obj}” qo'shildi. Quyida tahrirni davom ettirishingiz mumkin."
+msgstr "{name} “{obj}” qōşildi. Quyida tahrirni davom ettirişingiz mumkin."
 
 msgid ""
 "The {name} “{obj}” was changed successfully. You may add another {name} "
 "below."
-msgstr "{name} “{obj}” saqlandi. Quyida yana birini qo'shishingiz mumkin."
+msgstr "{name} “{obj}” saqlandi. Quyida yana birini qōşişingiz mumkin."
 
 msgid "The {name} “{obj}” was changed successfully."
 msgstr "{name} “{obj}” saqlandi."
 
 msgid "The %(name)s “%(obj)s” was deleted successfully."
-msgstr "%(name)s “%(obj)s” o'chirildi."
+msgstr "%(name)s “%(obj)s” ōçirildi."

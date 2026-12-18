@@ -8,12 +8,12 @@
   {% for y in royxat %}
   <li class="elon">
     <time datetime="{{ y.sana|date:'Y-m-d' }}">{{ y.sana|date:"j F"|lower }}</time>
-    {% if y.rasm %}<img src="{{ y.rasm.url }}" alt="" loading="lazy">{% endif %}
+    {% if y.rasm %}<img src="{{ y.rasm.url }}" alt="" loading="lazy" decoding="async">{% endif %}
     <h3><a href="{{ y.get_absolute_url }}">{{ y.sarlavha }}</a></h3>
     <p>{{ y.qisqacha }}</p>
   </li>
   {% endfor %}
 </ul>
 {% else %}
-<p>Hozircha yangilik yo'q. Ma'muriyat admin panel orqali birinchi yangilikni qo'shishi mumkin.</p>
+<p>Hozirça yangilik yōq. Ma'muriyat admin panel orqali birinçi yangilikni qōşişi mumkin.</p>
 {% endif %}

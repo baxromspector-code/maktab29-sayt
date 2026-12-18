@@ -6,12 +6,12 @@
 <div class="varaq">
   <div class="blanka blanka-tasdiq" role="status">
     {# Ko'k siyohli muhr: hujjat ro'yxatga olinganini bildiradi #}
-    <p class="muhr muhr-katta">Ro'yxatga<br>olindi<br><small>№ {{ raqam }}</small></p>
+    <p class="muhr muhr-katta">Rōyxatga<br>olindi<br><small>№ {{ raqam }}</small></p>
     <h1>Arizangiz yuborildi</h1>
-    <p>Ariza raqami: <strong>{{ raqam }}</strong>. Uni yozib qo'ying, maktabga qo'ng'iroq qilganda kerak bo'ladi.</p>
-    <p>Ma'muriyat {{ maktab.ariza_muddati }} ichida siz yozgan telefon raqamiga qo'ng'iroq qiladi va farzandingiz qaysi sinfga joylashtirilganini aytadi.</p>
-    <p>Savollar bo'lsa: <a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
-    <a class="tugma ikkinchi" href="{% url 'maktab:bosh' %}">Bosh sahifaga qaytish</a>
+    <p>Ariza raqami: <strong>{{ raqam }}</strong>. Uni yozib qōying, maktabga qōnğiroq qilganda kerak bōladi.</p>
+    <p>Ma'muriyat {{ maktab.ariza_muddati }} içida siz yozgan telefon raqamiga qōnğiroq qiladi va farzandingiz qaysi sinfga joylaştirilganini aytadi.</p>
+    <p>Savollar bōlsa: <a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
+    <a class="tugma ikkinchi" href="{% url 'maktab:bosh' %}">Boş sahifaga qaytiş</a>
   </div>
 </div>
 {% endblock %}

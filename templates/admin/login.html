@@ -5,7 +5,7 @@
   Formaning o'zi (maydon nomlari, CSRF, next) Django'nikidek qoladi.
 {% endcomment %}
 
-{% block title %}Kirish | {{ maktab.qisqa }}{% endblock %}
+{% block title %}Kiriş | {{ maktab.qisqa }}{% endblock %}
 
 {% block header %}{% endblock %}
 
@@ -14,14 +14,14 @@
   <div class="muqova-yuz">
     <span class="nishon nishon-katta" aria-hidden="true">29</span>
     <h1 class="muqova-nom">{{ maktab.qisqa }}</h1>
-    <p class="muqova-izoh">Boshqaruv paneli</p>
+    <p class="muqova-izoh">Boşqaruv paneli</p>
   </div>
 
   <form action="{{ app_path }}" method="post" id="login-form" class="kirish-varaq" novalidate>{% csrf_token %}
     {% if user.is_authenticated %}
-      <p class="errornote">Siz {{ username }} sifatida kirgansiz, lekin bu sahifaga ruxsatingiz yo'q. Boshqa akkaunt bilan kiring.</p>
+      <p class="errornote">Siz {{ username }} sifatida kirgansiz, lekin bu sahifaga ruxsatingiz yōq. Boşqa akkaunt bilan kiring.</p>
     {% elif form.non_field_errors %}
-      <p class="errornote" role="alert">Login yoki parol noto'g'ri. Katta-kichik harflarni ham tekshiring.</p>
+      <p class="errornote" role="alert">Login yoki parol notōğri. Katta-kiçik harflarni ham tekşiring.</p>
     {% elif form.errors %}
       <p class="errornote" role="alert">Login va parolni kiriting.</p>
     {% endif %}
@@ -37,11 +37,11 @@
     </div>
 
     <div class="submit-row">
-      <input type="submit" value="Kirish">
+      <input type="submit" value="Kiriş">
     </div>
     <p class="kirish-yordam">Login va parolni maktab direktoridan oling.</p>
   </form>
 
-  <a class="saytga" href="{% url 'maktab:bosh' %}">Saytga qaytish</a>
+  <a class="saytga" href="{% url 'maktab:bosh' %}">Saytga qaytiş</a>
 </div>
 {% endblock %}

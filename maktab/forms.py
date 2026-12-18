@@ -11,7 +11,7 @@ def telefon_tekshir(telefon):
     raqamlar = re.sub(r"\D", "", telefon)  # faqat raqamlarni qoldiramiz
     if len(raqamlar) not in (9, 12):
         raise forms.ValidationError(
-            "Telefon raqamini to'liq yozing, masalan: +998 90 123 45 67"
+            "Telefon raqamini tōliq yozing, masalan: +998 90 123 45 67"
         )
     return telefon.strip()
 
@@ -64,7 +64,7 @@ class ArizaForm(forms.ModelForm):
         # Modelda rozilik majburiy emas (default=False), formada esa belgilash shart
         self.fields["rozilik"].required = True
         self.fields["rozilik"].error_messages["required"] = (
-            "Arizani yuborish uchun shaxsiy ma'lumotlarni qayta ishlashga rozilik bering."
+            "Arizani yuboriş uçun şaxsiy ma'lumotlarni qayta işlaşga rozilik bering."
         )
 
     def clean_telefon(self):
@@ -74,11 +74,11 @@ class ArizaForm(forms.ModelForm):
         sana = self.cleaned_data["tugilgan_sana"]
         bugun = date.today()
         if sana > bugun:
-            raise forms.ValidationError("Tug'ilgan sana kelajakda bo'lishi mumkin emas.")
+            raise forms.ValidationError("Tuğilgan sana kelajakda bōlişi mumkin emas.")
         # to'liq yoshi: bu yil tug'ilgan kuni hali kelmagan bo'lsa, bir yil kam
         yosh = bugun.year - sana.year - ((bugun.month, bugun.day) < (sana.month, sana.day))
         if not 5 <= yosh <= 18:
             raise forms.ValidationError(
-                f"Farzandingiz {yosh} yoshda chiqyapti. Tug'ilgan sanani tekshiring."
+                f"Farzandingiz {yosh} yoşda çiqyapti. Tuğilgan sanani tekşiring."
             )
         return sana

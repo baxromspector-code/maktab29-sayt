@@ -5,6 +5,175 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Available %s"
+msgstr "Mavjud %s"
+
+msgid ""
+"This is the list of available %s. You may choose some by selecting them in "
+"the box below and then clicking the \"Choose\" arrow between the two boxes."
+msgstr ""
+"Bu mavjud %s rōyxati. Siz ulardan ba'zilarini quyidagi maydonçada belgilab, "
+"sōng ikkala maydonlar orasidagi \"Tanlaş\" kōrsatkiçiga bosiş orqali "
+"tanlaşingiz mumkin."
+
+msgid "Type into this box to filter down the list of available %s."
+msgstr ""
+"Mavjud bōlgan %s larni rōyxatini filtrlaş uçun uşbu maydonçaga kiriting."
+
+msgid "Filter"
+msgstr "Filtrlaş"
+
+msgid "Choose all"
+msgstr "Barçasini tanlaş"
+
+msgid "Click to choose all %s at once."
+msgstr "Barça %s larni birdan tanlaş uçun bosing."
+
+msgid "Choose"
+msgstr "Tanlaş"
+
+msgid "Remove"
+msgstr "Ōçiriş"
+
+msgid "Chosen %s"
+msgstr "Tanlangan %s"
+
+msgid ""
+"This is the list of chosen %s. You may remove some by selecting them in the "
+"box below and then clicking the \"Remove\" arrow between the two boxes."
+msgstr ""
+"Bu tanlangan %s rōyxati. Siz ulardan ba'zilarini quyidagi maydonçada "
+"belgilab, sōng ikkala maydonlar orasidagi \"Ōçiriş\" kōrsatkiçiga bosiş "
+"orqali ōçirişingiz mumkin."
+
+msgid "Remove all"
+msgstr "Barçasini ōçiriş"
+
+msgid "Click to remove all chosen %s at once."
+msgstr "Barça tanlangan %s larni birdan ōçirib taşlaş uçun bosing."
+
+msgid ""
+"You have unsaved changes on individual editable fields. If you run an "
+"action, your unsaved changes will be lost."
+msgstr ""
+"Siz alohida tahrirlaş mumkin bōlgan maydonlarda saqlanmagan ōzgarişlaringiz "
+"mavjud. Agar siz harakatni işga tuşirsangiz, saqlanmagan ōzgarişlaringiz "
+"yōqotiladi."
+
+msgid "Now"
+msgstr "Hozir"
+
+msgid "Midnight"
+msgstr "Yarim tun"
+
+msgid "6 a.m."
+msgstr "6 t.o."
+
+msgid "Noon"
+msgstr "Kun ōrtasi"
+
+msgid "6 p.m."
+msgstr "6 t.k."
+
+msgid "Note: You are %s hour ahead of server time."
+msgid_plural "Note: You are %s hours ahead of server time."
+msgstr[0] "Eslatma: Siz server vaqtidan %s soat oldindasiz."
+
+msgid "Note: You are %s hour behind server time."
+msgid_plural "Note: You are %s hours behind server time."
+msgstr[0] "Eslatma: Siz server vaqtidan %s soat orqadasiz."
+
+msgid "Choose a Time"
+msgstr "Vaqtni tanlang"
+
+msgid "Choose a time"
+msgstr "Vaqtni tanlang"
+
+msgid "Cancel"
+msgstr "Bekor qiliş"
+
+msgid "Today"
+msgstr "Bugun"
+
+msgid "Choose a Date"
+msgstr "Sanani tanlang"
+
+msgid "Yesterday"
+msgstr "Keça"
+
+msgid "Tomorrow"
+msgstr "Ertaga"
+
+msgid "January"
+msgstr "Yanvar"
+
+msgid "February"
+msgstr "Fevral"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "April"
+msgstr "Aprel"
+
+msgid "May"
+msgstr "May"
+
+msgid "June"
+msgstr "Iyun"
+
+msgid "July"
+msgstr "Iyul"
+
+msgid "August"
+msgstr "Avgust"
+
+msgid "September"
+msgstr "Sentabr"
+
+msgid "October"
+msgstr "Oktabr"
+
+msgid "November"
+msgstr "Noyabr"
+
+msgid "December"
+msgstr "Dekabr"
+
+msgctxt "one letter Sunday"
+msgid "S"
+msgstr "Ya"
+
+msgctxt "one letter Monday"
+msgid "M"
+msgstr "Du"
+
+msgctxt "one letter Tuesday"
+msgid "T"
+msgstr "Se"
+
+msgctxt "one letter Wednesday"
+msgid "W"
+msgstr "Ç"
+
+msgctxt "one letter Thursday"
+msgid "T"
+msgstr "Pa"
+
+msgctxt "one letter Friday"
+msgid "F"
+msgstr "Ju"
+
+msgctxt "one letter Saturday"
+msgid "S"
+msgstr "Ş"
+
+msgid "Show"
+msgstr "Kōrsatiş"
+
+msgid "Hide"
+msgstr "Bekitiş"
+
 msgid "%(sel)s of %(cnt)s selected"
 msgid_plural "%(sel)s of %(cnt)s selected"
 msgstr[0] "%(cnt)s tadan %(sel)s ta tanlandi"

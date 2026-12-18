@@ -5,17 +5,17 @@
 
 {% block content %}
 <div class="varaq">
-  <a class="orqaga" href="{% url 'maktab:yangiliklar' %}">Barcha yangiliklar</a>
+  <a class="orqaga" href="{% url 'maktab:yangiliklar' %}">Barça yangiliklar</a>
   <article class="maqola">
     <h1>{{ yangilik.sarlavha }}</h1>
     <time class="maqola-sana" datetime="{{ yangilik.sana|date:'Y-m-d' }}">{{ yangilik.sana|date:"j F Y"|lower }}</time>
-    {% if yangilik.rasm %}<img src="{{ yangilik.rasm.url }}" alt="">{% endif %}
+    {% if yangilik.rasm %}<img src="{{ yangilik.rasm.url }}" alt="" decoding="async" fetchpriority="high">{% endif %}
     <div class="maqola-matn">{{ yangilik.matn|linebreaks }}</div>
   </article>
 
   {% if boshqalar %}
   <section class="bolim">
-    <h2>Boshqa yangiliklar</h2>
+    <h2>Boşqa yangiliklar</h2>
     {% include "maktab/_yozuvlar.html" with royxat=boshqalar %}
   </section>
   {% endif %}

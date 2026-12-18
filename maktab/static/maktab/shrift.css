@@ -1,0 +1,13 @@
+/* Shriftlar saytning o'zidan beriladi (Google'ga ulanish shart emas).
+   Har bir fayl faqat kerakli harflardan iborat: lotin, ş ç ğ ō, tutuq va
+   tinish belgilari. Telefonda 264 KB o'rniga 107 KB yuklanadi.
+   font-display: swap — shrift kelguncha matn oddiy shriftda ko'rinib turadi. */
+
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 400; font-display: swap; src: url("shrift/onest-400.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 500; font-display: swap; src: url("shrift/onest-500.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 600; font-display: swap; src: url("shrift/onest-600.woff2") format("woff2"); }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 700; font-display: swap; src: url("shrift/onest-700.woff2") format("woff2"); }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 400; font-display: swap; src: url("shrift/ptserif-400.woff2") format("woff2"); }
+@font-face { font-family: "PT Serif"; font-style: normal; font-weight: 700; font-display: swap; src: url("shrift/ptserif-700.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 500; font-display: swap; src: url("shrift/caveat-500.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 700; font-display: swap; src: url("shrift/caveat-700.woff2") format("woff2"); }

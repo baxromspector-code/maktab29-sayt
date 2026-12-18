@@ -12,13 +12,13 @@
 
   <div class="aloqa-tarmoq">
     <div class="malumot">
-      <p>Savol, taklif yoki murojaatingiz bo'lsa, qo'ng'iroq qiling yoki formani to'ldiring.</p>
+      <p>Savol, taklif yoki murojaatingiz bōlsa, qōnğiroq qiling yoki formani tōldiring.</p>
       <dl>
         <dt>Manzil</dt>
         <dd>{{ maktab.manzil }}</dd>
         <dt>Telefon</dt>
         <dd><a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></dd>
-        <dt>Elektron pochta</dt>
+        <dt>Elektron poçta</dt>
         <dd><a href="mailto:{{ maktab.email }}">{{ maktab.email }}</a></dd>
         <dt>Qabul vaqti</dt>
         <dd>{{ maktab.ish_vaqti }}</dd>
@@ -27,7 +27,7 @@
 
     <form class="forma" method="post" novalidate>
       {% csrf_token %}
-      <h2>Murojaat yuborish</h2>
+      <h2>Murojaat yuboriş</h2>
       {% for field in form %}
       <div class="maydon{% if field.errors %} xatoli{% endif %}">
         <label for="{{ field.id_for_label }}">{{ field.label }}</label>
@@ -35,7 +35,7 @@
         {% for xato in field.errors %}<p class="xato">{{ xato }}</p>{% endfor %}
       </div>
       {% endfor %}
-      <button class="tugma" type="submit">Murojaatni yuborish</button>
+      <button class="tugma" type="submit">Murojaatni yuboriş</button>
     </form>
   </div>
 </div>

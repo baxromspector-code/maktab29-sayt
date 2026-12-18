@@ -1,12 +1,12 @@
 {% extends "maktab/base.html" %}
 
-{% block title %}Ariza topshirish — {{ maktab.qisqa }}{% endblock %}
-{% block description %}Farzandingizni {{ maktab.qisqa }}ga yozdirish uchun onlayn ariza.{% endblock %}
+{% block title %}Ariza topşiriş — {{ maktab.qisqa }}{% endblock %}
+{% block description %}Farzandingizni {{ maktab.qisqa }}ga yozdiriş uçun onlayn ariza.{% endblock %}
 
 {% block content %}
 <div class="varaq">
   <h1>Farzandingizni maktabga yozdiring</h1>
-  <p class="muqova-matn">Arizani to'ldiring. Ma'muriyat uni ko'rib chiqib, {{ maktab.ariza_muddati }} ichida siz yozgan telefon raqamiga qo'ng'iroq qiladi.</p>
+  <p class="muqova-matn">Arizani tōldiring. Ma'muriyat uni kōrib çiqib, {{ maktab.ariza_muddati }} içida siz yozgan telefon raqamiga qōnğiroq qiladi.</p>
 
   <div class="ariza-tarmoq">
     {# Haqiqiy ariza blankasidek: yuqori o'ngda "kimga", o'rtada "Ariza" #}
@@ -42,7 +42,7 @@
       </fieldset>
 
       {% include "maktab/_maydon.html" with field=form.rozilik %}
-      <button class="tugma" type="submit">Arizani yuborish</button>
+      <button class="tugma" type="submit">Arizani yuboriş</button>
     </form>
 
     {# Yopishqoq lenta bilan qadalgan eslatma #}
@@ -50,13 +50,13 @@
       <h2 id="hujjatlar">Qabulga olib keling</h2>
       {# TODO: ro'yxatni maktab ma'muriyati bilan tekshiring #}
       <ul>
-        <li>Tug'ilganlik haqidagi guvohnoma nusxasi</li>
+        <li>Tuğilganlik haqidagi guvohnoma nusxasi</li>
         <li>Ota-onadan birining pasporti nusxasi</li>
-        <li>Tibbiy ma'lumotnoma (086 shakl)</li>
+        <li>Tibbiy ma'lumotnoma (086 şakl)</li>
         <li>3×4 rasm, 2 dona</li>
-        <li>Boshqa maktabdan o'tayotgan bo'lsa: shaxsiy hujjatlar jildi</li>
+        <li>Boşqa maktabdan ōtayotgan bōlsa: şaxsiy hujjatlar jildi</li>
       </ul>
-      <p>Savollar bo'lsa: <a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
+      <p>Savollar bōlsa: <a href="tel:{{ maktab.telefon|cut:' ' }}">{{ maktab.telefon }}</a></p>
     </aside>
   </div>
 </div>
